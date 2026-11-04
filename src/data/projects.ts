@@ -36,7 +36,7 @@ export const projects: Project[] = [
       'Administrative analytics & reports',
     ],
     note: 'Active production system built for PVDCI Coop to power cooperative cable internet services.',
-    badge: 'PVDCI Coop',
+    badge: 'Linkcoop.site',
   },
   {
     index: '02',
