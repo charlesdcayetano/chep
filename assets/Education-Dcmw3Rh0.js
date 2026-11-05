@@ -1,4 +1,4 @@
-import{c as n,u as o,j as e,G as r}from"./index-B0cKOKVz.js";import{G as x}from"./graduation-cap-CwxMNcPp.js";import"./vendor-react-nf7bT_Uh.js";/**
+import{c as n,u as o,j as e,G as r}from"./index-B9WkIV12.js";import{G as x}from"./graduation-cap-Bdydwx2M.js";import"./vendor-react-nf7bT_Uh.js";/**
  * @license lucide-react v0.400.0 - ISC
  *
  * This source code is licensed under the ISC license.
