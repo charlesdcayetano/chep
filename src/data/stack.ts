@@ -19,11 +19,11 @@ export const skillGroups = [
   },
   {
     label: 'Tools & Design',
-    skills: ['Git', 'GitHub', 'Vite', 'VS Code', 'Figma'],
+    skills: ['Git', 'GitHub', 'Vite', 'VS Code', 'Figma', 'Flare'],
   },
   {
     label: 'Automation & Deployment',
-    skills: ['n8n', 'Vercel', 'Netlify', 'Namecheap'],
+    skills: ['n8n', 'Vercel', 'Netlify', 'Namecheap', 'Cloudfare'],
   },
   {
     label: 'Python',
