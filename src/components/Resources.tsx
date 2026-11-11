@@ -458,6 +458,7 @@ export default function Resources({ onBackToHome }: ResourcesProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {builtSystemsInventory.map((sys) => {
+              const targetUrl = sys.liveUrl || sys.repoUrl
               const inner = (
                 <>
                   <div className="flex items-start justify-between gap-2">
@@ -469,7 +470,12 @@ export default function Resources({ onBackToHome }: ResourcesProps) {
                         {sys.roleOrType[language]}
                       </p>
                     </div>
-                    {sys.repoUrl ? (
+                    {sys.liveUrl ? (
+                      <span className="inline-flex items-center gap-1 rounded bg-emerald-600 text-white px-1.5 py-0.5 text-[10px] font-mono shrink-0">
+                        Live
+                        <ArrowUpRight size={10} />
+                      </span>
+                    ) : sys.repoUrl ? (
                       <span className="inline-flex items-center gap-1 rounded bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 px-1.5 py-0.5 text-[10px] font-mono shrink-0">
                         Repo
                         <ArrowUpRight size={10} />
@@ -486,10 +492,10 @@ export default function Resources({ onBackToHome }: ResourcesProps) {
                 </>
               )
 
-              return sys.repoUrl ? (
+              return targetUrl ? (
                 <a
                   key={sys.name}
-                  href={sys.repoUrl}
+                  href={targetUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={playClick}

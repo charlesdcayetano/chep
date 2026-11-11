@@ -25,6 +25,7 @@ export const projects: Project[] = [
       'Comprehensive cable internet subscription and billing management platform developed for PVDCI Coop. Streamlines subscriber account registration, internet plan provisioning, automated monthly billing cycles, payment collection with official receipting, and real-time connectivity status tracking.',
     image: '/images/projects/linkcoop.png',
     screenshots: ['/images/projects/linkcoop.png'],
+    live: 'https://linkcoop.site',
     status: 'In Active Production',
     technologies: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS', 'JavaScript'],
     focus: [

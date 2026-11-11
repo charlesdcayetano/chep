@@ -28,6 +28,7 @@ export interface ArchiveSystemItem {
   }
   stack: string
   repoUrl?: string
+  liveUrl?: string
 }
 
 export const resourceCategories: Array<'All' | ResourceCategory> = [
@@ -79,6 +80,19 @@ export const resourcesList: ResourceItem[] = [
     description: {
       en: 'Official custom developer domain registered via Namecheap for flagship portfolio hosting.',
       fil: 'Opisyal na custom domain na binili sa Namecheap para sa pangunahing developer portfolio.',
+    },
+  },
+  {
+    id: 'domain-linkcoop',
+    name: 'LinkCoop Live Portal',
+    category: 'Profiles & Domains',
+    tag: 'Production App',
+    icon: 'solar:server-square-linear',
+    url: 'https://linkcoop.site',
+    handleOrDomain: 'linkcoop.site',
+    description: {
+      en: 'Live production Cable Internet & Billing Management System developed for PVDCI Coop.',
+      fil: 'Live production system para sa Cable Internet at Billing Management ng PVDCI Coop.',
     },
   },
   {
@@ -514,6 +528,7 @@ export const builtSystemsInventory: ArchiveSystemItem[] = [
     name: 'LinkCoop',
     roleOrType: { en: 'Cable Internet & ISP Billing', fil: 'Cable Internet & ISP Billing' },
     stack: 'Laravel 11 · PHP 8.2 · MySQL',
+    liveUrl: 'https://linkcoop.site',
   },
   {
     name: 'Hulamverde',

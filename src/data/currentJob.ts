@@ -2,7 +2,6 @@ import type { Localized } from '../i18n/ui'
 
 /**
  * Your current job. Shown in the hero, in About, and at the top of Experience.
- * EDIT the period and bullet points so they describe what you really do.
  */
 export const currentJob: {
   role: Localized
@@ -13,24 +12,23 @@ export const currentJob: {
 } = {
   role: { en: 'IT Assistant at Main Office', fil: 'IT Assistant sa Pangunahing Opisina' },
   org: 'PVDCI Coop',
-  // TODO: add your start date, e.g. { en: 'Jun 2025 \u2013 Present', fil: 'Hun 2025 \u2013 Kasalukuyan' }
-  period: { en: 'Present', fil: 'Kasalukuyan' },
+  period: { en: 'Nov 2025 – Present', fil: 'Nob 2025 – Kasalukuyan' },
   description: [
     {
-      en: 'Develop and maintain cooperative systems for member services, including LinkCoop (Cable Internet & Billing), Hulamverde (Loan Management), and PVDCI IP Tracker (Subscriber & Modem NOC), and assist with PVDCI website updates.',
-      fil: 'Gumagawa at nagpapanatili ng mga sistema para sa serbisyo ng mga miyembro, kabilang ang LinkCoop (Cable Internet & Billing), Hulamverde (Loan Management), at PVDCI IP Tracker (Subscriber & Modem NOC), at tumutulong sa pag-update ng website ng PVDCI.',
+      en: 'Lead developer for core cooperative platforms — LinkCoop (linkcoop.site — Cable Internet & Billing Management System), Hulamverde (Loan Management & Billing System), and PVDCI IP Tracker (Subscriber & Modem NOC) — alongside maintaining and updating the official PVDCI website.',
+      fil: 'Lead developer para sa mga pangunahing sistema ng kooperatiba — LinkCoop (linkcoop.site — Cable Internet & Billing Management System), Hulamverde (Loan Management & Billing System), at PVDCI IP Tracker (Subscriber & Modem NOC) — kasabay ng pagpapaunlad at pagpapanatili ng opisyal na PVDCI website.',
     },
     {
-      en: 'Provide IT support to employees and branch offices, maintaining and troubleshooting computers, printers, software, and network connections, with regular preventive maintenance and service documentation.',
-      fil: 'Nagbibigay ng IT support sa mga empleyado at sangay, at nagpapanatili at nag-aayos ng mga computer, printer, software, at koneksyon sa network, kasama ang regular na preventive maintenance at pagtatala ng mga serbisyong ginawa.',
+      en: 'Engineered automated workflows for subscriber billing, loan amortization schedules, and interest computation, while consolidating, validating, and submitting monthly credit data reports to the Credit Information Corporation (CIC).',
+      fil: 'Nagdisenyo ng automated workflows para sa subscriber billing, loan amortization schedules, at interest computation, habang nagko-consolidate, nagba-validate, at nagsusumite ng buwanang ulat sa Credit Information Corporation (CIC).',
     },
     {
-      en: 'Assist with preparing and validating monthly Credit Information Corporation (CIC) reports, and help protect the security and confidentiality of cooperative information.',
-      fil: 'Tumutulong sa paghahanda at pagpapatunay ng buwanang ulat para sa Credit Information Corporation (CIC), at sa pagprotekta ng seguridad at pagiging kumpidensyal ng impormasyon ng kooperatiba.',
+      en: 'Administers computer networks, internet connectivity, hardware, and authorized software across the main, branch, and satellite offices — conducting preventive maintenance, troubleshooting, technical documentation, and data security enforcement.',
+      fil: ' Nangangasiwa sa computer networks, internet connection, hardware, at software sa main, branch, at satellite offices — nagsasagawa ng preventive maintenance, troubleshooting, technical documentation, at proteksyon ng datos ng kooperatiba.',
     },
     {
-      en: 'Create multimedia marketing materials and ID designs to promote cooperative products, services, and membership campaigns.',
-      fil: 'Gumagawa ng multimedia marketing materials at disenyo ng ID upang itaguyod ang mga produkto, serbisyo, at kampanya para sa pagiging miyembro ng kooperatiba.',
+      en: 'Develops cooperative ID layouts, multimedia presentations, and digital marketing collaterals to support PVDCI products, services, and membership information campaigns.',
+      fil: 'Gumagawa ng disenyo ng ID, multimedia presentations, at digital marketing collaterals para sa mga produkto, serbisyo, at membership campaign ng PVDCI.',
     },
   ],
 }

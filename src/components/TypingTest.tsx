@@ -43,7 +43,7 @@ export default function TypingTest({ onBackToHome }: TypingTestProps) {
   const [isFinished, setIsFinished] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
-  const timerRef = useRef<NodeJS.Timeout | null>(null)
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   // Reset or pick random sample
   const pickNewSample = (cat: 'code' | 'quotes') => {
