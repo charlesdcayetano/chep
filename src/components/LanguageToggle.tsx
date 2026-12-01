@@ -16,7 +16,7 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label={ui.languageLabel}
-      className="inline-flex h-8 sm:h-8.5 items-center gap-0.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-background dark:bg-zinc-900/60 p-0.5 btn-inner-shadow"
+      className="inline-flex h-8 items-center gap-0.5 rounded-[4px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5"
     >
       {options.map((opt) => (
         <button
@@ -28,9 +28,9 @@ export default function LanguageToggle() {
             playPop()
             setLanguage(opt.value)
           }}
-          className={`h-full rounded px-2 font-mono text-xs font-semibold transition-all duration-150 ${
+          className={`h-full rounded-[3px] px-2 font-mono text-[11px] font-semibold transition-all duration-150 ${
             language === opt.value
-              ? 'bg-foreground text-background shadow-xs'
+              ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs'
               : 'text-zinc-500 hover:text-foreground dark:text-zinc-400 dark:hover:text-white'
           }`}
         >

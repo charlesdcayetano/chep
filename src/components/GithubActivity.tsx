@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { ArrowUpRight, Github, GitCommit } from 'lucide-react'
 import { profile } from '../data/profile'
 import { useUi } from '../i18n/useUi'
 
@@ -19,25 +18,34 @@ export default function GithubActivity() {
   }
 
   return (
-    <section id="github" className="scroll-mt-28 space-y-4">
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
-        <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-display flex items-center gap-2">
-          <Github size={18} />
-          {ui.githubLabel}
-        </h2>
-        <a
-          href={profile.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-foreground transition-colors"
-        >
-          <span>@{username}</span>
-          <ArrowUpRight size={11} />
-        </a>
+    <section id="github" className="scroll-mt-24 ponytail-sec">
+      <div className="ponytail-sh">
+        <span className="no holo">06.1</span>
+        <div>{ui.githubLabel}</div>
+        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
+          Commit Telemetry
+        </div>
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 sm:p-5 space-y-3">
-        <div ref={scroller} className="overflow-x-auto rounded-xl bg-white dark:bg-zinc-950 p-4 border border-zinc-200 dark:border-zinc-800">
+      <div className="chep-sec-body space-y-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-mono text-lg sm:text-xl font-extrabold text-foreground tracking-tight">
+            github.com/{username}
+          </h3>
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs text-muted-foreground hover:text-foreground"
+          >
+            {ui.viewGithub} →
+          </a>
+        </div>
+
+        <div
+          ref={scroller}
+          className="overflow-x-auto rounded-2xl border border-border bg-card p-5"
+        >
           <img
             src={`https://ghchart.rshah.org/000000/${username}`}
             alt={ui.githubChartAlt(profile.name)}
@@ -46,23 +54,8 @@ export default function GithubActivity() {
             loading="lazy"
             decoding="async"
             onLoad={showLatest}
-            className="h-auto w-full min-w-[600px] grayscale dark:invert transition-opacity duration-300"
+            className="h-auto w-full min-w-[540px] grayscale dark:invert transition-opacity duration-300"
           />
-        </div>
-
-        <div className="flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400 pt-1">
-          <span className="flex items-center gap-1.5 font-mono text-[11px] text-zinc-600 dark:text-zinc-400">
-            <GitCommit size={13} className="text-emerald-500" />
-            Continuous commits &amp; daily development
-          </span>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-foreground hover:underline"
-          >
-            {ui.viewGithub} →
-          </a>
         </div>
       </div>
     </section>

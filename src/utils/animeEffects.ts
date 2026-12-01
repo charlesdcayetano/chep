@@ -1,60 +1,92 @@
 import anime from 'animejs'
 
-/**
- * High-performance Anime.js animations for portfolio elements
- */
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined') return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
 
 /**
- * Staggered entrance animation for page elements on initial load
+ * Authored focal entrance for the page using natural exponential deceleration (easeOutExpo)
  */
 export function animatePageEntrance(containerSelector = '#main') {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || prefersReducedMotion()) return
 
-  // Stagger sections smoothly without delaying first contentful paint
   anime({
-    targets: `${containerSelector} > section`,
-    translateY: [12, 0],
-    opacity: [0.95, 1],
-    delay: anime.stagger(40, { start: 20 }),
-    duration: 350,
-    easing: 'easeOutCubic',
+    targets: `${containerSelector} > *`,
+    translateY: [10, 0],
+    opacity: [0, 1],
+    delay: anime.stagger(45, { start: 10 }),
+    duration: 420,
+    easing: 'easeOutExpo',
   })
 }
 
 /**
- * Elastic micro-interaction bounce for buttons, cards, and icons
+ * Crisp Anime.js panel transition when switching master-detail project or tab views
+ */
+export function animatePanelReveal(target: HTMLElement | null) {
+  if (!target || prefersReducedMotion()) return
+  anime.remove(target)
+  anime({
+    targets: target,
+    opacity: [0.35, 1],
+    translateY: [6, 0],
+    duration: 240,
+    easing: 'easeOutQuint',
+  })
+}
+
+/**
+ * Staggered list/grid reveal for filtered items (Projects, Gear, Resources)
+ */
+export function animateStaggerList(selectorOrElements: string | HTMLElement | NodeListOf<Element> | null) {
+  if (!selectorOrElements || prefersReducedMotion()) return
+  anime.remove(selectorOrElements)
+  anime({
+    targets: selectorOrElements,
+    opacity: [0, 1],
+    translateY: [8, 0],
+    delay: anime.stagger(25, { start: 0 }),
+    duration: 280,
+    easing: 'easeOutQuart',
+  })
+}
+
+/**
+ * Immediate, disciplined tactile press feedback (no sloppy bounce)
  */
 export function animateElasticClick(target: HTMLElement | null) {
-  if (!target) return
+  if (!target || prefersReducedMotion()) return
+  anime.remove(target)
   anime({
     targets: target,
-    scale: [1, 0.94, 1.06, 0.98, 1],
-    duration: 450,
-    easing: 'easeOutElastic(1, .6)',
+    scale: [0.97, 1],
+    duration: 180,
+    easing: 'easeOutQuad',
   })
 }
 
 /**
- * Subtle elastic pop for skill badges on hover
+ * Subtle lift for interactive badges
  */
 export function animateBadgeHover(target: HTMLElement | null) {
-  if (!target) return
+  if (!target || prefersReducedMotion()) return
+  anime.remove(target)
   anime({
     targets: target,
-    translateY: -3,
-    scale: 1.04,
-    duration: 250,
+    translateY: -1.5,
+    duration: 160,
     easing: 'easeOutQuad',
   })
 }
 
 export function animateBadgeLeave(target: HTMLElement | null) {
-  if (!target) return
+  if (!target || prefersReducedMotion()) return
+  anime.remove(target)
   anime({
     targets: target,
     translateY: 0,
-    scale: 1,
-    duration: 250,
+    duration: 160,
     easing: 'easeOutQuad',
   })
 }

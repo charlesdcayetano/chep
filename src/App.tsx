@@ -1,12 +1,15 @@
 import { useEffect, useState, lazy, Suspense } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext'
 import { useUi } from './i18n/useUi'
 import Nav, { type NavPage } from './components/Nav'
 import ProfileHeader from './components/ProfileHeader'
 import Experience from './components/Experience'
 import DeferredSection from './components/DeferredSection'
+import { animatePageEntrance } from './utils/animeEffects'
 
 const Projects = lazy(() => import('./components/Projects'))
+const InteractiveBento = lazy(() => import('./components/InteractiveBento'))
 const About = lazy(() => import('./components/About'))
 const GithubActivity = lazy(() => import('./components/GithubActivity'))
 const Skills = lazy(() => import('./components/Skills'))
@@ -20,6 +23,7 @@ const Resources = lazy(() => import('./components/Resources'))
 const AskAnything = lazy(() => import('./components/AskAnything'))
 const CommunityChat = lazy(() => import('./components/CommunityChat'))
 const TypingTest = lazy(() => import('./components/TypingTest'))
+const FloatingChatWidget = lazy(() => import('./components/FloatingChatWidget'))
 
 function DocumentLang() {
   const { language } = useLanguage()
@@ -56,7 +60,6 @@ function PortfolioContent() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [currentPage, setCurrentPage] = useState<NavPage>(getPageFromHash)
 
-  // Listen to hash changes / popstate for back & forward navigation
   useEffect(() => {
     const handleHashChange = () => {
       const page = getPageFromHash()
@@ -94,7 +97,6 @@ function PortfolioContent() {
     }
   }
 
-  // Global Ctrl+K / Cmd+K handler
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -106,21 +108,32 @@ function PortfolioContent() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  return (
-    <div id="top" className="relative min-h-screen bg-background text-foreground antialiased selection:bg-foreground selection:text-background transition-colors duration-200">
-      {/* Sabine Sun dot-matrix background (strictly behind all content) */}
-      <div className="sabine-bg" aria-hidden="true" />
+  // Trigger Anime.js entrance animation when switching pages
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => {
+      animatePageEntrance('#page-view')
+    })
+    return () => cancelAnimationFrame(raf)
+  }, [currentPage])
 
-      {/* Main interactive content layer (elevated above background) */}
+  return (
+    <div
+      id="top"
+      className="relative min-h-screen bg-background text-foreground antialiased selection:bg-foreground selection:text-background transition-colors duration-200"
+    >
+      {/* kroszborg.co Dot-Matrix Vignette Backdrop */}
+      <div className="sabine-bg" aria-hidden="true" />
+      <div className="krosz-noise" aria-hidden="true" />
+
       <div className="relative z-10">
-        {/* Morphing Floating Pill Navbar */}
+        {/* Floating Morphing Glassmorphic Pill Navbar (kroszborg.co) */}
         <Nav
           onOpenSearch={() => setIsSearchOpen(true)}
           currentPage={currentPage}
           onNavigate={handleNavigate}
         />
 
-        {/* Global Command Search Palette - Lazy loaded on demand */}
+        {/* Global Command Search Palette */}
         {isSearchOpen && (
           <Suspense fallback={null}>
             <CommandPalette
@@ -131,91 +144,181 @@ function PortfolioContent() {
           </Suspense>
         )}
 
-        {/* Dedicated Page Views */}
-        {currentPage === 'gear' && (
-          <Suspense fallback={<div className="min-h-screen pt-40 text-center font-mono text-xs text-muted-foreground">Loading gear arsenal...</div>}>
-            <Gear onBackToHome={(target) => handleNavigate('home', target)} />
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-16">
-              <Footer />
-            </div>
-          </Suspense>
-        )}
-
-        {currentPage === 'resources' && (
-          <Suspense fallback={<div className="min-h-screen pt-40 text-center font-mono text-xs text-muted-foreground">Loading resources directory...</div>}>
-            <Resources onBackToHome={(target) => handleNavigate('home', target)} />
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-16">
-              <Footer />
-            </div>
-          </Suspense>
-        )}
-
-        {currentPage === 'ask' && (
-          <Suspense fallback={<div className="min-h-screen pt-40 text-center font-mono text-xs text-muted-foreground">Loading AI assistant...</div>}>
-            <AskAnything onBackToHome={(target) => handleNavigate('home', target)} />
-            <div className="mx-auto max-w-4xl px-4 sm:px-6 pb-16">
-              <Footer />
-            </div>
-          </Suspense>
-        )}
-
-        {currentPage === 'chat' && (
-          <Suspense fallback={<div className="min-h-screen pt-40 text-center font-mono text-xs text-muted-foreground">Loading community board...</div>}>
-            <CommunityChat onBackToHome={(target) => handleNavigate('home', target)} />
-            <div className="mx-auto max-w-4xl px-4 sm:px-6 pb-16">
-              <Footer />
-            </div>
-          </Suspense>
-        )}
-
-        {currentPage === 'typing-test' && (
-          <Suspense fallback={<div className="min-h-screen pt-40 text-center font-mono text-xs text-muted-foreground">Loading typing test...</div>}>
-            <TypingTest onBackToHome={(target) => handleNavigate('home', target)} />
-            <div className="mx-auto max-w-4xl px-4 sm:px-6 pb-16">
-              <Footer />
-            </div>
-          </Suspense>
-        )}
-
-        {currentPage === 'home' && (
-          /* 2-Column Kroszborg Layout */
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-28 sm:pt-36 pb-20">
-            <div className="flex flex-col lg:flex-row gap-10 xl:gap-14">
-              {/* Left Column: Sticky Profile Sidebar */}
-              <ProfileHeader />
-
-              {/* Right Column: Wide Content Stream */}
-              <main id="main" className="min-w-0 flex-1 space-y-16">
-                <Experience />
-                <Suspense fallback={null}>
-                  <DeferredSection id="projects" minHeight="480px">
-                    <Projects />
-                  </DeferredSection>
-                  <DeferredSection id="about" minHeight="240px">
-                    <About />
-                  </DeferredSection>
-                  <DeferredSection id="github" minHeight="180px">
-                    <GithubActivity />
-                  </DeferredSection>
-                  <DeferredSection id="skills" minHeight="360px">
-                    <Skills />
-                  </DeferredSection>
-                  <DeferredSection id="education" minHeight="180px">
-                    <Education />
-                  </DeferredSection>
-                  <DeferredSection id="certifications" minHeight="260px">
-                    <Certifications />
-                  </DeferredSection>
-                  <DeferredSection id="contact" minHeight="260px">
-                    <Contact />
-                  </DeferredSection>
-                  <DeferredSection id="footer" minHeight="100px">
-                    <Footer />
-                  </DeferredSection>
+        <div id="page-view" className="mx-auto max-w-[1220px] px-4 sm:px-7 pt-20 pb-16">
+          <AnimatePresence mode="wait">
+            {currentPage === 'gear' && (
+              <motion.div
+                key="gear"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen pt-24 text-center font-mono text-xs text-muted-foreground">
+                      Loading gears used...
+                    </div>
+                  }
+                >
+                  <Gear onBackToHome={(target) => handleNavigate('home', target)} />
+                  <Footer />
                 </Suspense>
-              </main>
-            </div>
-          </div>
+              </motion.div>
+            )}
+
+            {currentPage === 'resources' && (
+              <motion.div
+                key="resources"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen pt-24 text-center font-mono text-xs text-muted-foreground">
+                      Loading resources directory...
+                    </div>
+                  }
+                >
+                  <Resources onBackToHome={(target) => handleNavigate('home', target)} />
+                  <Footer />
+                </Suspense>
+              </motion.div>
+            )}
+
+            {currentPage === 'ask' && (
+              <motion.div
+                key="ask"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mx-auto max-w-5xl"
+              >
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen pt-24 text-center font-mono text-xs text-muted-foreground">
+                      Loading portfolio assistant...
+                    </div>
+                  }
+                >
+                  <AskAnything onBackToHome={(target) => handleNavigate('home', target)} />
+                  <Footer />
+                </Suspense>
+              </motion.div>
+            )}
+
+            {currentPage === 'chat' && (
+              <motion.div
+                key="chat"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mx-auto max-w-5xl"
+              >
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen pt-24 text-center font-mono text-xs text-muted-foreground">
+                      Loading guestbook...
+                    </div>
+                  }
+                >
+                  <CommunityChat onBackToHome={(target) => handleNavigate('home', target)} />
+                  <Footer />
+                </Suspense>
+              </motion.div>
+            )}
+
+            {currentPage === 'typing-test' && (
+              <motion.div
+                key="typing-test"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+                className="mx-auto max-w-5xl"
+              >
+                <Suspense
+                  fallback={
+                    <div className="min-h-screen pt-24 text-center font-mono text-xs text-muted-foreground">
+                      Loading typing benchmark...
+                    </div>
+                  }
+                >
+                  <TypingTest onBackToHome={(target) => handleNavigate('home', target)} />
+                  <Footer />
+                </Suspense>
+              </motion.div>
+            )}
+
+            {currentPage === 'home' && (
+              <motion.div
+                key="home"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <main id="main" className="min-w-0 space-y-10">
+                  {/* 00. Architectural Dossier Hero + Flagship Production Inspector */}
+                  <ProfileHeader />
+
+                  {/* Connected Blueprint Ledger Spine (01 through 08) */}
+                  <div className="pt-4">
+                    <Experience />
+
+                    <Suspense fallback={null}>
+                      <DeferredSection id="projects" minHeight="480px">
+                        <Projects />
+                      </DeferredSection>
+
+                      <DeferredSection id="about" minHeight="220px">
+                        <About />
+                      </DeferredSection>
+
+                      <DeferredSection id="skills" minHeight="240px">
+                        <Skills />
+                      </DeferredSection>
+
+                      <DeferredSection id="journey" minHeight="320px">
+                        <InteractiveBento />
+                      </DeferredSection>
+
+                      <DeferredSection id="education" minHeight="180px">
+                        <Education />
+                      </DeferredSection>
+
+                      <DeferredSection id="github" minHeight="180px">
+                        <GithubActivity />
+                      </DeferredSection>
+
+                      <DeferredSection id="certifications" minHeight="280px">
+                        <Certifications />
+                      </DeferredSection>
+
+                      <DeferredSection id="contact" minHeight="260px">
+                        <Contact />
+                      </DeferredSection>
+
+                      <DeferredSection id="footer" minHeight="100px">
+                        <Footer />
+                      </DeferredSection>
+                    </Suspense>
+                  </div>
+                </main>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Global Floating Bottom-Right AI Portfolio Assistant Widget (Section 9) */}
+        {currentPage !== 'ask' && (
+          <Suspense fallback={null}>
+            <FloatingChatWidget onOpenFullPage={() => handleNavigate('ask')} />
+          </Suspense>
         )}
       </div>
     </div>

@@ -531,6 +531,14 @@ export const builtSystemsInventory: ArchiveSystemItem[] = [
     liveUrl: 'https://linkcoop.site',
   },
   {
+    name: 'Dahonari',
+    roleOrType: {
+      en: 'Paperless Lesson Plan System (Bongbongan ES · DepEd Capiz)',
+      fil: 'Paperless Lesson Plan System (Bongbongan ES · DepEd Capiz)',
+    },
+    stack: 'Laravel 11 · PHP 8.2 · MySQL · Tailwind',
+  },
+  {
     name: 'Hulamverde',
     roleOrType: { en: 'Secure Lending & Branch Ops', fil: 'Lending & Financial Management' },
     stack: 'Laravel · MySQL · Tailwind',

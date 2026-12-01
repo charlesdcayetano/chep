@@ -1,118 +1,74 @@
-import {
-  SiReact,
-  SiVuedotjs,
-  SiInertia,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiHtml5,
-  SiCss,
-  SiBootstrap,
-  SiLaravel,
-  SiPhp,
-  SiMysql,
-  SiGit,
-  SiGithub,
-  SiVite,
-  SiFigma,
-  SiN8N,
-  SiVercel,
-  SiNetlify,
-  SiNamecheap,
-  SiPython,
-  SiClaudecode,
-  SiGithubcopilot,
-  SiGooglegemini,
-} from 'react-icons/si'
-import { Network, Lock, Database, Code2, Cpu, Bot } from 'lucide-react'
 import { skillGroups } from '../data/stack'
 import { useUi } from '../i18n/useUi'
-import { animateBadgeHover, animateBadgeLeave } from '../utils/animeEffects'
-
-const iconMap: Record<string, React.ReactNode> = {
-  React: <SiReact className="text-[#61DAFB]" />,
-  'Vue.js 3': <SiVuedotjs className="text-[#4FC08D]" />,
-  'Inertia.js': <SiInertia className="text-[#9553E9]" />,
-  TypeScript: <SiTypescript className="text-[#3178C6]" />,
-  JavaScript: <SiJavascript className="text-[#F7DF1E]" />,
-  'Tailwind CSS': <SiTailwindcss className="text-[#06B6D4]" />,
-  HTML5: <SiHtml5 className="text-[#E34F26]" />,
-  CSS3: <SiCss className="text-[#1572B6]" />,
-  Bootstrap: <SiBootstrap className="text-[#7952B3]" />,
-  Laravel: <SiLaravel className="text-[#FF2D20]" />,
-  PHP: <SiPhp className="text-[#777BB4]" />,
-  MySQL: <SiMysql className="text-[#4479A1]" />,
-  'REST APIs': <Network className="text-zinc-500" />,
-  Authentication: <Lock className="text-zinc-500" />,
-  'CRUD Architecture': <Database className="text-zinc-500" />,
-  Git: <SiGit className="text-[#F05032]" />,
-  GitHub: <SiGithub />,
-  Vite: <SiVite className="text-[#646CFF]" />,
-  'VS Code': <Code2 className="text-[#007ACC]" />,
-  Figma: <SiFigma className="text-[#F24E1E]" />,
-  n8n: <SiN8N className="text-[#EA4B71]" />,
-  Vercel: <SiVercel />,
-  Netlify: <SiNetlify className="text-[#00C7B7]" />,
-  Namecheap: <SiNamecheap className="text-[#DE3723]" />,
-  'Python 3': <SiPython className="text-[#3776AB]" />,
-  'Claude Code': <SiClaudecode className="text-[#D97706]" />,
-  'GitHub Copilot': <SiGithubcopilot className="text-[#24292E] dark:text-white" />,
-  ChatGPT: <Bot />,
-  Gemini: <SiGooglegemini className="text-[#4285F4]" />,
-}
 
 export default function Skills() {
-  const { ui } = useUi()
+  const { ui, language } = useUi()
+  const isFil = language === 'fil'
 
   return (
-    <section id="skills" className="scroll-mt-28 space-y-6">
-      {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-display">
-            {ui.skills}
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
-            Full-stack technologies, frameworks, and developer workflows
-          </p>
+    <section id="skills" className="scroll-mt-24 ponytail-sec">
+      {/* Left Sticky Rail: 04 Stack */}
+      <div className="ponytail-sh">
+        <span className="no holo">04</span>
+        <div>{ui.skills}</div>
+        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
+          6 Production Layers
         </div>
-        <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">Core Stack</span>
       </div>
 
-      {/* Categorized Skills Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {skillGroups.map((group) => (
-          <div
-            key={group.label}
-            className="rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/40 p-4 sm:p-5 space-y-3"
-          >
-            <div className="flex items-center justify-between border-b border-zinc-200/60 dark:border-zinc-800 pb-2">
-              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+      {/* Right Content Column with Vertical Blueprint Spine */}
+      <div className="chep-sec-body space-y-7">
+        <div>
+          <h2 className="ponytail-h2 text-foreground">
+            {isFil ? (
+              <>
+                Subok sa produksyon.
+                <br />
+                <em>Hindi lang sa tutorial.</em>
+              </>
+            ) : (
+              <>
+                Proven in production.
+                <br />
+                <em>Not just in tutorials.</em>
+              </>
+            )}
+          </h2>
+          <p className="mt-3 text-base text-[color:var(--soft)] max-w-[58ch]">
+            {isFil
+              ? 'Ang bawat tool sa listahang ito ay ginamit sa pagpapadala ng live cooperative billing, loan accounting, o public institutional systems.'
+              : 'Every tool below has shipped inside a live cooperative billing platform, loan ledger, or institutional workflow system.'}
+          </p>
+        </div>
+
+        {/* ponytail.dev Numbered Hairline Table */}
+        <ol className="divide-y divide-border border-y border-border">
+          {skillGroups.map((group, idx) => (
+            <li
+              key={group.label}
+              className="py-4 grid grid-cols-1 md:grid-cols-[48px_200px_1fr] gap-2 md:gap-5 items-baseline"
+            >
+              <span className="font-mono text-xs text-[color:var(--faint)]">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+
+              <h3 className="font-mono text-sm font-bold text-foreground">
                 {ui.skillGroups[group.label] ?? group.label}
               </h3>
-              <span className="font-mono text-[10px] text-zinc-600 dark:text-zinc-400">
-                {group.skills.length} tools
-              </span>
-            </div>
 
-            <div className="flex flex-wrap gap-2 pt-1">
-              {group.skills.map((skill) => (
-                <div
-                  key={skill}
-                  onMouseEnter={(e) => animateBadgeHover(e.currentTarget)}
-                  onMouseLeave={(e) => animateBadgeLeave(e.currentTarget)}
-                  className="skill-inner-shadow cursor-default inline-flex items-center gap-1.5 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/80 px-2.5 py-1 text-xs font-medium text-foreground hover:border-zinc-900 dark:hover:border-zinc-100 transition-colors"
-                >
-                  <span aria-hidden="true" className="text-sm shrink-0">
-                    {iconMap[skill] ?? <Cpu size={13} aria-hidden="true" />}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs text-[color:var(--soft)]">
+                {group.skills.map((skill, sIdx) => (
+                  <span key={skill}>
+                    <span className="hover:text-foreground transition-colors">{skill}</span>
+                    {sIdx < group.skills.length - 1 && (
+                      <span className="ml-3 text-[color:var(--faint)]">·</span>
+                    )}
                   </span>
-                  <span>{skill}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

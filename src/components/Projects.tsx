@@ -1,317 +1,305 @@
-import { useState } from 'react'
-import {
-  ExternalLink,
-  Github,
-  ArrowUpRight,
-  Eye,
-  Sparkles,
-} from 'lucide-react'
-import {
-  SiLaravel,
-  SiPhp,
-  SiMysql,
-  SiTailwindcss,
-  SiJavascript,
-  SiReact,
-  SiNextdotjs,
-  SiVuedotjs,
-  SiInertia,
-  SiRedis,
-  SiLeaflet,
-  SiTypescript,
-  SiBootstrap,
-  SiVercel,
-} from 'react-icons/si'
+import { useState, useMemo, useRef } from 'react'
+import { ExternalLink, Github, Eye } from 'lucide-react'
 import { projects, type Project } from '../data/projects'
 import { useUi } from '../i18n/useUi'
 import ProjectModal from './ProjectModal'
-
-const techIconMap: Record<string, React.ReactNode> = {
-  Laravel: <SiLaravel className="text-[#FF2D20]" />,
-  'Laravel 11': <SiLaravel className="text-[#FF2D20]" />,
-  PHP: <SiPhp className="text-[#777BB4]" />,
-  MySQL: <SiMysql className="text-[#4479A1]" />,
-  'Tailwind CSS': <SiTailwindcss className="text-[#06B6D4]" />,
-  JavaScript: <SiJavascript className="text-[#F7DF1E]" />,
-  React: <SiReact className="text-[#61DAFB]" />,
-  'Next.js': <SiNextdotjs />,
-  'Vue 3': <SiVuedotjs className="text-[#4FC08D]" />,
-  'Inertia.js': <SiInertia className="text-[#9553E9]" />,
-  Redis: <SiRedis className="text-[#DC382D]" />,
-  Leaflet: <SiLeaflet className="text-[#199900]" />,
-  TypeScript: <SiTypescript className="text-[#3178C6]" />,
-  Bootstrap: <SiBootstrap className="text-[#7952B3]" />,
-  Vercel: <SiVercel />,
-}
+import { playClick, playHover } from '../utils/sound'
+import { animatePanelReveal } from '../utils/animeEffects'
 
 type CategoryFilter = 'All' | 'Systems & Billing' | 'SaaS & Web' | 'GovTech & Civic'
 
 export default function Projects() {
-  const { ui, t, language } = useUi()
+  const { t, language } = useUi()
   const isFil = language === 'fil'
   const [filter, setFilter] = useState<CategoryFilter>('All')
+  const [activeIndex, setActiveIndex] = useState<number>(0)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const detailStageRef = useRef<HTMLDivElement>(null)
+
+  const handleSelectProjectIndex = (idx: number) => {
+    if (idx === activeIndex) return
+    setActiveIndex(idx)
+    requestAnimationFrame(() => {
+      animatePanelReveal(detailStageRef.current)
+    })
+  }
 
   const getCategoryLabel = (cat: CategoryFilter) => {
     if (!isFil) return cat
     switch (cat) {
       case 'All':
-        return 'Lahat'
+        return 'Lahat (10)'
       case 'Systems & Billing':
         return 'Sistema at Billing'
       case 'SaaS & Web':
-        return 'SaaS at Web'
+        return 'SaaS at EdTech'
       case 'GovTech & Civic':
         return 'GovTech at Publiko'
     }
   }
 
   const openProjectModal = (p: Project) => {
+    playClick()
     setSelectedProject(p)
     setIsModalOpen(true)
   }
 
-  const filterMatches = (p: Project) => {
-    if (filter === 'All') return true
-    if (filter === 'Systems & Billing') {
+  const filteredProjects = useMemo(() => {
+    return projects.filter((p) => {
       return (
-        p.category.includes('Billing') ||
-        p.category.includes('Lending') ||
-        p.category.includes('Booking') ||
-        p.category.includes('NOC') ||
-        p.category.includes('Network') ||
-        p.category.includes('Operations')
+        filter === 'All' ||
+        (filter === 'Systems & Billing' &&
+          (p.category.includes('Billing') ||
+            p.category.includes('Lending') ||
+            p.category.includes('Booking') ||
+            p.category.includes('NOC') ||
+            p.category.includes('Network') ||
+            p.category.includes('Operations'))) ||
+        (filter === 'SaaS & Web' &&
+          (p.category.includes('SaaS') ||
+            p.category.includes('Academic') ||
+            p.category.includes('Healthcare'))) ||
+        (filter === 'GovTech & Civic' &&
+          (p.category.includes('Public') || p.category.includes('Transit')))
       )
-    }
-    if (filter === 'SaaS & Web') {
-      return (
-        p.category.includes('SaaS') ||
-        p.category.includes('Academic') ||
-        p.category.includes('Healthcare')
-      )
-    }
-    if (filter === 'GovTech & Civic') {
-      return p.category.includes('Public') || p.category.includes('Transit')
-    }
-    return true
-  }
+    })
+  }, [filter])
 
-  const filteredProjects = projects.filter(filterMatches)
+  const spotlight =
+    filteredProjects[Math.min(activeIndex, Math.max(0, filteredProjects.length - 1))] || projects[0]
 
   return (
-    <section id="projects" className="scroll-mt-28 space-y-6">
-      {/* Section Header */}
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-display">
-            {ui.selectedWork}
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-0.5">
-            {isFil
-              ? 'Mga live na portal ng kooperatiba, business systems, at web utilities'
-              : 'Production cooperative portals, business systems, and web utilities'}
-          </p>
+    <section id="projects" className="scroll-mt-24 ponytail-sec">
+      {/* Left Sticky Rail: 02 Projects */}
+      <div className="ponytail-sh">
+        <span className="no holo">02</span>
+        <div>{isFil ? 'Proyekto' : 'Projects'}</div>
+        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
+          10 Full Case Studies
         </div>
-        <span className="text-xs font-mono text-zinc-400 shrink-0">
-          {projects.length < 10 ? `0${projects.length}` : projects.length} {isFil ? 'Proyekto' : 'Projects'}
-        </span>
       </div>
 
-      {/* Filter Pills: Single-row horizontal container */}
-      <div className="flex items-center gap-1.5 p-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 w-fit max-w-full overflow-x-auto">
-        {(['All', 'Systems & Billing', 'SaaS & Web', 'GovTech & Civic'] as CategoryFilter[]).map(
-          (cat) => {
-            const isActive = filter === cat
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setFilter(cat)}
-                className={`relative whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 ${
-                  isActive
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 font-semibold shadow-xs'
-                    : 'text-zinc-600 hover:text-foreground dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
-                }`}
-              >
-                <span>{getCategoryLabel(cat)}</span>
-              </button>
-            )
-          }
-        )}
-      </div>
+      {/* Right Content Column with Vertical Blueprint Spine */}
+      <div className="chep-sec-body space-y-7">
+        <div>
+          <h2 className="ponytail-h2 text-foreground">
+            {isFil ? (
+              <>
+                Sampung buong sistema.
+                <br />
+                <em>Ginawa para sa totoong gumagamit.</em>
+              </>
+            ) : (
+              <>
+                Ten shipped systems.
+                <br />
+                <em>Built for real users.</em>
+              </>
+            )}
+          </h2>
+          <p className="mt-3 text-base text-[color:var(--soft)] max-w-[58ch]">
+            {isFil
+              ? 'Pumili ng sistema sa kaliwa upang suriin ang arkitektura, database schema, at live deployment.'
+              : 'Pick a system below to inspect its architecture, operational scope, and live deployment.'}
+          </p>
 
-      {/* Projects Grid: Balanced 2-Column Responsive Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {filteredProjects.map((project) => (
+          {/* ponytail.dev Text-Underline Switcher Tabs (.ponytail-switch) */}
+          <div className="ponytail-switch mt-6" role="tablist" aria-label="Project categories">
+            {(['All', 'Systems & Billing', 'SaaS & Web', 'GovTech & Civic'] as CategoryFilter[]).map(
+              (cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={filter === cat}
+                  onMouseEnter={playHover}
+                  onClick={() => {
+                    playClick()
+                    setFilter(cat)
+                    setActiveIndex(0)
+                  }}
+                >
+                  {getCategoryLabel(cat)}
+                </button>
+              )
+            )}
+          </div>
+        </div>
+
+        {/* ponytail.dev Section 05 Split-Pane Reviewer Box (.ponytail-rv) */}
+        <div className="ponytail-rv overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border">
+          {/* Left 5 Columns: Numbered System Index List */}
+          <div className="lg:col-span-5 divide-y divide-border">
+            {filteredProjects.map((project, idx) => {
+              const isSelected = project.index === spotlight.index
+              return (
+                <button
+                  key={project.index}
+                  type="button"
+                  onMouseEnter={() => {
+                    playHover()
+                    handleSelectProjectIndex(idx)
+                  }}
+                  onClick={() => {
+                    playClick()
+                    handleSelectProjectIndex(idx)
+                  }}
+                  className={`w-full text-left px-4 sm:px-5 py-3.5 grid grid-cols-[28px_1fr_auto] gap-3 items-baseline transition-colors ${
+                    isSelected
+                      ? 'bg-muted text-foreground'
+                      : 'text-muted-foreground hover:bg-muted/40 hover:text-foreground'
+                  }`}
+                >
+                  <span
+                    className={`font-mono text-xs ${
+                      isSelected ? 'holo font-extrabold' : 'text-[color:var(--faint)]'
+                    }`}
+                  >
+                    {project.index}
+                  </span>
+
+                  <div className="min-w-0">
+                    <p className="font-mono text-sm font-bold truncate text-foreground">
+                      {project.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground truncate mt-0.5">
+                      {project.category}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`font-mono text-[10px] uppercase tracking-wider ${
+                      project.live
+                        ? 'holo font-extrabold'
+                        : 'text-[color:var(--faint)]'
+                    }`}
+                  >
+                    {project.live ? 'LIVE' : project.repo ? 'CODE' : 'INTERNAL'}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Right 7 Columns: ponytail.dev Review Output Pane */}
           <div
-            key={project.index}
-            className="group relative flex flex-col justify-between rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-xs transition-all duration-300 hover:border-zinc-400 dark:hover:border-zinc-600 hover:-translate-y-1 hover:shadow-lg overflow-hidden"
+            ref={detailStageRef}
+            className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-6"
           >
-            <div>
-              {/* Optional Screenshot Preview Banner */}
-              {project.image && (
+            <div className="space-y-4">
+              {/* Command Prompt Header */}
+              <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs border-b border-border pb-3">
+                <div>
+                  <span className="text-[color:var(--faint)]">&rsaquo; </span>
+                  <span className="font-bold text-foreground">inspect --system {spotlight.index}</span>
+                </div>
+                <span className="holo font-bold">
+                  {spotlight.badge || spotlight.status || 'Operational'}
+                </span>
+              </div>
+
+              {spotlight.image && (
                 <div
-                  onClick={() => openProjectModal(project)}
-                  className="mb-4 relative -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 border-b border-zinc-100 dark:border-zinc-800/80 bg-zinc-100 dark:bg-zinc-950 overflow-hidden cursor-pointer group/thumb h-44 sm:h-48"
+                  onClick={() => openProjectModal(spotlight)}
+                  className="group relative rounded-xl overflow-hidden border border-border bg-black cursor-pointer aspect-[16/9]"
                 >
                   <img
-                    src={project.image}
-                    alt={`${project.name} UI preview`}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105"
+                    src={spotlight.image}
+                    alt={`${spotlight.name} screenshot`}
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                     loading="lazy"
                   />
-                  {/* Subtle Gradient & Hover Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3.5 text-white">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-medium border border-white/30 shadow-md">
-                      <Eye size={13} />
-                      <span>{isFil ? 'I-click para buksan ang detalye ng sistema' : 'Click to view system modal'}</span>
-                    </span>
-                    <span className="text-[10px] font-mono tracking-wider bg-black/60 px-2 py-0.5 rounded">
-                      PREVIEW
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-4 text-white">
+                    <span className="font-mono text-xs">{spotlight.name}</span>
+                    <span className="font-mono text-xs underline">
+                      {isFil ? 'Buksan ang buong case study →' : 'Open full case study →'}
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* Top Row: Index Badge & Status Indicator */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-zinc-100 dark:border-zinc-800/80">
-                <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400 font-semibold tracking-wider">
-                  PROJECT {project.index}
-                </span>
-
-                <div className="flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  </span>
-                  <span>{isFil && (project.status === 'Operational' || !project.status) ? 'Gumagana' : (project.status || 'Operational')}</span>
-                </div>
-              </div>
-
-              {/* Title & Category */}
-              <div className="space-y-1">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3
-                    onClick={() => openProjectModal(project)}
-                    className="font-display text-lg sm:text-xl font-bold text-foreground group-hover:text-zinc-800 dark:group-hover:text-zinc-100 transition-colors cursor-pointer"
-                  >
-                    {project.name}
-                  </h3>
-                  <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 shrink-0">
-                    {project.category}
-                  </span>
-                </div>
-                {project.fullName && (
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 font-medium">
-                    {project.fullName}
+              <div>
+                <h3 className="font-mono text-xl font-extrabold text-foreground tracking-tight">
+                  {spotlight.name}
+                </h3>
+                {spotlight.fullName && (
+                  <p className="text-xs font-mono text-muted-foreground mt-0.5">
+                    {spotlight.fullName}
                   </p>
                 )}
               </div>
 
-              {/* Description */}
-              <p className="mt-3 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
-                {t(project.description)}
+              <p className="text-sm text-[color:var(--soft)] leading-relaxed">
+                {t(spotlight.description)}
               </p>
 
-              {/* Core Features: Complete, cleanly styled tags */}
-              {project.focus && project.focus.length > 0 && (
-                <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800/80">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-2">
-                    {isFil ? 'Pangunahing Naihatid' : 'Key Deliverables'}
-                  </p>
-                  <ul className="space-y-1 text-xs text-zinc-600 dark:text-zinc-400">
-                    {project.focus.slice(0, 3).map((f, i) => (
-                      <li key={i} className="flex items-center gap-2">
-                        <span className="h-1 w-1 rounded-full bg-zinc-400 shrink-0" />
-                        <span className="truncate">{f}</span>
-                      </li>
+              {/* ponytail.dev dl / dt / dd Structured Specification List */}
+              {spotlight.focus && spotlight.focus.length > 0 && (
+                <dl className="grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-x-4 gap-y-2 pt-3 border-t border-border text-xs">
+                  <dt className="font-mono uppercase tracking-wider text-[color:var(--faint)]">
+                    {isFil ? 'Arkitektura' : 'Architecture'}
+                  </dt>
+                  <dd className="text-[color:var(--soft)] space-y-1">
+                    {spotlight.focus.slice(0, 4).map((item, i) => (
+                      <div key={i} className="flex items-start gap-2">
+                        <span className="font-mono text-[color:var(--faint)]">·</span>
+                        <span>{item}</span>
+                      </div>
                     ))}
-                  </ul>
-                </div>
+                  </dd>
+
+                  <dt className="font-mono uppercase tracking-wider text-[color:var(--faint)] pt-1">
+                    Stack
+                  </dt>
+                  <dd className="font-mono text-foreground pt-1">
+                    {spotlight.technologies.join(' · ')}
+                  </dd>
+                </dl>
               )}
             </div>
 
-            {/* Bottom Row: Tech Stack & Action Links */}
-            <div className="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 flex flex-col gap-3">
-              {/* Tech stack badge items */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                {project.technologies.slice(0, 5).map((tech) => (
-                  <span
-                    key={tech}
-                    className="skill-inner-shadow inline-flex items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 px-2 py-0.5 text-[11px] font-mono text-zinc-700 dark:text-zinc-300"
+            {/* Footer Action Links */}
+            <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
+              <div className="flex flex-wrap items-center gap-4">
+                {spotlight.live && (
+                  <a
+                    href={spotlight.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="holo font-extrabold inline-flex items-center gap-1.5 hover:opacity-85"
                   >
-                    <span aria-hidden="true" className="text-xs">
-                      {techIconMap[tech] || '•'}
-                    </span>
-                    <span>{tech}</span>
-                  </span>
-                ))}
-                {project.technologies.length > 5 && (
-                  <span className="text-[10px] font-mono text-zinc-400">
-                    +{project.technologies.length - 5}
-                  </span>
+                    <span>{isFil ? 'Buksan ang live site' : 'Open live site'}</span>
+                    <ExternalLink size={12} />
+                  </a>
+                )}
+
+                {spotlight.repo && (
+                  <a
+                    href={spotlight.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5"
+                  >
+                    <Github size={12} />
+                    <span>{isFil ? 'Tingnan ang source' : 'View source'}</span>
+                  </a>
                 )}
               </div>
 
-              {/* Action Links & Modal Trigger */}
-              <div className="flex items-center justify-between text-xs pt-1">
-                {/* Modal View Trigger Button */}
-                <button
-                  type="button"
-                  onClick={() => openProjectModal(project)}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
-                >
-                  <Eye size={13} />
-                  <span>{project.image ? 'Preview Output' : 'View Details'}</span>
-                  {project.image && (
-                    <Sparkles size={11} className="text-emerald-500 animate-pulse" />
-                  )}
-                </button>
-
-                <div className="flex items-center gap-3">
-                  {project.repo && (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Code: View source code for ${project.name}`}
-                      className="flex items-center gap-1 font-medium text-zinc-600 dark:text-zinc-300 hover:text-foreground transition-colors"
-                    >
-                      <Github aria-hidden="true" size={13} />
-                      <span>Code</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        size={10}
-                        className="text-zinc-500 dark:text-zinc-400"
-                      />
-                    </a>
-                  )}
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Live Site: Open live deployment for ${project.name}`}
-                      className="flex items-center gap-1 font-medium text-foreground hover:underline transition-colors"
-                    >
-                      <ExternalLink aria-hidden="true" size={13} />
-                      <span>Live Site</span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        size={10}
-                        className="text-zinc-500 dark:text-zinc-400"
-                      />
-                    </a>
-                  )}
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => openProjectModal(spotlight)}
+                className="inline-flex items-center gap-1.5 text-foreground font-bold hover:underline"
+              >
+                <Eye size={13} />
+                <span>{isFil ? 'Tingnan ang Case Study →' : 'View case study →'}</span>
+              </button>
             </div>
           </div>
-        ))}
+        </div>
       </div>
 
-      {/* Interactive Project Details & Output Modal */}
       <ProjectModal
         project={selectedProject}
         projectsList={projects}

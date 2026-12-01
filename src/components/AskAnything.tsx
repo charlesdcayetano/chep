@@ -112,35 +112,35 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
 
   const quickPrompts = [
     {
-      label: isFil ? 'Tech Stack' : 'Tech Stack',
+      label: isFil ? 'What technologies do you work with?' : 'What technologies do you work with?',
       query: isFil
         ? 'Ano-ano ang pangunahing tech stack at tools na gamit ni Chep?'
-        : "What is Chep's primary tech stack and daily tools?",
+        : 'What technologies do you work with?',
       icon: <Code2 size={13} />,
     },
     {
-      label: isFil ? 'LinkCoop & PVDCI' : 'LinkCoop & PVDCI',
+      label: isFil ? 'Tell me about recent projects & LinkCoop' : 'Tell me about recent projects & LinkCoop',
       query: isFil
         ? 'Ikwento mo ang tungkol sa LinkCoop, Hulamverde, at trabaho niya sa PVDCI Coop.'
-        : 'Tell me about LinkCoop, Hulamverde, and his work at PVDCI Coop.',
+        : 'Tell me about LinkCoop, Hulamverde, and his recent projects.',
       icon: <Briefcase size={13} />,
     },
     {
-      label: isFil ? 'Workstation & Gear' : 'Workstation & Gear',
+      label: isFil ? 'What gears & hardware do you use?' : 'What gears & hardware do you use?',
       query: isFil
         ? 'Anong laptop, monitor, keyboard, at desk setup ang gamit ni Chep?'
         : 'What laptop, monitor, keyboard, and desk gear does Chep use?',
       icon: <Laptop size={13} />,
     },
     {
-      label: isFil ? 'Paano Mag-Hire' : 'How to Hire',
+      label: isFil ? 'How can I contact you for work?' : 'How can I contact you for work?',
       query: isFil
         ? 'Bukas ba si Chep para sa trabaho o freelance projects? Paano siya kokontakin?'
-        : 'Is Chep open for hire or freelance projects? How can I contact him?',
+        : 'How can I contact Chep for work or freelance projects?',
       icon: <Mail size={13} />,
     },
     {
-      label: isFil ? 'Edukasyon & Certs' : 'Education & Certs',
+      label: isFil ? 'Education & 14 Certifications' : 'Education & 14 Certifications',
       query: isFil
         ? 'Saan nagtapos ng kolehiyo si Chep at anong certifications ang meron siya?'
         : 'Where did Chep graduate and what certifications does he hold?',
@@ -178,6 +178,20 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
         return `Dalubhasa si Chep sa mga sumusunod:\n\n• **Backend & Core:** Laravel 11/12, PHP 8.2, MySQL, PostgreSQL, Supabase, REST APIs, Inertia.js\n• **Frontend:** React, Next.js, Vue 3, TypeScript, Tailwind CSS, Bootstrap 5, Vite\n• **Tools, Cloud & Networking:** VS Code, Laragon & XAMPP, Tailscale & ZeroTier UI, Vercel, Render, Git/GitHub, Figma, Canva, at Photopea\n\nSanay siyang mag-build ng production business platforms mula relational database modeling hanggang sa malinis na UI.`
       }
       return `Chep specializes in:\n\n• **Backend & Systems:** Laravel 11/12, PHP 8.2, MySQL, PostgreSQL, Supabase, REST APIs, Inertia.js\n• **Frontend:** React, Next.js, Vue 3, TypeScript, Tailwind CSS, Bootstrap 5, Vite\n• **Tools, Cloud & Networking:** VS Code, Laragon & XAMPP, Tailscale & ZeroTier UI, Vercel, Render, Git/GitHub, Figma, Canva, and Photopea\n\nHe builds reliable relational schemas, automated financial billing workflows, and responsive interfaces.`
+    }
+
+    if (
+      q.includes('dahonari') ||
+      q.includes('lesson plan') ||
+      q.includes('bongbongan') ||
+      q.includes('paperless') ||
+      q.includes('deped') ||
+      q.includes('maayon')
+    ) {
+      if (isFil) {
+        return `Ang **Dahonari** ay isang **Modern, Paperless Lesson Plan System** na binuo ni Chep para sa **Bongbongan Elementary School** (District of Maayon — DepEd Schools Division of Capiz):\n\n• **100% Paperless Workflow:** Inaalis ang magastos na coupon bond sa pamamagitan ng 24/7 upload ng weekly Word (\`.docx\`) lesson plans.\n• **Dual Status Engine & Weekly Cut-off:** Awtomatikong nagta-tag ng **Advance** (3+ days bago ang Friday 5:00 PM Manila Time deadline), **On Time**, o **Late**.\n• **Principal Digital Review & Audit Trail:** May buong review state (**Submitted → Opened → Checked**) at strict file naming validation (\`LP_G[Grade]_[Section]_[Subject]_W[Week]_[LastName].docx\`).`
+      }
+      return `**Dahonari** is a **Modern, Paperless Lesson Plan System** engineered by Chep for **Bongbongan Elementary School** (District of Maayon — DepEd Schools Division of Capiz):\n\n• **100% Paperless Workflow:** Eliminates reams of costly coupon bonds by allowing educators to upload weekly Word (\`.docx\`) lesson plans anytime 24/7.\n• **Dual Status Engine & Weekly Cut-off:** Automatically tracks the Friday 5:00 PM Manila Time cut-off cycle and tags submissions as **Advance** (3+ days early), **On Time**, or **Late**.\n• **Principal Digital Review & Audit Trail:** Tracks review progression (**Submitted → Opened → Checked**) with strict file naming validation (\`LP_G[Grade]_[Section]_[Subject]_W[Week]_[LastName].docx\`).`
     }
 
     if (
@@ -311,10 +325,10 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
   }
 
   return (
-    <div className="pt-28 sm:pt-32 pb-16">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        {/* Top Back Navigation */}
-        <div className="mb-6 flex items-center justify-between">
+    <div className="space-y-8">
+      {/* ui.shadcn.com Header: Pill Back Button + Clean Heading */}
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {
@@ -322,65 +336,71 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
               onBackToHome('top')
             }}
             onMouseEnter={playHover}
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-background dark:bg-zinc-900/70 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-800 shadow-2xs transition-all active:scale-95"
+            className="group inline-flex h-9 items-center gap-2 rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-muted transition-colors"
           >
             <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
             <span>{isFil ? 'Bumalik sa Portfolio' : 'Back to Portfolio'}</span>
           </button>
 
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 px-2.5 py-1 text-[11px] font-mono text-muted-foreground">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            {isFil ? 'Instant Local AI' : 'Instant Portfolio AI'}
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3.5 py-1 text-xs font-mono font-medium text-foreground">
+            <span className="size-1.5 rounded-full bg-foreground" />
+            {isFil ? 'Online • Handang Tumulong' : 'Online • Ready to help'}
           </span>
         </div>
 
-        {/* Compact Header so entire workspace fits cleanly in viewport */}
-        <div className="mb-6 space-y-2 max-w-2xl">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground lowercase">
-            ask anything
+        <div className="space-y-2">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            {isFil ? "Chep's Portfolio Assistant" : "Chep's Portfolio Assistant"}
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
             {isFil
-              ? 'Magtanong tungkol sa aking karanasan, LinkCoop, tech stack, workstation gear, o availability — nananatili sa pwesto ang chat box habang nag-uusap.'
-              : 'Ask about my engineering experience, LinkCoop, tech stack, workstation gear, or availability — answers stream right inside this panel without jumping the page.'}
+              ? 'Magtanong tungkol sa aking karanasan, LinkCoop, Dahonari, tech stack, workstation gear, o availability — nananatili sa pwesto ang chat box habang nag-uusap.'
+              : "Hello! I'm Charles's Portfolio Assistant. Ask me anything about his tech stack, cooperative & school systems (LinkCoop, Dahonari & Hulamverde), gears used, or how to hire him."}
           </p>
         </div>
+      </div>
 
-        {/* shadcn/ui Card Container */}
-        <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950/80 shadow-sm overflow-hidden">
-          {/* Card Header */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50">
-            <div className="flex items-center gap-2.5">
-              <div className="flex size-7 items-center justify-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-foreground shadow-2xs">
-                <Bot size={14} />
-              </div>
-              <div>
-                <p className="text-xs font-semibold text-foreground leading-none">
-                  {isFil ? 'Chep Knowledge Assistant' : 'Chep Knowledge Assistant'}
-                </p>
-                <p className="text-[11px] text-muted-foreground mt-0.5">
-                  {isFil ? 'Sinasagot mula sa beripikadong portfolio data' : 'Grounded in verified portfolio & gear data'}
-                </p>
-              </div>
+      {/* ui.shadcn.com Rounded-3xl Portfolio Assistant Chat Card */}
+      <div className="shadcn-card overflow-hidden">
+        {/* Card Header with Avatar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80">
+          <div className="flex items-center gap-3">
+            <div className="relative size-9 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shrink-0">
+              <img
+                src="/images/Portfolio.webp"
+                alt={profile.name}
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-zinc-900" />
             </div>
-
-            {messages.length > 1 && (
-              <button
-                type="button"
-                onClick={handleClear}
-                className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 py-1 text-[11px] font-medium text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-900 transition-colors"
-              >
-                <Trash2 size={12} />
-                <span>{isFil ? 'I-reset' : 'Reset'}</span>
-              </button>
-            )}
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-foreground leading-none">
+                {isFil ? "Chep's Portfolio Assistant" : "Chep's Portfolio Assistant"}
+              </p>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 font-mono">
+                {isFil ? 'Beripikadong portfolio data' : 'Online • Grounded in verified portfolio data'}
+              </p>
+            </div>
           </div>
 
-          {/* Prompt Bar */}
-          <div className="px-4 sm:px-5 py-2.5 border-b border-zinc-100 dark:border-zinc-800/70 bg-zinc-50/30 dark:bg-zinc-900/20 flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground shrink-0 mr-1">
-              {isFil ? 'Tanong:' : 'Topics:'}
-            </span>
+          {messages.length > 1 && (
+            <button
+              type="button"
+              onClick={handleClear}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-900 transition-colors"
+            >
+              <Trash2 size={12} />
+              <span>{isFil ? 'I-reset' : 'Reset Chat'}</span>
+            </button>
+          )}
+        </div>
+
+        {/* Kroszborg Quick Questions Bar */}
+        <div className="px-4 sm:px-5 py-3 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50/60 dark:bg-zinc-900/40 space-y-2">
+          <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+            {isFil ? 'Mabilis na mga tanong:' : 'Quick questions:'}
+          </p>
+          <div className="flex flex-wrap items-center gap-1.5">
             {quickPrompts.map((p, idx) => (
               <button
                 key={idx}
@@ -390,13 +410,14 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
                   e.preventDefault()
                   handleSend(p.query)
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-foreground whitespace-nowrap transition-colors active:scale-[0.98] shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-muted text-xs font-medium text-foreground hover:bg-muted/80 transition-colors active:scale-[0.98]"
               >
                 {p.icon}
                 <span>{p.label}</span>
               </button>
             ))}
           </div>
+        </div>
 
           {/* Fixed-Height Internal Scroll Area — keeps the page stationary */}
           <div
@@ -515,13 +536,13 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
                     ? 'Magtanong tungkol sa projects, tech stack, gear, o career ni Chep...'
                     : 'Ask about projects, tech stack, gear setup, or availability...'
                 }
-                className="flex-1 h-10 px-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-foreground text-xs sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-300 transition-all"
+                className="flex-1 h-10 px-4 rounded-full bg-muted text-foreground text-xs sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-foreground transition-all"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isTyping}
                 aria-label="Send message"
-                className="inline-flex h-10 px-3.5 items-center justify-center gap-1.5 rounded-lg bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-950 text-xs font-medium disabled:opacity-40 disabled:pointer-events-none hover:opacity-90 active:scale-[0.98] transition-all shrink-0"
+                className="inline-flex h-10 px-5 items-center justify-center gap-1.5 rounded-full bg-foreground text-background text-xs font-medium disabled:opacity-40 disabled:pointer-events-none hover:opacity-90 active:scale-[0.98] transition-all shrink-0"
               >
                 <span className="hidden sm:inline">{isFil ? 'Ipadala' : 'Ask'}</span>
                 <CornerDownLeft size={13} className="hidden sm:inline opacity-70" />
@@ -529,7 +550,6 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
               </button>
             </div>
           </form>
-        </div>
       </div>
     </div>
   )

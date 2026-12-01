@@ -1,146 +1,160 @@
 import { useState } from 'react'
-import { Mail, Copy, Check, Send, ArrowUpRight } from 'lucide-react'
-import { FaGithub, FaLinkedin, FaFacebook, FaXTwitter } from 'react-icons/fa6'
 import { profile } from '../data/profile'
 import { useUi } from '../i18n/useUi'
-import { animateElasticClick } from '../utils/animeEffects'
-import { playClick, playSuccess } from '../utils/sound'
+import { playClick, playPop, playSuccess } from '../utils/sound'
+
+type ContactChannelTab = 'email' | 'linkcoop' | 'github' | 'social'
 
 export default function Contact() {
   const { ui, language } = useUi()
   const isFil = language === 'fil'
+  const [activeTab, setActiveTab] = useState<ContactChannelTab>('email')
   const [copied, setCopied] = useState(false)
 
-  const copyEmail = () => {
+  const channelCommands: Record<ContactChannelTab, { cmd: string; copyValue: string }> = {
+    email: {
+      cmd: `mailto:${profile.email}\n# Roxas City, Capiz · PVDCI Coop Main Office`,
+      copyValue: profile.email,
+    },
+    linkcoop: {
+      cmd: `open https://linkcoop.site\n# PVDCI Coop Cable Internet & Billing Production Portal`,
+      copyValue: 'https://linkcoop.site',
+    },
+    github: {
+      cmd: `open ${profile.github}\n# 10 Case Studies · 16 Built Systems · Open Source`,
+      copyValue: profile.github,
+    },
+    social: {
+      cmd: `linkedin: ${profile.linkedin}\nfacebook: ${profile.facebook}`,
+      copyValue: profile.linkedin,
+    },
+  }
+
+  const handleCopy = () => {
     playSuccess()
-    navigator.clipboard.writeText(profile.email)
+    navigator.clipboard.writeText(channelCommands[activeTab].copyValue)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
 
   return (
-    <section id="contact" className="scroll-mt-28 space-y-6">
-      <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
-        <div>
-          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground font-display">
-            {ui.contactHeading}
-          </h2>
-          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
-            {ui.contactText}
-          </p>
+    <section id="contact" className="scroll-mt-24 ponytail-sec">
+      {/* Left Sticky Rail: 08 Contact */}
+      <div className="ponytail-sh">
+        <span className="no holo">08</span>
+        <div>{ui.contactHeading}</div>
+        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
+          Direct Dispatch
         </div>
-        <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
-          {isFil ? 'Makipag-ugnayan' : 'Get in touch'}
-        </span>
       </div>
 
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/40 p-6 sm:p-8 space-y-6">
-        <div className="space-y-2">
-          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-wider font-mono">
-            {isFil ? 'Direktang Pagtatanong' : 'Direct Inquiry'}
-          </p>
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-foreground">
-                <Mail size={18} />
-              </span>
-              <div className="min-w-0">
-                <p className="text-xs text-zinc-600 dark:text-zinc-400 font-mono">
-                  {isFil ? 'Email Address' : 'Email Address'}
-                </p>
-                <p className="font-mono text-sm sm:text-base font-semibold text-foreground truncate">
-                  {profile.email}
-                </p>
-              </div>
-            </div>
+      {/* Right Content Column with Vertical Blueprint Spine */}
+      <div className="chep-sec-body space-y-7">
+        <h2 className="ponytail-h2 text-foreground">
+          {isFil ? (
+            <>
+              Isang linya.
+              <br />
+              <em>Direktang komunikasyon.</em>
+            </>
+          ) : (
+            <>
+              One direct line.
+              <br />
+              <em>Let&apos;s build your system.</em>
+            </>
+          )}
+        </h2>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={(e) => {
-                  animateElasticClick(e.currentTarget)
-                  copyEmail()
-                }}
-                aria-label="Copy email address"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 px-4 py-2 text-xs font-semibold shadow-xs hover:bg-zinc-200 dark:hover:bg-zinc-700 active:scale-95 transition-all"
-              >
-                {copied ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
-                <span>{copied ? (isFil ? 'Nakopya' : 'Copied') : (isFil ? 'Kopyahin' : 'Copy')}</span>
-              </button>
-              <a
-                href={`mailto:${profile.email}`}
-                onClick={(e) => {
-                  playClick()
-                  animateElasticClick(e.currentTarget)
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-foreground text-background px-4 py-2 text-xs font-semibold shadow-xs hover:opacity-90 active:scale-95 transition-all"
-              >
-                <Send size={13} />
-                <span>{isFil ? 'Mag-email' : 'Compose'}</span>
-              </a>
-            </div>
-          </div>
+        {/* ponytail.dev Text-Underline Switcher */}
+        <div className="ponytail-switch" role="tablist" aria-label="Contact channels">
+          {(
+            [
+              { id: 'email', label: 'Direct Email' },
+              { id: 'linkcoop', label: 'linkcoop.site' },
+              { id: 'github', label: 'GitHub' },
+              { id: 'social', label: 'LinkedIn & Social' },
+            ] as { id: ContactChannelTab; label: string }[]
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              onClick={() => {
+                playPop()
+                setActiveTab(tab.id)
+                setCopied(false)
+              }}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
-        {/* Social channels */}
-        <div className="pt-2 border-t border-zinc-200/80 dark:border-zinc-800">
-          <p className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3">
-            {isFil ? 'Mga Social at Developer Profile' : 'Social & Developer Profiles'}
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-foreground hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <FaGithub aria-hidden="true" size={14} />
-                <span>GitHub</span>
-              </span>
-              <ArrowUpRight size={12} className="text-zinc-400" />
-            </a>
+        {/* ponytail.dev Self-Contained Command Block + Copy Button */}
+        <div className="flex items-start justify-between gap-6 border-y border-border py-5">
+          <pre className="m-0 font-mono text-sm sm:text-base leading-loose whitespace-pre-wrap break-all text-foreground">
+            <span className="text-[color:var(--faint)] select-none">$ </span>
+            {channelCommands[activeTab].cmd}
+          </pre>
 
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-foreground hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <FaLinkedin aria-hidden="true" size={14} />
-                <span>LinkedIn</span>
-              </span>
-              <ArrowUpRight size={12} className="text-zinc-400" />
-            </a>
-
-            <a
-              href={profile.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-foreground hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <FaFacebook aria-hidden="true" size={14} />
-                <span>Facebook</span>
-              </span>
-              <ArrowUpRight size={12} className="text-zinc-400" />
-            </a>
-
-            <a
-              href={profile.x}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-xs font-medium text-foreground hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
-            >
-              <span className="flex items-center gap-2">
-                <FaXTwitter aria-hidden="true" size={14} />
-                <span>X (Twitter)</span>
-              </span>
-              <ArrowUpRight size={12} className="text-zinc-400" />
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="font-mono text-xs text-muted-foreground hover:text-foreground shrink-0 py-1.5"
+          >
+            {copied ? (isFil ? 'nakopya ✓' : 'copied ✓') : 'copy'}
+          </button>
         </div>
+
+        <div className="flex flex-wrap items-center gap-6 pt-1">
+          <a
+            href={`mailto:${profile.email}?subject=${encodeURIComponent('Project Inquiry — Charles D. Cayetano')}`}
+            onClick={playClick}
+            className="ponytail-pill"
+          >
+            <span>{isFil ? 'Magpadala ng Email' : 'Send direct email'}</span>
+          </a>
+
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={playClick}
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            GitHub →
+          </a>
+
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={playClick}
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            LinkedIn →
+          </a>
+        </div>
+
+        {/* ponytail.dev dl.cmds Reference Table */}
+        <dl className="grid grid-cols-1 sm:grid-cols-[max-content_1fr] gap-x-10 gap-y-3 pt-6 border-t border-border text-sm">
+          <dt className="font-mono text-xs sm:text-sm text-foreground">{profile.email}</dt>
+          <dd className="text-muted-foreground m-0">
+            {isFil ? 'pangunahing email — tugon sa loob ng 24 oras' : 'primary inbox — replies within 24 hours'}
+          </dd>
+
+          <dt className="font-mono text-xs sm:text-sm text-foreground">https://linkcoop.site</dt>
+          <dd className="text-muted-foreground m-0">
+            {isFil ? 'live production ISP & billing portal (PVDCI Coop)' : 'live production ISP & billing portal (PVDCI Coop)'}
+          </dd>
+
+          <dt className="font-mono text-xs sm:text-sm text-foreground">/gear · /resources · /ask</dt>
+          <dd className="text-muted-foreground m-0">
+            {isFil ? '26 hardware gears, 35 developer links, at AI assistant' : '26 hardware gears, 35 developer links, and AI assistant'}
+          </dd>
+        </dl>
       </div>
     </section>
   )

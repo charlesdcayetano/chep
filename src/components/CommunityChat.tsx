@@ -138,42 +138,39 @@ export default function CommunityChat({ onBackToHome }: CommunityChatProps) {
   }
 
   return (
-    <div className="min-h-screen pt-28 sm:pt-36 pb-24">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        {/* Top Back Navigation Pill */}
-        <div className="mb-8">
+    <div className="space-y-10">
+      {/* ui.shadcn.com Header: Pill Back Button + Clean Heading */}
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => onBackToHome('top')}
-            className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:text-foreground dark:hover:text-white hover:border-zinc-300 dark:hover:border-zinc-700 shadow-xs transition-all active:scale-95"
+            className="group inline-flex h-9 items-center gap-2 rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-muted transition-colors"
           >
             <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-0.5" />
             <span>{isFil ? 'Bumalik sa Portfolio' : 'Back to Portfolio'}</span>
           </button>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3.5 py-1 font-mono text-xs font-medium text-foreground">
+            <span className="size-1.5 rounded-full bg-foreground" />
+            {isFil ? 'Multilingual Safe Wall' : 'Multilingual Safe Wall'}
+          </span>
         </div>
 
-        {/* Hero Header */}
-        <div className="mb-10 space-y-4 max-w-2xl">
-          <div className="flex items-center gap-2">
-            <span className="flex size-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold">
-              {isFil ? 'Komunidad // Guestbook' : 'Developer Community & Guestbook'}
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight font-display text-foreground lowercase">
-            community chat
+        <div className="space-y-2">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
+            {isFil ? 'Guestbook & Community Wall' : 'Guestbook & Community Wall'}
           </h1>
-
-          <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
             {isFil
               ? 'Mag-iwan ng mensahe, batiin si Chep, magbahagi ng feedback sa mga proyekto, o kumonekta sa kapwa mga developer at bisita.'
-              : 'Leave a message, say hello, share feedback on the projects, or connect with fellow engineers and visitors.'}
+              : 'Leave a note, say hello, share feedback on the projects, or connect with fellow developers and visitors.'}
           </p>
         </div>
+      </div>
 
-        {/* Post Message Form Card */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900/70 p-5 sm:p-6 shadow-xs mb-10 space-y-5">
+      {/* Post Message Form Card */}
+      <div className="shadcn-card p-6 sm:p-8 space-y-5">
           <div className="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3">
             <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
               <MessageSquare size={16} className="text-emerald-500" />
@@ -314,7 +311,7 @@ export default function CommunityChat({ onBackToHome }: CommunityChatProps) {
               <button
                 type="submit"
                 disabled={!name.trim() || !message.trim()}
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-foreground text-background text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shadow-xs disabled:opacity-40 disabled:pointer-events-none"
+                className="inline-flex h-10 items-center gap-2 px-6 rounded-full bg-foreground text-background text-xs font-medium hover:opacity-90 active:scale-95 transition-all disabled:opacity-40 disabled:pointer-events-none"
               >
                 <Send size={13} />
                 <span>{isFil ? 'I-post ang Mensahe' : 'Post Message'}</span>
@@ -449,7 +446,6 @@ export default function CommunityChat({ onBackToHome }: CommunityChatProps) {
             )))}
           </div>
         </div>
-      </div>
     </div>
   )
 }

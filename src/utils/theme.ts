@@ -4,12 +4,13 @@ const STORAGE_KEY = 'cdc-theme'
 
 export function getStoredTheme(): Theme {
   const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
-  return 'system'
+  if (stored === 'light' || stored === 'dark' || 'system' === stored) return stored
+  return 'dark'
 }
 
 export function applyTheme(theme: Theme) {
-  const systemDark = typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
+  const systemDark =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
   const isDark = theme === 'dark' || (theme === 'system' && systemDark)
   if (typeof document !== 'undefined') {
     document.documentElement.classList.toggle('dark', isDark)
@@ -27,4 +28,3 @@ export function setTheme(theme: Theme) {
   localStorage.setItem(STORAGE_KEY, theme)
   applyTheme(theme)
 }
-
