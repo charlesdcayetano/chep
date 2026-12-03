@@ -36,9 +36,9 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', '"Hanken Grotesk"', 'sans-serif'],
-        sans: ['Inter', '"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
         content: '760px',

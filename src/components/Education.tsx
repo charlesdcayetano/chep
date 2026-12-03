@@ -6,39 +6,25 @@ export default function Education() {
   const isFil = language === 'fil'
 
   return (
-    <section id="education" className="scroll-mt-24 ponytail-sec">
-      {/* Left Sticky Rail: 06 Education */}
-      <div className="ponytail-sh">
-        <span className="no holo">06</span>
-        <div>{ui.background}</div>
-        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
-          Filamer Christian Univ.
-        </div>
+    <section id="education" className="scroll-mt-24 space-y-5">
+      <div className="flex items-baseline justify-between border-b border-border pb-3">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+          {ui.background}
+        </h2>
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">{education.year}</span>
       </div>
 
-      {/* Right Content Column with Vertical Blueprint Spine */}
-      <div className="chep-sec-body space-y-6">
-        <h2 className="ponytail-h2 text-foreground">
-          {t(education.degree)}
-          <br />
-          <em>
+      <div className="space-y-3">
+        <div>
+          <h3 className="text-base font-semibold text-foreground">{t(education.degree)}</h3>
+          <p className="text-sm text-muted-foreground mt-0.5">
             {t(education.school)} · {isFil ? `Batch ng ${education.year}` : `Class of ${education.year}`}
-          </em>
-        </h2>
+          </p>
+        </div>
 
-        <ol className="divide-y divide-border border-y border-border">
-          {education.additional.map((item, idx) => (
-            <li
-              key={idx}
-              className="py-3.5 grid grid-cols-[44px_1fr] gap-3 items-baseline text-sm"
-            >
-              <span className="font-mono text-xs text-[color:var(--faint)]">
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-              <span className="text-[color:var(--soft)]">{t(item)}</span>
-            </li>
-          ))}
-        </ol>
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {education.additional.map((item) => t(item)).join(' · ')}
+        </p>
       </div>
     </section>
   )

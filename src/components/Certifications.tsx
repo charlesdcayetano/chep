@@ -8,95 +8,63 @@ export default function Certifications() {
   const isFil = language === 'fil'
   const [showAll, setShowAll] = useState(false)
 
-  const visibleCerts = showAll ? certifications : certifications.slice(0, 7)
+  const visibleCerts = showAll ? certifications : certifications.slice(0, 6)
 
   return (
     <section
       id="certifications"
       aria-labelledby="certifications-title"
-      className="scroll-mt-24 ponytail-sec"
+      className="scroll-mt-24 space-y-5"
     >
-      {/* Left Sticky Rail: 07 Credentials */}
-      <div className="ponytail-sh">
-        <span className="no holo">07</span>
-        <div id="certifications-title">{ui.certifications}</div>
-        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
-          14 Verified Records
-        </div>
+      <div className="flex items-baseline justify-between border-b border-border pb-3">
+        <h2
+          id="certifications-title"
+          className="text-lg font-semibold tracking-tight text-foreground"
+        >
+          {ui.certifications}
+        </h2>
+        <span className="font-mono text-xs text-muted-foreground tabular-nums">
+          {certifications.length}
+        </span>
       </div>
 
-      {/* Right Content Column with Vertical Blueprint Spine (Strictly Non-Clickable) */}
-      <div className="chep-sec-body space-y-7">
-        <div>
-          <h2 className="ponytail-h2 text-foreground">
-            {isFil ? (
-              <>
-                Labing-apat na sertipikasyon.
-                <br />
-                <em>Beripikado ng DICT, TESDA, at iACADEMY.</em>
-              </>
-            ) : (
-              <>
-                Fourteen credentials.
-                <br />
-                <em>Verified by DICT, TESDA, and industry.</em>
-              </>
-            )}
-          </h2>
-          <p className="mt-3 text-base text-[color:var(--soft)] max-w-[58ch]">
-            {isFil
-              ? 'Mga pambansang pagsusulit at espesyalisadong sertipikasyon sa Python engineering, cybersecurity, at computer systems servicing.'
-              : 'National diagnostic examinations and specialized residencies in Python engineering, cybersecurity defense, and computer systems servicing.'}
-          </p>
-        </div>
-
-        <ol className="divide-y divide-border border-y border-border">
-          {visibleCerts.map((cert, idx) => (
-            <li
-              key={cert.id}
-              aria-label={`${cert.name}, ${cert.issuer} (${cert.year})`}
-              className="py-4 grid grid-cols-1 sm:grid-cols-[48px_1fr_auto] gap-2 sm:gap-5 items-baseline cursor-default select-none"
-            >
-              <span
-                className={`font-mono text-xs ${
-                  cert.featured ? 'holo font-extrabold' : 'text-[color:var(--faint)]'
-                }`}
-              >
-                {String(idx + 1).padStart(2, '0')}
-              </span>
-
-              <div className="min-w-0">
-                <p className="text-[15.5px] font-semibold text-foreground">{cert.name}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">{cert.issuer}</p>
-              </div>
-
-              <span className="font-mono text-xs text-muted-foreground tabular-nums sm:text-right">
-                {cert.year} · {isFil ? 'Beripikado' : 'Verified'}
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        {certifications.length > 7 && (
-          <button
-            type="button"
-            aria-expanded={showAll}
-            onClick={() => {
-              playClick()
-              setShowAll((prev) => !prev)
-            }}
-            className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
+      <ul className="divide-y divide-border">
+        {visibleCerts.map((cert) => (
+          <li
+            key={cert.id}
+            aria-label={`${cert.name}, ${cert.issuer} (${cert.year})`}
+            className="py-3.5 first:pt-1 flex items-baseline justify-between gap-4 cursor-default select-none"
           >
-            {showAll
-              ? isFil
-                ? '− Ipakita lamang ang unang 7 sertipikasyon'
-                : '− Show top 7 credentials only'
-              : isFil
-                ? `+ Ipakita ang lahat ng ${certifications.length} sertipikasyon (TESDA, SOC Defense & AMA)`
-                : `+ Show all ${certifications.length} credentials (TESDA, SOC Defense & AMA)`}
-          </button>
-        )}
-      </div>
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-foreground">{cert.name}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{cert.issuer}</p>
+            </div>
+            <span className="font-mono text-xs text-muted-foreground tabular-nums shrink-0">
+              {cert.year}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      {certifications.length > 6 && (
+        <button
+          type="button"
+          aria-expanded={showAll}
+          onClick={() => {
+            playClick()
+            setShowAll((prev) => !prev)
+          }}
+          className="text-xs font-medium text-muted-foreground hover:text-foreground underline underline-offset-4"
+        >
+          {showAll
+            ? isFil
+              ? 'Ipakita ang unang 6'
+              : 'Show fewer'
+            : isFil
+              ? `Ipakita ang lahat ng ${certifications.length} sertipikasyon`
+              : `Show all ${certifications.length} certifications`}
+        </button>
+      )}
     </section>
   )
 }

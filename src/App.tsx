@@ -23,7 +23,6 @@ const Resources = lazy(() => import('./components/Resources'))
 const AskAnything = lazy(() => import('./components/AskAnything'))
 const CommunityChat = lazy(() => import('./components/CommunityChat'))
 const TypingTest = lazy(() => import('./components/TypingTest'))
-const FloatingChatWidget = lazy(() => import('./components/FloatingChatWidget'))
 
 function DocumentLang() {
   const { language } = useLanguage()
@@ -144,7 +143,7 @@ function PortfolioContent() {
           </Suspense>
         )}
 
-        <div id="page-view" className="mx-auto max-w-[1220px] px-4 sm:px-7 pt-20 pb-16">
+        <div id="page-view" className="mx-auto max-w-[740px] px-6 sm:px-8 pt-28 pb-24">
           <AnimatePresence mode="wait">
             {currentPage === 'gear' && (
               <motion.div
@@ -262,64 +261,55 @@ function PortfolioContent() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <main id="main" className="min-w-0 space-y-10">
-                  {/* 00. Architectural Dossier Hero + Flagship Production Inspector */}
+                <main id="main" className="min-w-0 space-y-24">
+                  {/* Hero */}
                   <ProfileHeader />
 
-                  {/* Connected Blueprint Ledger Spine (01 through 08) */}
-                  <div className="pt-4">
-                    <Experience />
+                  {/* Experience */}
+                  <Experience />
 
-                    <Suspense fallback={null}>
-                      <DeferredSection id="projects" minHeight="480px">
-                        <Projects />
-                      </DeferredSection>
+                  <Suspense fallback={null}>
+                    <DeferredSection id="projects" minHeight="420px">
+                      <Projects />
+                    </DeferredSection>
 
-                      <DeferredSection id="about" minHeight="220px">
-                        <About />
-                      </DeferredSection>
+                    <DeferredSection id="about" minHeight="200px">
+                      <About />
+                    </DeferredSection>
 
-                      <DeferredSection id="skills" minHeight="240px">
-                        <Skills />
-                      </DeferredSection>
+                    <DeferredSection id="skills" minHeight="220px">
+                      <Skills />
+                    </DeferredSection>
 
-                      <DeferredSection id="journey" minHeight="320px">
-                        <InteractiveBento />
-                      </DeferredSection>
+                    <DeferredSection id="journey" minHeight="260px">
+                      <InteractiveBento />
+                    </DeferredSection>
 
-                      <DeferredSection id="education" minHeight="180px">
-                        <Education />
-                      </DeferredSection>
+                    <DeferredSection id="education" minHeight="160px">
+                      <Education />
+                    </DeferredSection>
 
-                      <DeferredSection id="github" minHeight="180px">
-                        <GithubActivity />
-                      </DeferredSection>
+                    <DeferredSection id="github" minHeight="160px">
+                      <GithubActivity />
+                    </DeferredSection>
 
-                      <DeferredSection id="certifications" minHeight="280px">
-                        <Certifications />
-                      </DeferredSection>
+                    <DeferredSection id="certifications" minHeight="240px">
+                      <Certifications />
+                    </DeferredSection>
 
-                      <DeferredSection id="contact" minHeight="260px">
-                        <Contact />
-                      </DeferredSection>
+                    <DeferredSection id="contact" minHeight="200px">
+                      <Contact />
+                    </DeferredSection>
 
-                      <DeferredSection id="footer" minHeight="100px">
-                        <Footer />
-                      </DeferredSection>
-                    </Suspense>
-                  </div>
+                    <DeferredSection id="footer" minHeight="80px">
+                      <Footer />
+                    </DeferredSection>
+                  </Suspense>
                 </main>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
-
-        {/* Global Floating Bottom-Right AI Portfolio Assistant Widget (Section 9) */}
-        {currentPage !== 'ask' && (
-          <Suspense fallback={null}>
-            <FloatingChatWidget onOpenFullPage={() => handleNavigate('ask')} />
-          </Suspense>
-        )}
       </div>
     </div>
   )

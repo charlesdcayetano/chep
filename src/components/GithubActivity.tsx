@@ -18,45 +18,32 @@ export default function GithubActivity() {
   }
 
   return (
-    <section id="github" className="scroll-mt-24 ponytail-sec">
-      <div className="ponytail-sh">
-        <span className="no holo">06.1</span>
-        <div>{ui.githubLabel}</div>
-        <div className="hidden lg:block mt-2 text-[10px] tracking-normal normal-case text-[color:var(--faint)]">
-          Commit Telemetry
-        </div>
+    <section id="github" className="scroll-mt-24 space-y-5">
+      <div className="flex items-baseline justify-between border-b border-border pb-3">
+        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+          {ui.githubLabel}
+        </h2>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-mono text-xs text-muted-foreground hover:text-foreground"
+        >
+          @{username} ↗
+        </a>
       </div>
 
-      <div className="chep-sec-body space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-mono text-lg sm:text-xl font-extrabold text-foreground tracking-tight">
-            github.com/{username}
-          </h3>
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-xs text-muted-foreground hover:text-foreground"
-          >
-            {ui.viewGithub} →
-          </a>
-        </div>
-
-        <div
-          ref={scroller}
-          className="overflow-x-auto rounded-2xl border border-border bg-card p-5"
-        >
-          <img
-            src={`https://ghchart.rshah.org/000000/${username}`}
-            alt={ui.githubChartAlt(profile.name)}
-            width={722}
-            height={112}
-            loading="lazy"
-            decoding="async"
-            onLoad={showLatest}
-            className="h-auto w-full min-w-[540px] grayscale dark:invert transition-opacity duration-300"
-          />
-        </div>
+      <div ref={scroller} className="overflow-x-auto rounded-lg border border-border p-4 sm:p-5">
+        <img
+          src={`https://ghchart.rshah.org/000000/${username}`}
+          alt={ui.githubChartAlt(profile.name)}
+          width={722}
+          height={112}
+          loading="lazy"
+          decoding="async"
+          onLoad={showLatest}
+          className="h-auto w-full min-w-[540px] grayscale dark:invert"
+        />
       </div>
     </section>
   )
