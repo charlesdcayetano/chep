@@ -15,8 +15,8 @@ export const currentJob: {
   period: { en: 'Nov 2025 – Present', fil: 'Nob 2025 – Kasalukuyan' },
   description: [
     {
-      en: 'Lead developer for core cooperative platforms — LinkCoop (linkcoop.site — Cable Internet & Billing Management System), Hulamverde (Loan Management & Billing System), and PVDCI IP Tracker (Subscriber & Modem NOC) — alongside maintaining and updating the official PVDCI website.',
-      fil: 'Lead developer para sa mga pangunahing sistema ng kooperatiba — LinkCoop (linkcoop.site — Cable Internet & Billing Management System), Hulamverde (Loan Management & Billing System), at PVDCI IP Tracker (Subscriber & Modem NOC) — kasabay ng pagpapaunlad at pagpapanatili ng opisyal na PVDCI website.',
+      en: 'Lead developer for core cooperative platforms — LinkCoop (linkcoop.site — Cooperative Financial, Loan & Cable Internet Billing System) and PVDCI IP Tracker (Subscriber & Modem NOC) — alongside maintaining and updating the official PVDCI website.',
+      fil: 'Lead developer para sa mga pangunahing sistema ng kooperatiba — LinkCoop (linkcoop.site — Cooperative Financial, Loan & Cable Internet Billing System) at PVDCI IP Tracker (Subscriber & Modem NOC) — kasabay ng pagpapaunlad at pagpapanatili ng opisyal na PVDCI website.',
     },
     {
       en: 'Engineered automated workflows for subscriber billing, loan amortization schedules, and interest computation, while consolidating, validating, and submitting monthly credit data reports to the Credit Information Corporation (CIC).',

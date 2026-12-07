@@ -1,8 +1,10 @@
 import { useState, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { projects, type Project } from '../data/projects'
 import { useUi } from '../i18n/useUi'
 import ProjectModal from './ProjectModal'
 import { playClick } from '../utils/sound'
+import { KROSZ_EASE } from './MotionReveal'
 
 type CategoryFilter = 'All' | 'Systems & Billing' | 'SaaS & Web' | 'GovTech & Civic'
 
@@ -55,13 +57,19 @@ export default function Projects() {
   }, [filter])
 
   return (
-    <section id="projects" className="scroll-mt-24 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 border-b border-border pb-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
-          {isFil ? 'Mga Proyekto' : 'Selected Projects'}
-        </h2>
+    <section id="projects" className="scroll-mt-24 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-3">
+        <div className="flex items-baseline gap-2">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            {isFil ? 'Mga Proyekto' : 'Selected Projects'}
+          </h2>
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+            ({filteredProjects.length})
+          </span>
+        </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs">
+        {/* Sliding Solid Pill Filter Tabs */}
+        <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-muted/50 p-1">
           {(['All', 'Systems & Billing', 'SaaS & Web', 'GovTech & Civic'] as CategoryFilter[]).map(
             (cat) => {
               const isActive = filter === cat
@@ -73,13 +81,18 @@ export default function Projects() {
                     playClick()
                     setFilter(cat)
                   }}
-                  className={`pb-0.5 transition-colors ${
-                    isActive
-                      ? 'text-foreground font-semibold border-b border-foreground'
-                      : 'text-muted-foreground hover:text-foreground'
+                  className={`relative px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+                    isActive ? 'text-background' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  {getCategoryLabel(cat)}
+                  {isActive && (
+                    <motion.span
+                      layoutId="krosz-project-tab"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-foreground -z-10"
+                    />
+                  )}
+                  <span className="relative z-10">{getCategoryLabel(cat)}</span>
                 </button>
               )
             }
@@ -87,76 +100,98 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+      {/* kroszborg.co Bordered Monochrome Project Cards */}
+      <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {filteredProjects.map((project) => (
-          <article key={project.index} className="flex flex-col justify-between space-y-4 group">
-            <div className="space-y-3.5">
+          <motion.article
+            layout
+            key={project.index}
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.25, ease: KROSZ_EASE }}
+            className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between group hover:border-foreground/40 transition-colors"
+          >
+            <div>
               {project.image && (
                 <div
                   onClick={() => openProjectModal(project)}
-                  className="cursor-pointer overflow-hidden rounded-lg border border-border bg-muted aspect-[16/10]"
+                  className="cursor-pointer overflow-hidden border-b border-border bg-muted aspect-[16/10]"
                 >
                   <img
                     src={project.image}
                     alt={project.name}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top grayscale transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
               )}
 
-              <div className="space-y-1.5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-base font-semibold text-foreground">
+              <div className="p-5 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="text-base font-bold text-foreground leading-snug">
                     {project.name}
                   </h3>
-                  <span className="font-mono text-[11px] text-muted-foreground shrink-0">
-                    {project.live ? 'Live' : project.repo ? 'Open source' : 'Internal'}
+                  <span className="rounded-full border border-border bg-muted px-2 py-0.5 font-mono text-[10px] text-foreground shrink-0">
+                    {project.live ? 'Live' : project.repo ? 'Code' : 'Internal'}
                   </span>
                 </div>
 
-                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3">
                   {t(project.description)}
                 </p>
 
-                <p className="font-mono text-[11px] text-muted-foreground pt-1">
-                  {project.technologies.slice(0, 4).join(' · ')}
-                </p>
+                <div className="flex flex-wrap gap-1 pt-1">
+                  {project.technologies.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[10px] text-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 pt-1 text-xs font-medium">
-              {project.live && (
-                <a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground underline underline-offset-4 hover:opacity-75"
-                >
-                  Live site ↗
-                </a>
-              )}
-              {project.repo && (
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Source ↗
-                </a>
-              )}
+            <div className="px-5 py-3 border-t border-border flex items-center justify-between gap-3 text-xs font-medium">
+              <div className="flex items-center gap-3">
+                {project.live ? (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors"
+                  >
+                    <span className="size-1.5 rounded-full bg-emerald-500" />
+                    <span>Operational ↗</span>
+                  </a>
+                ) : project.repo ? (
+                  <a
+                    href={project.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    Source ↗
+                  </a>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-[11px] text-muted-foreground">
+                    <span className="size-1.5 rounded-full bg-foreground/50" />
+                    <span>Internal</span>
+                  </span>
+                )}
+              </div>
+
               <button
                 type="button"
                 onClick={() => openProjectModal(project)}
-                className="text-muted-foreground hover:text-foreground ml-auto"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
-                {isFil ? 'Detalye →' : 'Case study →'}
+                {isFil ? 'Detalye →' : 'View Details →'}
               </button>
             </div>
-          </article>
+          </motion.article>
         ))}
-      </div>
+      </motion.div>
 
       <ProjectModal
         project={selectedProject}

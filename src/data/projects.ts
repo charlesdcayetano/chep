@@ -19,13 +19,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: '01',
-    name: 'LinkCoop (HulamVerde)',
+    name: 'LinkCoop',
     fullName: 'Multi-Tenant Cooperative Financial & Operations Management Platform',
     category: 'Cooperative Financial & Billing',
     description:
       'Multi-tenant cooperative financial, ISP billing, and operations management platform with Spatie RBAC, automated member loan ledgers, QR Ph payment reconciliation, and real-time subscriber provisioning.',
     image: '/images/projects/linkcoop.png',
-    screenshots: ['/images/projects/linkcoop.png', '/images/projects/hulamverde.png'],
+    screenshots: ['/images/projects/linkcoop.png'],
     live: 'https://linkcoop.site',
     status: 'In Active Production',
     technologies: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Spatie RBAC', 'Tailwind CSS', 'QR Ph'],
@@ -134,26 +134,6 @@ export const projects: Project[] = [
   },
   {
     index: '06',
-    name: 'Hulamverde Core',
-    fullName: 'Dedicated Loan Amortization & Credit Ledger Engine',
-    category: 'Financial & Lending Management',
-    description:
-      'End-to-end loan management and credit accounting module developed for cooperative lending. Automates member loan applications, credit scoring workflows, amortization schedules, interest/penalty computations, and collection logs.',
-    image: '/images/projects/hulamverde.png',
-    screenshots: ['/images/projects/hulamverde.png'],
-    status: 'In Active Production',
-    technologies: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS', 'JavaScript'],
-    focus: [
-      'Member loan applications & credit approval',
-      'Automated amortization schedules',
-      'Interest, penalty & balance computation',
-      'Payment collection & billing logs',
-      'Financial audit & collection reports',
-    ],
-    badge: 'FinTech Ledger',
-  },
-  {
-    index: '07',
     name: 'CSAS',
     fullName: 'Chep Smart Academic System',
     category: 'Academic Management',

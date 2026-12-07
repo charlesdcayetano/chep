@@ -29,9 +29,8 @@ export default function About() {
                 className="text-foreground font-medium underline underline-offset-4"
               >
                 LinkCoop
-              </a>
-              , <strong className="text-foreground font-medium">Hulamverde</strong>, at mga internal
-              network tool ng opisina.
+              </a>{' '}
+              at mga internal network tool ng opisina.
             </p>
             <p>
               Nagtayo rin ako ng <strong className="text-foreground font-medium">Dahonari</strong>{' '}
@@ -44,8 +43,7 @@ export default function About() {
             <p>
               I work as an IT Assistant and full-stack developer at{' '}
               <strong className="text-foreground font-medium">PVDCI Coop</strong>, where I build and
-              maintain <a href="https://linkcoop.site" target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline underline-offset-4">LinkCoop</a>,{' '}
-              <strong className="text-foreground font-medium">Hulamverde</strong>, and internal
+              maintain <a href="https://linkcoop.site" target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline underline-offset-4">LinkCoop</a> and internal
               branch network tools alongside monthly Credit Information Corporation (CIC) reporting.
             </p>
             <p>

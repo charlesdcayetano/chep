@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Charles D. Cayetano',
   handle: 'Chep',
-  title: 'Full-Stack Developer',
+  title: 'IT Assistant - Software Developer',
   location: 'Roxas City, Capiz, Philippines',
   availability: 'Available for Engineering Roles',
   email: 'cayetanocharlesd92000@gmail.com',

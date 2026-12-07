@@ -33,16 +33,16 @@ export default function GithubActivity() {
         </a>
       </div>
 
-      <div ref={scroller} className="overflow-x-auto rounded-lg border border-border p-4 sm:p-5">
+      <div ref={scroller} className="overflow-x-auto rounded-xl border border-border bg-card p-4 sm:p-5">
         <img
-          src={`https://ghchart.rshah.org/000000/${username}`}
+          src={`https://ghchart.rshah.org/26a641/${username}`}
           alt={ui.githubChartAlt(profile.name)}
           width={722}
           height={112}
           loading="lazy"
           decoding="async"
           onLoad={showLatest}
-          className="h-auto w-full min-w-[540px] grayscale dark:invert"
+          className="h-auto w-full min-w-[540px]"
         />
       </div>
     </section>

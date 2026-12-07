@@ -18,48 +18,72 @@ export default function Contact() {
   return (
     <section id="contact" className="scroll-mt-24 space-y-6">
       <div className="flex items-baseline justify-between border-b border-border pb-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+        <h2 className="text-xl font-bold tracking-tight text-foreground">
           {ui.contactHeading}
         </h2>
+        <span className="font-mono text-xs text-muted-foreground">
+          {isFil ? 'Bukas para sa Proyekto' : 'Available'}
+        </span>
       </div>
 
-      <p className="text-sm sm:text-[15px] text-[color:var(--soft)] leading-[1.8] max-w-[58ch]">
-        {isFil
-          ? 'Kung may proyekto kang gustong pag-usapan o naghahanap ka ng full-stack developer, mag-email ka lang nang direkta.'
-          : 'If you have a project in mind or need a full-stack developer for your team, send me an email directly.'}
-      </p>
+      <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
+        <div className="flex items-center gap-3.5">
+          <img
+            src="/images/Portfolio.webp"
+            alt={profile.name}
+            width={44}
+            height={44}
+            loading="lazy"
+            className="size-11 rounded-full object-cover border border-border shrink-0"
+          />
+          <div>
+            <h3 className="text-base font-bold text-foreground">
+              {isFil ? 'Mag-usap tayo tungkol sa proyekto mo.' : "Let's build something together."}
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+              {isFil
+                ? 'Direktang email para sa full-stack roles o custom web systems.'
+                : 'Direct email for full-stack roles, cooperative systems, or school platforms.'}
+            </p>
+          </div>
+        </div>
 
-      <div className="flex flex-wrap items-center gap-4">
-        <a
-          href={`mailto:${profile.email}`}
-          onClick={playClick}
-          className="inline-flex h-10 items-center justify-center rounded-full bg-foreground text-background px-5 text-sm font-medium hover:opacity-90 transition-opacity"
-        >
-          {isFil ? 'Mag-email sa akin' : 'Email me'}
-        </a>
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
+          <span className="font-mono text-xs sm:text-sm text-foreground">{profile.email}</span>
 
-        <button
-          type="button"
-          onClick={copyEmail}
-          className="font-mono text-xs text-muted-foreground hover:text-foreground underline underline-offset-4"
-        >
-          {copied ? (isFil ? 'Nakopya na ang email' : 'Email copied') : profile.email}
-        </button>
-      </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex h-9 items-center justify-center rounded-full border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-muted transition-colors"
+            >
+              {copied ? (isFil ? 'Nakopya' : 'Copied') : isFil ? 'Kopyahin' : 'Copy email'}
+            </button>
 
-      <div className="flex flex-wrap items-center gap-5 pt-2 text-sm text-muted-foreground">
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-          GitHub ↗
-        </a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-          LinkedIn ↗
-        </a>
-        <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-          Facebook ↗
-        </a>
-        <a href={profile.x} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-          X ↗
-        </a>
+            <a
+              href={`mailto:${profile.email}`}
+              onClick={playClick}
+              className="inline-flex h-9 items-center justify-center rounded-full bg-foreground text-background px-4 text-xs font-semibold hover:opacity-90 transition-opacity"
+            >
+              {isFil ? 'Mag-email' : 'Email me'}
+            </a>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-5 pt-3 border-t border-border text-xs text-muted-foreground">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+            GitHub ↗
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+            LinkedIn ↗
+          </a>
+          <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+            Facebook ↗
+          </a>
+          <a href={profile.x} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+            X ↗
+          </a>
+        </div>
       </div>
     </section>
   )

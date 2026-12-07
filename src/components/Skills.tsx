@@ -7,26 +7,34 @@ export default function Skills() {
   return (
     <section id="skills" className="scroll-mt-24 space-y-6">
       <div className="flex items-baseline justify-between border-b border-border pb-3">
-        <h2 className="text-lg font-semibold tracking-tight text-foreground">
+        <h2 className="text-xl font-bold tracking-tight text-foreground">
           {ui.skills}
         </h2>
+        <span className="font-mono text-xs text-muted-foreground">Core Stack</span>
       </div>
 
-      <dl className="divide-y divide-border">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {skillGroups.map((group) => (
           <div
             key={group.label}
-            className="py-4 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2 sm:gap-6 items-baseline"
+            className="rounded-2xl border border-border bg-card p-5 space-y-3"
           >
-            <dt className="text-xs font-medium text-muted-foreground">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {ui.skillGroups[group.label] ?? group.label}
-            </dt>
-            <dd className="text-sm text-foreground leading-relaxed m-0">
-              {group.skills.join(', ')}
-            </dd>
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {group.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-xs text-foreground"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
         ))}
-      </dl>
+      </div>
     </section>
   )
 }

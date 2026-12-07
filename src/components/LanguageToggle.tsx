@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { Language } from '../i18n/LanguageContext'
 import { useUi } from '../i18n/useUi'
@@ -16,27 +17,35 @@ export default function LanguageToggle() {
     <div
       role="group"
       aria-label={ui.languageLabel}
-      className="inline-flex h-8 items-center gap-0.5 rounded-[4px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-0.5"
+      className="inline-flex h-8 items-center rounded-full border border-border bg-muted/70 p-0.5"
     >
-      {options.map((opt) => (
-        <button
-          key={opt.value}
-          type="button"
-          aria-label={opt.fullLabel}
-          aria-pressed={language === opt.value}
-          onClick={() => {
-            playPop()
-            setLanguage(opt.value)
-          }}
-          className={`h-full rounded-[3px] px-2 font-mono text-[11px] font-semibold transition-all duration-150 ${
-            language === opt.value
-              ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-2xs'
-              : 'text-zinc-500 hover:text-foreground dark:text-zinc-400 dark:hover:text-white'
-          }`}
-        >
-          {opt.label}
-        </button>
-      ))}
+      {options.map((opt) => {
+        const isActive = language === opt.value
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            aria-label={opt.fullLabel}
+            aria-pressed={isActive}
+            onClick={() => {
+              playPop()
+              setLanguage(opt.value)
+            }}
+            className={`relative h-full rounded-full px-2.5 font-mono text-[11px] font-medium transition-colors ${
+              isActive ? 'text-background font-semibold' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {isActive && (
+              <motion.span
+                layoutId="krosz-lang-pill"
+                transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                className="absolute inset-0 rounded-full bg-foreground -z-10"
+              />
+            )}
+            <span className="relative z-10">{opt.label}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }

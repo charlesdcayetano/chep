@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
@@ -20,6 +21,14 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
     currentPage === 'home' ? 'experience' : currentPage
   )
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (currentPage !== 'home') setActiveSection(currentPage)
@@ -41,7 +50,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          const sections = ['experience', 'projects', 'about', 'contact']
+          const sections = ['experience', 'projects', 'skills', 'about', 'contact']
           const scrollPos = window.scrollY + 240
           for (const sectionId of sections) {
             const el = document.getElementById(sectionId)
@@ -63,6 +72,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
   const sectionLinks = [
     { id: 'experience', label: language === 'fil' ? 'Karanasan' : 'Work', href: '#experience' },
     { id: 'projects', label: language === 'fil' ? 'Proyekto' : 'Projects', href: '#projects' },
+    { id: 'skills', label: 'Skills', href: '#skills' },
     { id: 'about', label: language === 'fil' ? 'Tungkol' : 'About', href: '#about' },
     { id: 'contact', label: language === 'fil' ? 'Kontak' : 'Contact', href: '#contact' },
   ]
@@ -81,75 +91,100 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
 
   return (
     <>
-      <header className="krosz-nav fixed top-0 inset-x-0 z-50 h-16">
-        <nav
-          aria-label="Main Navigation"
-          className="mx-auto max-w-[740px] h-full px-6 sm:px-8 flex items-center justify-between gap-4"
+      {/* Exact kroszborg.co Morphing Floating Pill Navbar (shrinks smoothly on scroll) */}
+      <header className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none">
+        <div
+          className={`mx-auto transition-all duration-300 ease-out ${
+            isScrolled ? 'max-w-[640px]' : 'max-w-[1000px]'
+          }`}
         >
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={mobileMenuOpen}
-              className="flex md:hidden size-8 items-center justify-center rounded-md border border-border text-foreground"
-            >
-              {mobileMenuOpen ? <X size={15} /> : <Menu size={15} />}
-            </button>
+          <nav
+            aria-label="Main Navigation"
+            className="pointer-events-auto flex items-center justify-between gap-2 rounded-full border border-border bg-background/80 backdrop-blur-xl px-4 py-2 shadow-sm"
+          >
+            {/* Left: Avatar + Handle */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileMenuOpen}
+                className="flex md:hidden size-8 items-center justify-center rounded-full bg-muted text-foreground"
+              >
+                {mobileMenuOpen ? <X size={15} /> : <Menu size={15} />}
+              </button>
 
-            <a
-              href="#top"
-              onClick={(e) => {
-                e.preventDefault()
-                playClick()
-                if (currentPage !== 'home') {
-                  onNavigate?.('home', 'top')
-                } else {
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                }
-              }}
-              className="text-sm font-semibold tracking-tight text-foreground hover:opacity-75 transition-opacity"
-            >
-              {profile.name}
-            </a>
-          </div>
-
-          <div className="hidden md:flex items-center gap-6">
-            {sectionLinks.map((link) => {
-              const isActive = currentPage === 'home' && activeSection === link.id
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleLinkClick(link.id, link.href)
-                  }}
-                  className={`text-sm transition-colors ${
-                    isActive
-                      ? 'text-foreground font-semibold'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:inline-flex">
-              <LanguageToggle />
+              <a
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault()
+                  playClick()
+                  if (currentPage !== 'home') {
+                    onNavigate?.('home', 'top')
+                  } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' })
+                  }
+                }}
+                className="flex items-center gap-2 pl-0.5 pr-1 hover:opacity-80 transition-opacity"
+              >
+                <img
+                  src="/images/Portfolio.webp"
+                  alt={profile.name}
+                  width={26}
+                  height={26}
+                  className="size-[26px] rounded-full object-cover border border-border"
+                />
+                <span className="text-sm font-semibold tracking-tight text-foreground">
+                  {profile.handle}
+                </span>
+              </a>
             </div>
-            <ThemeToggle />
-          </div>
-        </nav>
+
+            {/* Center: Sliding Spring Pill Navigation */}
+            <div className="hidden md:flex items-center gap-0.5">
+              {sectionLinks.map((link) => {
+                const isActive = currentPage === 'home' && activeSection === link.id
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleLinkClick(link.id, link.href)
+                    }}
+                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                      isActive ? 'text-background' : 'text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="krosz-nav-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-foreground -z-10"
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
+                  </a>
+                )
+              })}
+            </div>
+
+            {/* Right: Language + Theme */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <div className="hidden sm:inline-flex">
+                <LanguageToggle />
+              </div>
+              <ThemeToggle />
+            </div>
+          </nav>
+        </div>
       </header>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-16 z-40 border-b border-border bg-background px-6 py-5 space-y-3 md:hidden">
-          <div className="flex flex-col space-y-2.5">
-            {sectionLinks.map((link) => (
+        <div className="fixed inset-x-4 top-[72px] z-40 mx-auto max-w-sm rounded-2xl border border-border bg-background/95 backdrop-blur-md p-3 shadow-xl space-y-1 md:hidden">
+          {sectionLinks.map((link) => {
+            const isActive = currentPage === 'home' && activeSection === link.id
+            return (
               <a
                 key={link.id}
                 href={link.href}
@@ -157,13 +192,17 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
                   e.preventDefault()
                   handleLinkClick(link.id, link.href)
                 }}
-                className="text-sm font-medium text-foreground py-1"
+                className={`block px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${
+                  isActive
+                    ? 'bg-foreground text-background font-semibold'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                }`}
               >
                 {link.label}
               </a>
-            ))}
-          </div>
-          <div className="pt-3 border-t border-border">
+            )
+          })}
+          <div className="pt-2 mt-2 border-t border-border px-1">
             <LanguageToggle />
           </div>
         </div>

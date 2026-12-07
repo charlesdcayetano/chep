@@ -6,6 +6,8 @@ import Nav, { type NavPage } from './components/Nav'
 import ProfileHeader from './components/ProfileHeader'
 import Experience from './components/Experience'
 import DeferredSection from './components/DeferredSection'
+import { ScrollProgress, MotionReveal } from './components/MotionReveal'
+import SmoothScroll from './components/SmoothScroll'
 import { animatePageEntrance } from './utils/animeEffects'
 
 const Projects = lazy(() => import('./components/Projects'))
@@ -125,7 +127,13 @@ function PortfolioContent() {
       <div className="krosz-noise" aria-hidden="true" />
 
       <div className="relative z-10">
-        {/* Floating Morphing Glassmorphic Pill Navbar (kroszborg.co) */}
+        {/* Lenis Momentum Smooth Scrolling (exact kroszborg.co smoothness) */}
+        <SmoothScroll />
+
+        {/* Smooth Top Reading Progress Bar (kroszborg.co) */}
+        <ScrollProgress />
+
+        {/* Top Navigation Bar */}
         <Nav
           onOpenSearch={() => setIsSearchOpen(true)}
           currentPage={currentPage}
@@ -143,7 +151,7 @@ function PortfolioContent() {
           </Suspense>
         )}
 
-        <div id="page-view" className="mx-auto max-w-[740px] px-6 sm:px-8 pt-28 pb-24">
+        <div id="page-view" className="mx-auto max-w-[1140px] px-5 sm:px-6 pt-28 sm:pt-32 pb-16">
           <AnimatePresence mode="wait">
             {currentPage === 'gear' && (
               <motion.div
@@ -261,51 +269,72 @@ function PortfolioContent() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <main id="main" className="min-w-0 space-y-24">
-                  {/* Hero */}
-                  <ProfileHeader />
+                {/* Exact kroszborg.co 2-Column Sticky Left Sidebar (~300px) + Right Scrollable Content */}
+                <div className="flex flex-col gap-12 lg:flex-row lg:items-start">
+                  {/* Left Sticky Sidebar (ProfileHeader) */}
+                  <aside className="w-full lg:w-[300px] lg:shrink-0 lg:sticky lg:top-24">
+                    <ProfileHeader />
+                  </aside>
 
-                  {/* Experience */}
-                  <Experience />
+                  {/* Right Scrollable Main Content */}
+                  <main id="main" className="flex-1 min-w-0 space-y-16">
+                    <Experience />
 
-                  <Suspense fallback={null}>
-                    <DeferredSection id="projects" minHeight="420px">
-                      <Projects />
-                    </DeferredSection>
+                    <Suspense fallback={null}>
+                      <DeferredSection id="projects" minHeight="420px">
+                        <MotionReveal>
+                          <Projects />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="about" minHeight="200px">
-                      <About />
-                    </DeferredSection>
+                      <DeferredSection id="skills" minHeight="220px">
+                        <MotionReveal>
+                          <Skills />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="skills" minHeight="220px">
-                      <Skills />
-                    </DeferredSection>
+                      <DeferredSection id="about" minHeight="200px">
+                        <MotionReveal>
+                          <About />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="journey" minHeight="260px">
-                      <InteractiveBento />
-                    </DeferredSection>
+                      <DeferredSection id="journey" minHeight="260px">
+                        <MotionReveal>
+                          <InteractiveBento />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="education" minHeight="160px">
-                      <Education />
-                    </DeferredSection>
+                      <DeferredSection id="education" minHeight="160px">
+                        <MotionReveal>
+                          <Education />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="github" minHeight="160px">
-                      <GithubActivity />
-                    </DeferredSection>
+                      <DeferredSection id="github" minHeight="160px">
+                        <MotionReveal>
+                          <GithubActivity />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="certifications" minHeight="240px">
-                      <Certifications />
-                    </DeferredSection>
+                      <DeferredSection id="certifications" minHeight="240px">
+                        <MotionReveal>
+                          <Certifications />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="contact" minHeight="200px">
-                      <Contact />
-                    </DeferredSection>
+                      <DeferredSection id="contact" minHeight="200px">
+                        <MotionReveal>
+                          <Contact />
+                        </MotionReveal>
+                      </DeferredSection>
 
-                    <DeferredSection id="footer" minHeight="80px">
-                      <Footer />
-                    </DeferredSection>
-                  </Suspense>
-                </main>
+                      <DeferredSection id="footer" minHeight="80px">
+                        <Footer />
+                      </DeferredSection>
+                    </Suspense>
+                  </main>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
