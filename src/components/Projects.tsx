@@ -1,10 +1,48 @@
 import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
+import { Globe, Layers } from 'lucide-react'
+import {
+  SiLaravel,
+  SiPhp,
+  SiMysql,
+  SiTailwindcss,
+  SiJavascript,
+  SiReact,
+  SiNextdotjs,
+  SiVuedotjs,
+  SiInertia,
+  SiRedis,
+  SiLeaflet,
+  SiTypescript,
+  SiBootstrap,
+  SiVercel,
+  SiPostgresql,
+} from 'react-icons/si'
 import { projects, type Project } from '../data/projects'
 import { useUi } from '../i18n/useUi'
 import ProjectModal from './ProjectModal'
 import { playClick } from '../utils/sound'
 import { KROSZ_EASE } from './MotionReveal'
+
+const techIconMap: Record<string, React.ReactNode> = {
+  Laravel: <SiLaravel className="size-[18px] text-[#FF2D20]" />,
+  'Laravel 11': <SiLaravel className="size-[18px] text-[#FF2D20]" />,
+  PHP: <SiPhp className="size-[18px] text-[#777BB4]" />,
+  'PHP 8.2': <SiPhp className="size-[18px] text-[#777BB4]" />,
+  MySQL: <SiMysql className="size-[18px] text-[#4479A1]" />,
+  PostgreSQL: <SiPostgresql className="size-[18px] text-[#4169E1]" />,
+  'Tailwind CSS': <SiTailwindcss className="size-[18px] text-[#06B6D4]" />,
+  JavaScript: <SiJavascript className="size-[18px] text-[#F7DF1E]" />,
+  React: <SiReact className="size-[18px] text-[#61DAFB]" />,
+  'Next.js': <SiNextdotjs className="size-[18px] text-foreground" />,
+  'Vue 3': <SiVuedotjs className="size-[18px] text-[#4FC08D]" />,
+  'Inertia.js': <SiInertia className="size-[18px] text-[#9553E9]" />,
+  Redis: <SiRedis className="size-[18px] text-[#DC382D]" />,
+  Leaflet: <SiLeaflet className="size-[18px] text-[#199900]" />,
+  TypeScript: <SiTypescript className="size-[18px] text-[#3178C6]" />,
+  Bootstrap: <SiBootstrap className="size-[18px] text-[#7952B3]" />,
+  Vercel: <SiVercel className="size-[18px] text-foreground" />,
+}
 
 type CategoryFilter = 'All' | 'Systems & Billing' | 'SaaS & Web' | 'GovTech & Civic'
 
@@ -58,15 +96,10 @@ export default function Projects() {
 
   return (
     <section id="projects" className="scroll-mt-24 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-3">
-        <div className="flex items-baseline gap-2">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
-            {isFil ? 'Mga Proyekto' : 'Selected Projects'}
-          </h2>
-          <span className="font-mono text-xs text-muted-foreground tabular-nums">
-            ({filteredProjects.length})
-          </span>
-        </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          {isFil ? 'Mga Proyekto' : 'Projects'}
+        </h2>
 
         {/* Sliding Solid Pill Filter Tabs */}
         <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-muted/50 p-1">
@@ -100,7 +133,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* kroszborg.co Bordered Monochrome Project Cards */}
+      {/* Exact kroszborg.co 2-Column Project Cards */}
       <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {filteredProjects.map((project) => (
           <motion.article
@@ -108,85 +141,97 @@ export default function Projects() {
             key={project.index}
             whileHover={{ y: -4 }}
             transition={{ duration: 0.25, ease: KROSZ_EASE }}
-            className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col justify-between group hover:border-foreground/40 transition-colors"
+            className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between group hover:border-foreground/25 transition-colors"
           >
             <div>
               {project.image && (
                 <div
                   onClick={() => openProjectModal(project)}
-                  className="cursor-pointer overflow-hidden border-b border-border bg-muted aspect-[16/10]"
+                  className="cursor-pointer overflow-hidden bg-black aspect-[16/9]"
                 >
                   <img
                     src={project.image}
                     alt={project.name}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
               )}
 
-              <div className="p-5 space-y-2.5">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-bold text-foreground leading-snug">
+              <div className="p-5 pb-4 space-y-3">
+                {/* Title + Globe Icon */}
+                <div className="flex items-center justify-between gap-3">
+                  <h3
+                    onClick={() => openProjectModal(project)}
+                    className="cursor-pointer text-[17px] font-bold text-foreground leading-snug tracking-tight hover:opacity-80 transition-opacity"
+                  >
                     {project.name}
                   </h3>
-                  <span className="rounded-full border border-border bg-muted px-2 py-0.5 font-mono text-[10px] text-foreground shrink-0">
-                    {project.live ? 'Live' : project.repo ? 'Code' : 'Internal'}
-                  </span>
+
+                  {project.live ? (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Open ${project.name} live site`}
+                      aria-label={`Open ${project.name} live site`}
+                      onClick={playClick}
+                      className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                    >
+                      <Globe size={18} strokeWidth={1.6} />
+                    </a>
+                  ) : (
+                    <span
+                      title="Internal / Private System"
+                      className="text-muted-foreground/50 shrink-0"
+                    >
+                      <Globe size={18} strokeWidth={1.6} />
+                    </span>
+                  )}
                 </div>
 
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                {/* 2-Line Muted Description */}
+                <p className="text-[13px] text-muted-foreground leading-relaxed line-clamp-2">
                   {t(project.description)}
                 </p>
 
-                <div className="flex flex-wrap gap-1 pt-1">
-                  {project.technologies.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[10px] text-foreground"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                {/* STACK Micro-Label + Borderless Colored Tech Icons Row */}
+                <div className="pt-1 space-y-2">
+                  <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+                    STACK
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        title={tech}
+                        className="inline-flex items-center justify-center transition-transform hover:scale-110"
+                      >
+                        {techIconMap[tech] ?? (
+                          <Layers className="size-4 text-muted-foreground" />
+                        )}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="px-5 py-3 border-t border-border flex items-center justify-between gap-3 text-xs font-medium">
-              <div className="flex items-center gap-3">
-                {project.live ? (
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors"
-                  >
-                    <span className="size-1.5 rounded-full bg-emerald-500" />
-                    <span>Operational ↗</span>
-                  </a>
-                ) : project.repo ? (
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-foreground"
-                  >
-                    Source ↗
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-0.5 text-[11px] text-muted-foreground">
-                    <span className="size-1.5 rounded-full bg-foreground/50" />
-                    <span>Internal</span>
-                  </span>
-                )}
-              </div>
+            {/* Footer: Left Green Status Pill + Right View Details → */}
+            <div className="px-5 pb-4 pt-1 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                <span>
+                  {project.live ? 'All Systems Operational' : project.status || 'All Systems Operational'}
+                </span>
+              </span>
 
               <button
                 type="button"
                 onClick={() => openProjectModal(project)}
-                className="text-muted-foreground hover:text-foreground transition-colors"
+                className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                {isFil ? 'Detalye →' : 'View Details →'}
+                {isFil ? 'Tingnan →' : 'View Details →'}
               </button>
             </div>
           </motion.article>

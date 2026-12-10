@@ -328,13 +328,18 @@ function PortfolioContent() {
                           <Contact />
                         </MotionReveal>
                       </DeferredSection>
-
-                      <DeferredSection id="footer" minHeight="80px">
-                        <Footer />
-                      </DeferredSection>
                     </Suspense>
                   </main>
                 </div>
+
+                {/* Full-Width Centered Quote & Footer Below the 2-Column Grid (exact kroszborg.co) */}
+                <Suspense fallback={null}>
+                  <DeferredSection id="footer" minHeight="120px">
+                    <MotionReveal>
+                      <Footer />
+                    </MotionReveal>
+                  </DeferredSection>
+                </Suspense>
               </motion.div>
             )}
           </AnimatePresence>
