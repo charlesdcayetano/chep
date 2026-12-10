@@ -37,8 +37,8 @@ export default function Contact() {
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground">
               {isFil
-                ? 'Direktang email para sa full-stack roles, cooperative systems, o school platforms.'
-                : 'Direct email for full-stack roles, cooperative systems, or school platforms.'}
+                ? 'Direktang email para sa software developer roles, cooperative systems, o custom web apps.'
+                : 'Direct email for software developer roles, cooperative systems, or custom web platforms.'}
             </p>
           </div>
 
