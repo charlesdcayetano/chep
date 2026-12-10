@@ -74,10 +74,10 @@ export default function About() {
                   at mga internal network tool ng opisina.
                 </p>
                 <p>
-                  Nagtayo rin ako ng{' '}
-                  <strong className="text-foreground font-semibold">Dahonari</strong> para sa
-                  Bongbongan Elementary School upang gawing paperless ang lingguhang lesson plan
-                  submission at pag-review ng Principal.
+                  Binuo ko rin ang{' '}
+                  <strong className="text-foreground font-semibold">Dahonari</strong>, isang
+                  paperless lesson plan submission at digital review system na may automated weekly
+                  cut-off tagging at audit trail.
                 </p>
                 <p>
                   Ako rin ang <strong className="text-foreground font-semibold">Founder ng Chep Technologies</strong>,
@@ -102,9 +102,9 @@ export default function About() {
                   (CIC) reporting.
                 </p>
                 <p>
-                  I also built <strong className="text-foreground font-semibold">Dahonari</strong>{' '}
-                  for Bongbongan Elementary School so teachers can submit weekly Word lesson plans
-                  online instead of printing reams of paper every Friday.
+                  I also built <strong className="text-foreground font-semibold">Dahonari</strong>,
+                  a paperless lesson plan submission and digital review system with automated weekly
+                  cut-off tagging and audit trails.
                 </p>
                 <p>
                   I am also the <strong className="text-foreground font-semibold">Founder of Chep Technologies</strong>,

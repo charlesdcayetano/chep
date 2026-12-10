@@ -64,7 +64,7 @@ export default function ProfileHeader() {
         <p className="text-muted-foreground text-sm leading-relaxed">
           {isFil ? (
             <>
-              Gumagawa ako ng mga production web system para sa kooperatiba at paaralan —{' '}
+              Gumagawa ako ng mga production web system tulad ng{' '}
               <a
                 href="https://linkcoop.site"
                 target="_blank"
@@ -73,12 +73,11 @@ export default function ProfileHeader() {
               >
                 LinkCoop
               </a>{' '}
-              at <strong className="text-foreground font-semibold">Dahonari</strong> (Bongbongan
-              Elementary School).
+              at <strong className="text-foreground font-semibold">Dahonari</strong>.
             </>
           ) : (
             <>
-              I build production web systems for cooperatives and schools —{' '}
+              I build production web systems including{' '}
               <a
                 href="https://linkcoop.site"
                 target="_blank"
@@ -87,8 +86,7 @@ export default function ProfileHeader() {
               >
                 LinkCoop
               </a>{' '}
-              and <strong className="text-foreground font-semibold">Dahonari</strong> (Bongbongan
-              Elementary School).
+              and <strong className="text-foreground font-semibold">Dahonari</strong>.
             </>
           )}
         </p>
