@@ -50,9 +50,11 @@ export default function ProfileHeader() {
               text={profile.name}
               className="text-foreground text-[2.25rem] sm:text-[2.45rem] leading-[1.05] font-extrabold tracking-[-0.03em]"
             />
-            <p className="text-muted-foreground text-base font-medium tracking-tight">
-              {profile.title}
-            </p>
+            <AnimatedName
+              as="p"
+              text={profile.title}
+              className="text-muted-foreground text-base font-medium tracking-tight"
+            />
             <p className="font-mono text-xs text-muted-foreground">
               {currentJob.org} · Roxas City, Capiz
             </p>

@@ -52,11 +52,12 @@ export function MotionReveal({ children, delay = 0, className }: MotionRevealPro
 interface AnimatedNameProps {
   text: string
   className?: string
+  as?: 'h1' | 'p'
 }
 
 const CHINESE_SCRAMBLE_CHARS = '查尔斯开发系统架构代码网络创新技术未来智道光影极速'
 
-export function AnimatedName({ text, className }: AnimatedNameProps) {
+export function AnimatedName({ text, className, as = 'h1' }: AnimatedNameProps) {
   const prefersReduced = useReducedMotion()
   const [displayText, setDisplayText] = useState(text)
   const intervalRef = useRef<number | null>(null)
@@ -101,8 +102,10 @@ export function AnimatedName({ text, className }: AnimatedNameProps) {
     }, 30)
   }
 
+  const MotionTag = as === 'p' ? motion.p : motion.h1
+
   return (
-    <motion.h1
+    <MotionTag
       initial={prefersReduced ? false : { opacity: 0, y: 18, filter: 'blur(8px)' }}
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{ duration: 0.55, ease: KROSZ_EASE }}
@@ -113,6 +116,6 @@ export function AnimatedName({ text, className }: AnimatedNameProps) {
       className={`${className ?? ''} cursor-pointer select-none`}
     >
       {displayText}
-    </motion.h1>
+    </MotionTag>
   )
 }
