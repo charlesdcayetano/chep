@@ -71,7 +71,6 @@ export function AnimatedName({ text, className }: AnimatedNameProps) {
   }, [text])
 
   const triggerScramble = () => {
-    if (prefersReduced) return
     if (intervalRef.current !== null) {
       window.clearInterval(intervalRef.current)
     }
@@ -99,19 +98,17 @@ export function AnimatedName({ text, className }: AnimatedNameProps) {
         }
         setDisplayText(text)
       }
-    }, 32)
-  }
-
-  if (prefersReduced) {
-    return <h1 className={className}>{text}</h1>
+    }, 30)
   }
 
   return (
     <motion.h1
-      initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+      initial={prefersReduced ? false : { opacity: 0, y: 18, filter: 'blur(8px)' }}
       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       transition={{ duration: 0.55, ease: KROSZ_EASE }}
       onMouseEnter={triggerScramble}
+      onPointerEnter={triggerScramble}
+      onClick={triggerScramble}
       aria-label={text}
       className={`${className ?? ''} cursor-pointer select-none`}
     >

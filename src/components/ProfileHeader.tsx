@@ -64,29 +64,17 @@ export default function ProfileHeader() {
         <p className="text-muted-foreground text-sm leading-relaxed">
           {isFil ? (
             <>
-              Gumagawa ako ng mga production web system tulad ng{' '}
-              <a
-                href="https://linkcoop.site"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground font-semibold underline underline-offset-4"
-              >
-                LinkCoop
-              </a>{' '}
-              at <strong className="text-foreground font-semibold">Dahonari</strong>.
+              Full-stack developer na nakatuon sa paggawa ng mabilis, maaasahan, at malinis na web
+              applications. Founder ng{' '}
+              <strong className="text-foreground font-semibold">Chep Technologies</strong> mula
+              noong September 20, 2021.
             </>
           ) : (
             <>
-              I build production web systems including{' '}
-              <a
-                href="https://linkcoop.site"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground font-semibold underline underline-offset-4"
-              >
-                LinkCoop
-              </a>{' '}
-              and <strong className="text-foreground font-semibold">Dahonari</strong>.
+              Full-stack developer focused on building fast, reliable web applications and clean
+              user interfaces. Founder of{' '}
+              <strong className="text-foreground font-semibold">Chep Technologies</strong> since
+              September 20, 2021.
             </>
           )}
         </p>
