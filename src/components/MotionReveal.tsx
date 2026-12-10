@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 
 export const KROSZ_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -54,41 +54,68 @@ interface AnimatedNameProps {
   className?: string
 }
 
+const CHINESE_SCRAMBLE_CHARS = '查尔斯开发系统架构代码网络创新技术未来智道光影极速'
+
 export function AnimatedName({ text, className }: AnimatedNameProps) {
   const prefersReduced = useReducedMotion()
+  const [displayText, setDisplayText] = useState(text)
+  const intervalRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    setDisplayText(text)
+    return () => {
+      if (intervalRef.current !== null) {
+        window.clearInterval(intervalRef.current)
+      }
+    }
+  }, [text])
+
+  const triggerScramble = () => {
+    if (prefersReduced) return
+    if (intervalRef.current !== null) {
+      window.clearInterval(intervalRef.current)
+    }
+
+    let iteration = 0
+    intervalRef.current = window.setInterval(() => {
+      setDisplayText(
+        text
+          .split('')
+          .map((char, idx) => {
+            if (char === ' ') return ' '
+            if (idx < iteration) return text[idx]
+            return CHINESE_SCRAMBLE_CHARS[
+              Math.floor(Math.random() * CHINESE_SCRAMBLE_CHARS.length)
+            ]
+          })
+          .join('')
+      )
+
+      iteration += 0.45
+      if (iteration >= text.length) {
+        if (intervalRef.current !== null) {
+          window.clearInterval(intervalRef.current)
+          intervalRef.current = null
+        }
+        setDisplayText(text)
+      }
+    }, 32)
+  }
 
   if (prefersReduced) {
     return <h1 className={className}>{text}</h1>
   }
 
-  const words = text.split(' ')
-
   return (
-    <h1 className={className} aria-label={text}>
-      {words.map((word, wIdx) => (
-        <span key={wIdx} className="inline-block whitespace-nowrap mr-[0.26em] last:mr-0">
-          {word.split('').map((char, cIdx) => {
-            const globalIndex = wIdx * 6 + cIdx
-            return (
-              <motion.span
-                key={`${wIdx}-${cIdx}`}
-                aria-hidden="true"
-                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                whileHover={{ y: -3, transition: { type: 'spring', stiffness: 450, damping: 18 } }}
-                transition={{
-                  duration: 0.48,
-                  delay: 0.04 + globalIndex * 0.028,
-                  ease: KROSZ_EASE,
-                }}
-                className="inline-block cursor-default"
-              >
-                {char}
-              </motion.span>
-            )
-          })}
-        </span>
-      ))}
-    </h1>
+    <motion.h1
+      initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.55, ease: KROSZ_EASE }}
+      onMouseEnter={triggerScramble}
+      aria-label={text}
+      className={`${className ?? ''} cursor-pointer select-none`}
+    >
+      {displayText}
+    </motion.h1>
   )
 }
