@@ -80,7 +80,7 @@ export default function About() {
                   cut-off tagging at audit trail.
                 </p>
                 <p>
-                  Ako rin ang <strong className="text-foreground font-semibold">Founder ng Chep Technologies</strong>,
+                  Ako rin ang <strong className="text-foreground font-semibold">Garbage Collector in Chep Technologies</strong>,
                   na nagsimula noong <strong className="text-foreground font-semibold">September 20, 2021</strong>.
                 </p>
               </>
@@ -107,7 +107,7 @@ export default function About() {
                   cut-off tagging and audit trails.
                 </p>
                 <p>
-                  I am also the <strong className="text-foreground font-semibold">Founder of Chep Technologies</strong>,
+                  I am also the <strong className="text-foreground font-semibold">Garbage Collector in Chep Technologies</strong>,
                   which started on <strong className="text-foreground font-semibold">September 20, 2021</strong>.
                 </p>
               </>
