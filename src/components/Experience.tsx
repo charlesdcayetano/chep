@@ -157,7 +157,7 @@ export default function Experience() {
                             {job.technologies.map((tech) => (
                               <span
                                 key={tech}
-                                className="skill-inner-shadow rounded-md border border-dashed border-black/20 bg-black/5 px-2 py-0.5 font-mono text-[11px] font-semibold text-black dark:border-white/22 dark:bg-[#161616] dark:text-white"
+                                className="skill-inner-shadow rounded-md border border-dashed border-black/20 bg-black/5 px-2 py-0.5 font-mono text-[11px] font-semibold text-black dark:border-slate-700/70 dark:bg-[#0f172a] dark:text-white"
                               >
                                 {tech}
                               </span>

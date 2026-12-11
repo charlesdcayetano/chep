@@ -16,7 +16,7 @@ export function applyTheme(theme: Theme) {
     document.documentElement.classList.toggle('dark', isDark)
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) {
-      meta.setAttribute('content', isDark ? '#000000' : '#ffffff')
+      meta.setAttribute('content', isDark ? '#020817' : '#ffffff')
     }
   }
   if (typeof window !== 'undefined') {
