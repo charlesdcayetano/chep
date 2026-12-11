@@ -5,29 +5,29 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #09090b;
-    --soft: #27272a;
+    --foreground: #020817;
+    --soft: #1e293b;
     --card: #ffffff;
-    --card-foreground: #09090b;
-    --muted: #f4f4f5;
-    --muted-foreground: #52525b;
-    --faint: #71717a;
-    --border: rgba(0, 0, 0, 0.09);
-    --accent: #09090b;
-    --accent-foreground: #ffffff;
+    --card-foreground: #020817;
+    --muted: #f8fafc;
+    --muted-foreground: #64748b;
+    --faint: #94a3b8;
+    --border: #e2e8f0;
+    --accent: #020817;
+    --accent-foreground: #f8fafc;
   }
 
   .dark {
-    /* Exact sabinesun.com Dark Mode Palette (Deep Midnight Slate #020817) */
+    /* Exact sabinesun.com Slate Dark Palette (#020817 / #1e293b / #f8fafc) */
     --background: #020817;
     --foreground: #f8fafc;
     --soft: #cbd5e1;
-    --card: #091021;
+    --card: #060d1f;
     --card-foreground: #f8fafc;
     --muted: #1e293b;
     --muted-foreground: #94a3b8;
     --faint: #64748b;
-    --border: rgba(148, 163, 184, 0.16);
+    --border: #1e293b;
     --accent: #f8fafc;
     --accent-foreground: #020817;
   }
@@ -52,8 +52,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

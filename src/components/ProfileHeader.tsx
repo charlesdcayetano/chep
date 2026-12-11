@@ -88,7 +88,7 @@ export default function ProfileHeader() {
           {coreStack.map((tech) => (
             <span
               key={tech.name}
-              className="skill-inner-shadow inline-flex items-center gap-1.5 rounded-md border border-dashed border-black/20 bg-black/5 px-2 py-1 text-xs font-bold text-black dark:border-slate-700/70 dark:bg-[#0f172a] dark:text-white"
+              className="skill-inner-shadow inline-flex items-center gap-1.5 rounded-md border border-dashed border-black/20 bg-black/5 px-2 py-1 text-xs font-bold text-black dark:border-[#1e293b] dark:bg-[#1e293b]/70 dark:text-[#f8fafc]"
             >
               {tech.icon}
               <span>{tech.name}</span>
