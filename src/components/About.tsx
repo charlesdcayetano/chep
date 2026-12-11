@@ -99,7 +99,7 @@ export default function About() {
               <>
                 <p>
                   Nagtatrabaho ako bilang IT Assistant at software developer sa{' '}
-                  <strong className="text-foreground font-semibold">PVDCI Coop</strong>, kung saan
+                  <strong className="text-foreground font-semibold">PVDCI</strong>, kung saan
                   pinamumunuan ko ang pagbuo at pagpapanatili ng{' '}
                   <a
                     href="https://linkcoop.site"
@@ -126,7 +126,7 @@ export default function About() {
               <>
                 <p>
                   I work as an IT Assistant and software developer at{' '}
-                  <strong className="text-foreground font-semibold">PVDCI Coop</strong>, where I
+                  <strong className="text-foreground font-semibold">PVDCI</strong>, where I
                   build and maintain{' '}
                   <a
                     href="https://linkcoop.site"

@@ -1,51 +1,42 @@
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { Language } from '../i18n/LanguageContext'
 import { useUi } from '../i18n/useUi'
 import { playPop } from '../utils/sound'
 
-const options: { value: Language; label: string; fullLabel: string }[] = [
-  { value: 'en', label: 'EN', fullLabel: 'EN — English' },
-  { value: 'fil', label: 'FIL', fullLabel: 'FIL — Filipino' },
-]
-
 export default function LanguageToggle() {
   const { language, setLanguage } = useLanguage()
   const { ui } = useUi()
 
+  const next: Language = language === 'en' ? 'fil' : 'en'
+  const fullLabel =
+    language === 'en'
+      ? 'EN — English (switch to Filipino)'
+      : 'FIL — Filipino (switch to English)'
+
   return (
-    <div
-      role="group"
-      aria-label={ui.languageLabel}
-      className="inline-flex h-8 items-center rounded-full border border-border bg-muted/70 p-0.5"
+    <button
+      type="button"
+      aria-label={`${ui.languageLabel}: ${fullLabel}`}
+      title={fullLabel}
+      onClick={() => {
+        playPop()
+        setLanguage(next)
+      }}
+      className="inline-flex h-8 min-w-[26px] items-center justify-center bg-transparent border-0 p-0 text-[15px] font-medium tracking-tight text-foreground/90 hover:text-foreground active:scale-95 transition-all select-none"
     >
-      {options.map((opt) => {
-        const isActive = language === opt.value
-        return (
-          <button
-            key={opt.value}
-            type="button"
-            aria-label={opt.fullLabel}
-            aria-pressed={isActive}
-            onClick={() => {
-              playPop()
-              setLanguage(opt.value)
-            }}
-            className={`relative h-full rounded-full px-2.5 font-mono text-[11px] font-medium transition-colors ${
-              isActive ? 'text-background font-semibold' : 'text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {isActive && (
-              <motion.span
-                layoutId="krosz-lang-pill"
-                transition={{ type: 'spring', stiffness: 450, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-foreground -z-10"
-              />
-            )}
-            <span className="relative z-10">{opt.label}</span>
-          </button>
-        )
-      })}
-    </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={language}
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 4 }}
+          transition={{ duration: 0.15 }}
+          className="inline-block lowercase"
+        >
+          {language}
+        </motion.span>
+      </AnimatePresence>
+    </button>
   )
 }

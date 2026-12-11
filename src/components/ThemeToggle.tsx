@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Sun, Moon } from 'lucide-react'
 import { getStoredTheme, setTheme, type Theme } from '../utils/theme'
 import { useUi } from '../i18n/useUi'
@@ -8,7 +9,9 @@ const DARK_QUERY = '(prefers-color-scheme: dark)'
 
 export default function ThemeToggle() {
   const { ui } = useUi()
-  const [theme, setThemeState] = useState<Theme>('system')
+  const [theme, setThemeState] = useState<Theme>(() =>
+    typeof window !== 'undefined' ? getStoredTheme() : 'dark'
+  )
   const [systemDark, setSystemDark] = useState(false)
 
   useEffect(() => {
@@ -40,9 +43,24 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 transition-colors duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-foreground active:scale-95"
+      className="inline-flex h-8 w-8 items-center justify-center bg-transparent border-0 p-0 text-foreground/90 hover:text-foreground active:scale-95 transition-all"
     >
-      {isDark ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={isDark ? 'moon' : 'sun'}
+          initial={{ opacity: 0, rotate: -30, scale: 0.85 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={{ opacity: 0, rotate: 30, scale: 0.85 }}
+          transition={{ duration: 0.18 }}
+          className="inline-flex items-center justify-center"
+        >
+          {isDark ? (
+            <Moon size={18} strokeWidth={1.9} aria-hidden="true" />
+          ) : (
+            <Sun size={18} strokeWidth={1.9} aria-hidden="true" />
+          )}
+        </motion.span>
+      </AnimatePresence>
     </button>
   )
 }

@@ -121,7 +121,7 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
     {
       label: isFil ? 'Tell me about recent projects & LinkCoop' : 'Tell me about recent projects & LinkCoop',
       query: isFil
-        ? 'Ikwento mo ang tungkol sa LinkCoop, Hulamverde, at trabaho niya sa PVDCI Coop.'
+        ? 'Ikwento mo ang tungkol sa LinkCoop, Hulamverde, at trabaho niya sa PVDCI.'
         : 'Tell me about LinkCoop, Hulamverde, and his recent projects.',
       icon: <Briefcase size={13} />,
     },
@@ -204,9 +204,9 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
       q.includes('experience')
     ) {
       if (isFil) {
-        return `Si Charles ay kasalukuyang **IT Assistant sa PVDCI Coop** sa Roxas City, Capiz:\n\n1. **LinkCoop ([linkcoop.site](https://linkcoop.site)):** Lead developer ng live production platform para sa automated cable internet subscriber billing, collection tracking, at statement generation.\n2. **Hulamverde (Loan Management System):** Sistema para sa loan amortization schedules, interest computation, at ledger auditing.\n3. **PVDCI IP Tracker & Website:** NOC utility para sa live subscriber IP/modem monitoring at pagpapanatili ng opisyal na PVDCI website.\n4. **CIC Credit Reporting & Multi-Branch IT:** Nagko-consolidate at nagba-validate ng buwanang ulat sa Credit Information Corporation (CIC), at nangangalaga sa network, hardware, at ID/multimedia systems sa main at branch offices.`
+        return `Si Charles ay kasalukuyang **IT Assistant sa PVDCI** sa Roxas City, Capiz:\n\n1. **LinkCoop ([linkcoop.site](https://linkcoop.site)):** Lead developer ng live production platform para sa automated cable internet subscriber billing, collection tracking, at statement generation.\n2. **Hulamverde (Loan Management System):** Sistema para sa loan amortization schedules, interest computation, at ledger auditing.\n3. **PVDCI IP Tracker & Website:** NOC utility para sa live subscriber IP/modem monitoring at pagpapanatili ng opisyal na PVDCI website.\n4. **CIC Credit Reporting & Multi-Branch IT:** Nagko-consolidate at nagba-validate ng buwanang ulat sa Credit Information Corporation (CIC), at nangangalaga sa network, hardware, at ID/multimedia systems sa main at branch offices.`
       }
-      return `Charles serves as an **IT Assistant at PVDCI Coop** in Roxas City, Capiz:\n\n1. **LinkCoop ([linkcoop.site](https://linkcoop.site)):** Lead developer for the cooperative's live ISP platform handling automated recurring billing, collections, and subscriber ledgers.\n2. **Hulamverde (Loan Management System):** Engineered loan amortization scheduling, interest computation, and audit-ready member credit records.\n3. **PVDCI IP Tracker & Website:** Network Operations Center (NOC) system for subscriber IP/modem tracking and maintenance of the official PVDCI website.\n4. **CIC Reporting & Multi-Branch IT:** Consolidates and validates monthly Credit Information Corporation (CIC) reports, and manages networks, hardware, and ID/multimedia assets across main and branch offices.`
+      return `Charles serves as an **IT Assistant at PVDCI** in Roxas City, Capiz:\n\n1. **LinkCoop ([linkcoop.site](https://linkcoop.site)):** Lead developer for the cooperative's live ISP platform handling automated recurring billing, collections, and subscriber ledgers.\n2. **Hulamverde (Loan Management System):** Engineered loan amortization scheduling, interest computation, and audit-ready member credit records.\n3. **PVDCI IP Tracker & Website:** Network Operations Center (NOC) system for subscriber IP/modem tracking and maintenance of the official PVDCI website.\n4. **CIC Reporting & Multi-Branch IT:** Consolidates and validates monthly Credit Information Corporation (CIC) reports, and manages networks, hardware, and ID/multimedia assets across main and branch offices.`
     }
 
     if (

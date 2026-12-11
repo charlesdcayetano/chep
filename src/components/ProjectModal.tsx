@@ -289,7 +289,7 @@ export default function ProjectModal({
                 </div>
               )}
 
-              {/* Enterprise / Proprietary Notice for PVDCI Coop Systems */}
+              {/* Enterprise / Proprietary Notice for PVDCI Systems */}
               {isCoopPrivate && (
                 <div className="p-3.5 rounded-xl border border-amber-500/20 bg-amber-500/5 dark:bg-amber-500/10 text-xs space-y-1">
                   <div className="flex items-center gap-1.5 font-semibold text-amber-700 dark:text-amber-400">
@@ -297,7 +297,7 @@ export default function ProjectModal({
                     <span>Proprietary Production Platform</span>
                   </div>
                   <p className="text-zinc-600 dark:text-zinc-400 text-[11px] leading-relaxed">
-                    This system actively handles cooperative member billing, subscriber records, or internal network operations at PVDCI Coop. Source code and live database are proprietary. Full architectural walkthrough, schema review, and code walk-throughs are available during technical interview.
+                    This system actively handles cooperative member billing, subscriber records, or internal network operations at PVDCI. Source code and live database are proprietary. Full architectural walkthrough, schema review, and code walk-throughs are available during technical interview.
                   </p>
                 </div>
               )}

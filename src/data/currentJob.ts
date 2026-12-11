@@ -11,7 +11,7 @@ export const currentJob: {
   description: Localized[]
 } = {
   role: { en: 'IT Assistant at Main Office', fil: 'IT Assistant sa Pangunahing Opisina' },
-  org: 'PVDCI Coop',
+  org: 'PVDCI',
   period: { en: 'Nov 2025 – Present', fil: 'Nob 2025 – Kasalukuyan' },
   description: [
     {

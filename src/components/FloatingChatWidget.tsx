@@ -131,8 +131,8 @@ export default function FloatingChatWidget({ onOpenFullPage }: FloatingChatWidge
       return `He uses an **ASUS TUF Gaming A15** (Ryzen 7, RTX 40), **Xiaomi G24i 180Hz IPS Monitor**, **Inplay SK610 60% Mechanical Keyboard**, **Attack Shark X11 Mouse**, and **Maono DM30 Mic** (${gearList.length} total items).`
     }
     return isFil
-      ? `Salamat sa pagtatanong! Si **${profile.name}** ay isang Full-Stack Developer sa PVDCI Coop ([linkcoop.site](https://linkcoop.site)). Maaari mo siyang i-email sa [${profile.email}](mailto:${profile.email}).`
-      : `Thanks for asking! **${profile.name}** is a Full-Stack Developer at PVDCI Coop ([linkcoop.site](https://linkcoop.site)). Feel free to email him at [${profile.email}](mailto:${profile.email}).`
+      ? `Salamat sa pagtatanong! Si **${profile.name}** ay isang Full-Stack Developer sa PVDCI ([linkcoop.site](https://linkcoop.site)). Maaari mo siyang i-email sa [${profile.email}](mailto:${profile.email}).`
+      : `Thanks for asking! **${profile.name}** is a Full-Stack Developer at PVDCI ([linkcoop.site](https://linkcoop.site)). Feel free to email him at [${profile.email}](mailto:${profile.email}).`
   }
 
   const sendQuery = (rawText?: string) => {

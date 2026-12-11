@@ -192,10 +192,8 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
           </div>
 
           {/* Right Group: Language + Theme */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:inline-flex">
-              <LanguageToggle />
-            </div>
+          <div className="flex items-center gap-3.5 shrink-0">
+            <LanguageToggle />
             <ThemeToggle />
           </div>
         </motion.nav>
@@ -230,9 +228,6 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
                 </a>
               )
             })}
-            <div className="pt-2.5 mt-2 border-t border-border px-1">
-              <LanguageToggle />
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

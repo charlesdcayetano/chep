@@ -91,8 +91,8 @@ export const resourcesList: ResourceItem[] = [
     url: 'https://linkcoop.site',
     handleOrDomain: 'linkcoop.site',
     description: {
-      en: 'Live production Cable Internet & Billing Management System developed for PVDCI Coop.',
-      fil: 'Live production system para sa Cable Internet at Billing Management ng PVDCI Coop.',
+      en: 'Live production Cable Internet & Billing Management System developed for PVDCI.',
+      fil: 'Live production system para sa Cable Internet at Billing Management ng PVDCI.',
     },
   },
   {
@@ -632,7 +632,7 @@ export const skillMatrixSummary = {
 
 export const trainingAndOrgHighlights = [
   {
-    org: 'PVDCI Cooperative (Main Office)',
+    org: 'PVDCI (Main Office)',
     detail: {
       en: 'IT Assistant & Lead Full-Stack Systems Developer (LinkCoop, Hulamverde, IP Tracker)',
       fil: 'IT Assistant at Lead Developer ng core cooperative platforms',

@@ -8,7 +8,7 @@ export default function InteractiveBento() {
   const milestones = [
     {
       year: isFil ? 'Nob 2025 — Kasalukuyan' : 'Nov 2025 — Present',
-      title: 'PVDCI Coop — IT Assistant & Core Systems Developer',
+      title: 'PVDCI — IT Assistant & Core Systems Developer',
       desc: isFil
         ? 'LinkCoop (linkcoop.site), PVDCI IP Tracker, at CIC monthly credit reporting.'
         : 'LinkCoop (linkcoop.site), PVDCI IP Tracker, and CIC monthly credit reporting.',
