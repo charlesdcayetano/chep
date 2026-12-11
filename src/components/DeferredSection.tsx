@@ -33,18 +33,18 @@ export default function DeferredSection({
           observer.disconnect()
         }
       },
-      { rootMargin: '500px 0px' }
+      { rootMargin: '1200px 0px' }
     )
 
     if (containerRef.current) {
       observer.observe(containerRef.current)
     }
 
-    // Idle fallback: render after page has stabilized
+    // Idle fallback: render well ahead of scroll to avoid mid-scroll layout shifts
     const idleCallback =
       typeof window.requestIdleCallback !== 'undefined'
-        ? window.requestIdleCallback(() => setShouldRender(true), { timeout: 3000 })
-        : setTimeout(() => setShouldRender(true), 2500)
+        ? window.requestIdleCallback(() => setShouldRender(true), { timeout: 500 })
+        : setTimeout(() => setShouldRender(true), 400)
 
     return () => {
       observer.disconnect()

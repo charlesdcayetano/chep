@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { IOS_SPRING, KROSZ_EASE } from './MotionReveal'
 import {
   X,
   ExternalLink,
@@ -95,52 +97,65 @@ export default function ProjectModal({
       }
     }
 
-    // Lock body scroll
+    // Lock body scroll and pause Lenis
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    window.__lenis?.stop()
     window.addEventListener('keydown', handleKeyDown)
 
     return () => {
       document.body.style.overflow = originalOverflow
+      window.__lenis?.start()
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen, project, projectsList, onClose, onSelectProject, isZoomed])
 
-  if (!isOpen || !project) return null
-
-  const currentIndex = projectsList.findIndex((p) => p.index === project.index)
+  const currentIndex = project ? projectsList.findIndex((p) => p.index === project.index) : -1
   const prevProject = currentIndex > 0 ? projectsList[currentIndex - 1] : null
   const nextProject =
-    currentIndex < projectsList.length - 1 ? projectsList[currentIndex + 1] : null
+    currentIndex >= 0 && currentIndex < projectsList.length - 1
+      ? projectsList[currentIndex + 1]
+      : null
 
   const isCoopPrivate =
-    project.name === 'LinkCoop' ||
-    project.name === 'Hulamverde' ||
-    project.name === 'PVDCI IP Tracker'
+    project?.name === 'LinkCoop' ||
+    project?.name === 'Hulamverde' ||
+    project?.name === 'PVDCI IP Tracker'
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-project-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 animate-in fade-in duration-200"
-    >
-      {/* Backdrop overlay */}
-      <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-md transition-opacity"
-        onClick={() => {
-          if (isZoomed) setIsZoomed(false)
-          else onClose()
-        }}
-        aria-hidden="true"
-      />
+    <AnimatePresence>
+      {isOpen && project && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-project-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8"
+        >
+          {/* Backdrop overlay */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="fixed inset-0 bg-black/75 backdrop-blur-md"
+            onClick={() => {
+              if (isZoomed) setIsZoomed(false)
+              else onClose()
+            }}
+            aria-hidden="true"
+          />
 
-      {/* Modal Dialog Window */}
-      <div
-        className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 shadow-2xl overflow-hidden transition-all duration-300 ${
-          isZoomed ? 'max-w-7xl' : 'max-w-4xl'
-        }`}
-      >
+          {/* Modal Dialog Window */}
+          <motion.div
+            layout
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 16 }}
+            transition={IOS_SPRING}
+            className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-card shadow-2xl overflow-hidden will-change-transform ${
+              isZoomed ? 'max-w-7xl' : 'max-w-4xl'
+            }`}
+          >
         {/* Top App Bar Header */}
         <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 px-4 sm:px-6 py-3.5 bg-zinc-50/90 dark:bg-zinc-900/70 backdrop-blur-sm shrink-0">
           <div className="flex items-center gap-3 min-w-0">
@@ -187,8 +202,20 @@ export default function ProjectModal({
         </div>
 
         {/* Scrollable Content Container */}
-        <div className="overflow-y-auto p-4 sm:p-6 md:p-8 space-y-6">
-          {/* System Screenshot / Output Mockup Viewport */}
+        <div
+          data-lenis-prevent
+          className="overflow-y-auto p-4 sm:p-6 md:p-8"
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={project.index}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: KROSZ_EASE }}
+              className="space-y-6"
+            >
+              {/* System Screenshot / Output Mockup Viewport */}
           <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/90 overflow-hidden shadow-inner">
             {/* Browser / Application Title Bar */}
             <div className="flex items-center justify-between px-4 py-2.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-200/60 dark:bg-zinc-900 text-xs">
@@ -365,6 +392,8 @@ export default function ProjectModal({
               </div>
             </div>
           </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {/* Modal Footer with Previous / Next Controls */}
@@ -427,7 +456,9 @@ export default function ProjectModal({
             <ChevronRight size={14} />
           </button>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   )
 }

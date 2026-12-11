@@ -103,7 +103,7 @@ export default function Experience() {
                 <button
                   type="button"
                   onClick={() => toggleExpand(job.id)}
-                  className="w-full text-left p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="w-full text-left p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 active:scale-[0.992] transition-transform duration-150"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
@@ -145,7 +145,7 @@ export default function Experience() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28, ease: KROSZ_EASE }}
+                      transition={{ duration: 0.32, ease: KROSZ_EASE }}
                       className="overflow-hidden"
                     >
                       <div className="px-5 pb-5 pt-3.5 border-t border-border space-y-4">

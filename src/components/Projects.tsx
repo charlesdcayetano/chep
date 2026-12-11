@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Globe, Layers } from 'lucide-react'
 import {
   SiLaravel,
@@ -22,7 +22,7 @@ import { projects, type Project } from '../data/projects'
 import { useUi } from '../i18n/useUi'
 import ProjectModal from './ProjectModal'
 import { playClick } from '../utils/sound'
-import { KROSZ_EASE } from './MotionReveal'
+import { IOS_SPRING, KROSZ_EASE } from './MotionReveal'
 
 const techIconMap: Record<string, React.ReactNode> = {
   Laravel: <SiLaravel className="size-[18px] text-[#FF2D20]" />,
@@ -135,28 +135,40 @@ export default function Projects() {
 
       {/* Exact kroszborg.co 2-Column Project Cards */}
       <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {filteredProjects.map((project) => (
-          <motion.article
-            layout
-            key={project.index}
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.25, ease: KROSZ_EASE }}
-            className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between group hover:border-foreground/25 transition-colors"
-          >
-            <div>
-              {project.image && (
-                <div
-                  onClick={() => openProjectModal(project)}
-                  className="cursor-pointer overflow-hidden bg-black aspect-[16/9]"
-                >
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              )}
+        <AnimatePresence mode="popLayout">
+          {filteredProjects.map((project, idx) => (
+            <motion.article
+              layout="position"
+              key={project.index}
+              initial={{ opacity: 0, y: 16, scale: 0.975 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.18 } }}
+              whileHover={{ y: -5, scale: 1.008 }}
+              whileTap={{ scale: 0.975 }}
+              transition={{
+                layout: IOS_SPRING,
+                default: {
+                  duration: 0.42,
+                  delay: Math.min(idx * 0.04, 0.22),
+                  ease: KROSZ_EASE,
+                },
+              }}
+              className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between group hover:border-foreground/25 hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 will-change-transform"
+            >
+              <div>
+                {project.image && (
+                  <div
+                    onClick={() => openProjectModal(project)}
+                    className="cursor-pointer overflow-hidden bg-black aspect-[16/9]"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    />
+                  </div>
+                )}
 
               <div className="p-5 pb-4 space-y-3">
                 {/* Title + Globe Icon */}
@@ -234,8 +246,9 @@ export default function Projects() {
                 {isFil ? 'Tingnan →' : 'View Details →'}
               </button>
             </div>
-          </motion.article>
-        ))}
+            </motion.article>
+          ))}
+        </AnimatePresence>
       </motion.div>
 
       <ProjectModal

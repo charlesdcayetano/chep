@@ -31,8 +31,10 @@ import {
   SiRender,
   SiRailway,
 } from 'react-icons/si'
+import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { useLanguage } from '../i18n/LanguageContext'
+import { IOS_SPRING } from './MotionReveal'
 
 export default function About() {
   const { language } = useLanguage()
@@ -159,13 +161,16 @@ export default function About() {
           {/* Single Horizontal Row of Borderless Colored Tech Icons (exact kroszborg.co) */}
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
             {techIcons.map((t) => (
-              <span
+              <motion.span
                 key={t.name}
                 title={t.name}
-                className="transition-transform hover:scale-110"
+                whileHover={{ y: -3, scale: 1.15 }}
+                whileTap={{ scale: 0.94 }}
+                transition={IOS_SPRING}
+                className="inline-flex cursor-pointer items-center justify-center will-change-transform"
               >
                 {t.icon}
-              </span>
+              </motion.span>
             ))}
           </div>
         </div>
