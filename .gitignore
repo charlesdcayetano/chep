@@ -1,0 +1,14 @@
+# Dependencies & build
+node_modules/
+dist/
+.env
+.env.*
+
+# Hide local AI skills & agent configs from GitHub (kept locally)
+.agents/
+.claude/
+.codex/
+.impeccable/
+.github/*
+!.github/workflows/
+!.github/workflows/deploy.yml
