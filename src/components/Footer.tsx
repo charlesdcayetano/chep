@@ -1,8 +1,6 @@
-import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { useUi } from '../i18n/useUi'
 import { playClick } from '../utils/sound'
-import { IOS_SPRING } from './MotionReveal'
 
 export default function Footer() {
   const { ui, language } = useUi()
@@ -19,71 +17,44 @@ export default function Footer() {
   }
 
   return (
-    <footer className="mt-16 pt-10 border-t border-border space-y-8 pb-6">
-      {/* Minimalist Centered Quote Block */}
-      <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card/80 backdrop-blur-sm px-6 py-6 sm:px-8 sm:py-7 text-center">
-        <blockquote className="text-base sm:text-lg font-medium tracking-tight text-foreground">
+    <footer className="mt-16 pt-10 border-t border-border space-y-8 pb-4">
+      {/* Compact Centered Quote Card */}
+      <div className="mx-auto max-w-2xl relative overflow-hidden rounded-xl border border-border bg-card px-6 py-5 sm:px-8 sm:py-6">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-2 left-4 font-serif text-6xl leading-none text-foreground/[0.06]"
+        >
+          &ldquo;
+        </span>
+        <blockquote className="relative text-center text-sm italic text-muted-foreground">
           &ldquo;Don&apos;t expect, be yourself.&rdquo;
         </blockquote>
-        <p className="mt-2 text-xs text-muted-foreground">— {profile.name}</p>
+        <p className="relative mt-2 text-right font-mono text-[11px] text-muted-foreground">
+          — {profile.name}
+        </p>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="pt-6 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-        <p className="tabular-nums">
-          © {year} <span className="font-medium text-foreground">{profile.name}</span> ·{' '}
-          {ui.footerLocation}
+      {/* Balanced Single-Row Footer Bar */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+        <p>
+          Design &amp; Developed by{' '}
+          <span className="font-semibold text-foreground">{profile.name}</span>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={playClick}
-            className="hover:text-foreground transition-colors"
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <span className="tabular-nums">
+            © {year}. {isFil ? 'Reserbado ang lahat ng karapatan.' : 'All rights reserved.'} ·{' '}
+            {ui.footerLocation}
+          </span>
+          <span>·</span>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            className="font-medium text-foreground hover:opacity-75 transition-opacity"
           >
-            GitHub ↗
-          </a>
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={playClick}
-            className="hover:text-foreground transition-colors"
-          >
-            LinkedIn ↗
-          </a>
-          <a
-            href={profile.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={playClick}
-            className="hover:text-foreground transition-colors"
-          >
-            Facebook ↗
-          </a>
-          <a
-            href={profile.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={playClick}
-            className="hover:text-foreground transition-colors"
-          >
-            X ↗
-          </a>
+            {isFil ? 'Itaas ↑' : 'Back to top ↑'}
+          </button>
         </div>
-
-        <motion.button
-          type="button"
-          onClick={scrollToTop}
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.96 }}
-          transition={IOS_SPRING}
-          className="inline-flex items-center gap-1 rounded-lg border border-border bg-card/70 px-3 py-1.5 font-medium text-foreground hover:border-foreground/25 transition-colors will-change-transform"
-        >
-          {isFil ? 'Itaas ↑' : 'Back to top ↑'}
-        </motion.button>
       </div>
     </footer>
   )
