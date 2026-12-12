@@ -24,11 +24,29 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
   const [isScrolled, setIsScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40)
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.__lenis?.stop()
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+      window.__lenis?.start()
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [mobileMenuOpen])
 
   useEffect(() => {
     if (currentPage !== 'home') setActiveSection(currentPage)
@@ -97,8 +115,8 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
 
   return (
     <>
-      {/* Exact kroszborg.co Spring-Morphed Floating Pill Navbar (Desktop + Mobile smooth shrink on scroll) */}
-      <header className="fixed top-3.5 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
+      {/* iOS Glass Spring-Morphed Floating Pill Navbar (Desktop + Mobile smooth shrink on scroll) */}
+      <header className="fixed top-3.5 sm:top-4 inset-x-0 z-[70] px-3 sm:px-6 pointer-events-none">
         <motion.nav
           aria-label="Main Navigation"
           initial={false}
@@ -112,11 +130,11 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
           }}
           transition={{
             type: 'spring',
-            stiffness: 240,
+            stiffness: 300,
             damping: 30,
-            mass: 0.9,
+            mass: 0.8,
           }}
-          className="mx-auto pointer-events-auto flex items-center justify-between gap-3 sm:gap-4 rounded-full border border-border bg-background/85 backdrop-blur-xl shadow-md overflow-hidden"
+          className="mx-auto pointer-events-auto flex items-center justify-between gap-3 sm:gap-4 rounded-full border border-border bg-background/70 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] overflow-hidden"
         >
           {/* Left Group: Square Rounded Avatar + Brand + Plain Nav Links (exact kroszborg.co alignment) */}
           <div className="flex items-center gap-5 sm:gap-7 min-w-0">
@@ -201,34 +219,47 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
 
       <AnimatePresence>
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-            className="fixed inset-x-4 top-[76px] z-40 mx-auto max-w-sm rounded-2xl border border-border bg-background/95 backdrop-blur-xl p-3 shadow-xl space-y-1 md:hidden"
-          >
-            {sectionLinks.map((link) => {
-              const isActive = currentPage === 'home' && activeSection === link.id
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleLinkClick(link.id, link.href)
-                  }}
-                  className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-foreground text-background font-semibold'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              )
-            })}
-          </motion.div>
+          <>
+            <motion.div
+              key="nav-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-0 z-[60] bg-background/40 backdrop-blur-xl md:hidden"
+            />
+            <motion.div
+              key="nav-panel"
+              initial={{ opacity: 0, y: -12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+              className="fixed inset-x-4 top-[84px] z-[65] mx-auto max-w-sm rounded-3xl border border-border bg-background/95 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl p-2 space-y-1 md:hidden"
+            >
+              {sectionLinks.map((link) => {
+                const isActive = currentPage === 'home' && activeSection === link.id
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      handleLinkClick(link.id, link.href)
+                    }}
+                    className={`block rounded-2xl px-4 py-3 text-[15px] font-medium transition-colors ${
+                      isActive
+                        ? 'bg-foreground text-background font-semibold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                )
+              })}
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

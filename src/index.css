@@ -44,6 +44,7 @@
 
 html {
   scroll-behavior: auto;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -61,6 +62,17 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
   min-width: 0;
   overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select,
+kbd,
+code,
+pre,
+blockquote {
+  font-family: inherit;
 }
 
 /* Minimalist Dotted Matrix Backdrop (sabinesun.com style) */

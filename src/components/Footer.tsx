@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="mx-auto max-w-2xl relative overflow-hidden rounded-xl border border-border bg-card px-6 py-5 sm:px-8 sm:py-6">
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-2 left-4 font-serif text-6xl leading-none text-foreground/[0.06]"
+          className="pointer-events-none select-none absolute -top-2 left-4 font-sans text-6xl leading-none text-foreground/[0.06]"
         >
           &ldquo;
         </span>
