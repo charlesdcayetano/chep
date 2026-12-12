@@ -121,23 +121,23 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
           aria-label="Main Navigation"
           initial={false}
           animate={{
-            width: isScrolled ? '90%' : '100%',
-            maxWidth: isScrolled ? 660 : 1120,
-            paddingTop: isScrolled ? 7 : 13,
-            paddingBottom: isScrolled ? 7 : 13,
-            paddingLeft: isScrolled ? 16 : 24,
-            paddingRight: isScrolled ? 16 : 24,
+            width: isScrolled ? '94%' : '100%',
+            maxWidth: isScrolled ? 760 : 1120,
+            paddingTop: isScrolled ? 9 : 14,
+            paddingBottom: isScrolled ? 9 : 14,
+            paddingLeft: isScrolled ? 20 : 26,
+            paddingRight: isScrolled ? 20 : 26,
           }}
           transition={{
             type: 'spring',
-            stiffness: 300,
-            damping: 30,
-            mass: 0.8,
+            stiffness: 260,
+            damping: 28,
+            mass: 0.75,
           }}
-          className="mx-auto pointer-events-auto flex items-center justify-between gap-3 sm:gap-4 rounded-full border border-border bg-white/80 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden"
+          className="mx-auto pointer-events-auto flex items-center justify-between gap-4 sm:gap-6 rounded-full border border-border bg-white/80 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden"
         >
           {/* Left Group: Square Rounded Avatar + Brand + Plain Nav Links (exact kroszborg.co alignment) */}
-          <div className="flex items-center gap-5 sm:gap-7 min-w-0">
+          <div className="flex items-center gap-6 sm:gap-8 min-w-0">
             <div className="flex items-center gap-2.5 shrink-0">
               <button
                 type="button"
@@ -178,7 +178,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
             </div>
 
             {/* Links grouped beside Brand */}
-            <div className="hidden md:flex items-center gap-5">
+            <div className="hidden md:flex items-center gap-5 sm:gap-6">
               {sectionLinks.map((link) => {
                 const isActive = currentPage === 'home' && activeSection === link.id
                 return (
