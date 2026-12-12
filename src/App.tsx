@@ -103,10 +103,34 @@ function PortfolioContent() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
         setIsSearchOpen((prev) => !prev)
+        return
+      }
+      // Anti-inspect deterrents: block F12, Ctrl/Cmd+Shift+I/J/C, Ctrl/Cmd+U
+      const key = e.key.toLowerCase()
+      const mod = e.ctrlKey || e.metaKey
+      if (
+        e.key === 'F12' ||
+        (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+        (mod && key === 'u')
+      ) {
+        e.preventDefault()
       }
     }
+    const handleContextMenu = (e: MouseEvent) => e.preventDefault()
+    const handleDragStart = (e: DragEvent) => {
+      if ((e.target as HTMLElement)?.tagName === 'IMG') {
+        e.preventDefault()
+      }
+    }
+
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    window.addEventListener('contextmenu', handleContextMenu)
+    window.addEventListener('dragstart', handleDragStart)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('contextmenu', handleContextMenu)
+      window.removeEventListener('dragstart', handleDragStart)
+    }
   }, [])
 
   // Trigger Anime.js entrance animation when switching pages
