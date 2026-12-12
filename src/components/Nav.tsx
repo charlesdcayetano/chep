@@ -134,7 +134,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
             damping: 30,
             mass: 0.8,
           }}
-          className="mx-auto pointer-events-auto flex items-center justify-between gap-3 sm:gap-4 rounded-full border border-border bg-background/70 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] overflow-hidden"
+          className="mx-auto pointer-events-auto flex items-center justify-between gap-3 sm:gap-4 rounded-full border border-border bg-white/80 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden"
         >
           {/* Left Group: Square Rounded Avatar + Brand + Plain Nav Links (exact kroszborg.co alignment) */}
           <div className="flex items-center gap-5 sm:gap-7 min-w-0">
@@ -236,7 +236,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.96 }}
               transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-              className="fixed inset-x-4 top-[84px] z-[65] mx-auto max-w-sm rounded-3xl border border-border bg-background/95 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl p-2 space-y-1 md:hidden"
+              className="fixed inset-x-4 top-[84px] z-[65] mx-auto max-w-sm rounded-3xl border border-border bg-white/95 dark:bg-[#020817]/95 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-2xl p-2 space-y-1 md:hidden"
             >
               {sectionLinks.map((link) => {
                 const isActive = currentPage === 'home' && activeSection === link.id
