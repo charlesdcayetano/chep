@@ -1,20 +1,20 @@
 # Charles D. Cayetano (Chep)
 
 > IT Assistant - Software Developer at PVDCI · Roxas City, Capiz, Philippines.
-> Official Portfolio: https://chep.website/
+> Official Portfolio: [chep.website](https://chep.website/)
 
 ## Overview
-Charles D. Cayetano (also known as **Chep**) is a Software Developer based in Roxas City, Capiz, Philippines. He builds fast, reliable web applications, multi-tenant billing portals, paperless workflow systems, POS/inventory suites, and HRIS platforms using Laravel, PHP, React, Vue 3, Next.js, TypeScript, Tailwind CSS, MySQL, and PostgreSQL.
+Charles D. Cayetano (also known as **Chep**) is a Software Developer based in Roxas City, Capiz, Philippines, and Founder of Chep Technologies (since September 20, 2021). He builds fast, reliable web applications, multi-tenant billing portals, paperless workflow systems, POS/inventory suites, and HRIS platforms using Laravel, PHP, React, Vue 3, Next.js, TypeScript, Tailwind CSS, MySQL, and PostgreSQL.
 
 ## Flagship Systems & Projects
-- **LinkCoop** (https://linkcoop.site): Live ISP subscriber billing, collection tracking, and member portal.
-- **Dahonari**: Paperless lesson plan submission and digital review system with automated weekly cut-off tagging and audit trails.
-- **Chep Store**: 34-module sari-sari store & minimart POS, FIFO inventory, Suki Ledger, and GCash/E-Load float tracker (PWA).
-- **Chep HRMS**: Multi-branch cooperative HRIS and statutory payroll engine.
-- **PVDCI IP Tracker**: NOC IPv4/CIDR/MAC subscriber modem intelligence system.
-- **Chep Resume**: Real-time split-screen ATS-friendly resume builder SaaS.
-- **Chep BMS (Booking Management System)**: Booking and customer record management system.
-- **Chep CES (Centralized Enrollment System)**: Academic and student enrollment management platform.
+- [LinkCoop](https://linkcoop.site): Live ISP subscriber billing, collection tracking, and member portal.
+- [Dahonari](https://chep.website/#projects): Paperless lesson plan submission and digital review system with automated weekly cut-off tagging and audit trails.
+- [Chep Store](https://chep.website/#projects): 34-module sari-sari store & minimart POS, FIFO inventory, Suki Ledger, and GCash/E-Load float tracker (PWA).
+- [Chep HRMS](https://chep.website/#projects): Multi-branch cooperative HRIS and statutory payroll engine.
+- [PVDCI IP Tracker](https://chep.website/#projects): NOC IPv4/CIDR/MAC subscriber modem intelligence system.
+- [Chep Resume](https://chep.website/#projects): Real-time split-screen ATS-friendly resume builder SaaS.
+- [Chep BMS (Booking Management System)](https://chep.website/#projects): Booking and customer record management system.
+- [Chep CES (Centralized Enrollment System)](https://chep.website/#projects): Academic and student enrollment management platform.
 
 ## Education & Credentials
 - Bachelor of Science in Information Technology (BSIT) — Filamer Christian University (2025)
@@ -22,7 +22,7 @@ Charles D. Cayetano (also known as **Chep**) is a Software Developer based in Ro
 - 14 Verified Certifications (Python Level III, Vue.js, Cybersecurity, etc.)
 
 ## Contact & Profiles
-- Email: charlescayetano12@gmail.com
-- Website: https://chep.website/
-- GitHub: https://github.com/charlesdcayetano
-- LinkedIn: https://www.linkedin.com/in/charlesdcayetano
+- Email: [charlescayetano12@gmail.com](mailto:charlescayetano12@gmail.com)
+- Website: [https://chep.website/](https://chep.website/)
+- GitHub: [github.com/charlesdcayetano](https://github.com/charlesdcayetano)
+- LinkedIn: [linkedin.com/in/charlesdcayetano](https://www.linkedin.com/in/charlesdcayetano)

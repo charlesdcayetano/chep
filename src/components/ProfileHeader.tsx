@@ -17,12 +17,12 @@ export default function ProfileHeader() {
   const isFil = language === 'fil'
 
   const coreStack = [
-    { name: 'Laravel 11', icon: <SiLaravel className="size-3.5 text-[#FF2D20]" /> },
-    { name: 'React', icon: <SiReact className="size-3.5 text-[#61DAFB]" /> },
-    { name: 'Vue 3', icon: <SiVuedotjs className="size-3.5 text-[#4FC08D]" /> },
-    { name: 'Next.js', icon: <SiNextdotjs className="size-3.5" /> },
-    { name: 'TypeScript', icon: <SiTypescript className="size-3.5 text-[#3178C6]" /> },
-    { name: 'MySQL', icon: <SiMysql className="size-3.5 text-[#4479A1]" /> },
+    { name: 'Laravel 11', icon: <SiLaravel aria-hidden="true" className="size-3.5 text-[#FF2D20]" /> },
+    { name: 'React', icon: <SiReact aria-hidden="true" className="size-3.5 text-[#61DAFB]" /> },
+    { name: 'Vue 3', icon: <SiVuedotjs aria-hidden="true" className="size-3.5 text-[#4FC08D]" /> },
+    { name: 'Next.js', icon: <SiNextdotjs aria-hidden="true" className="size-3.5" /> },
+    { name: 'TypeScript', icon: <SiTypescript aria-hidden="true" className="size-3.5 text-[#3178C6]" /> },
+    { name: 'MySQL', icon: <SiMysql aria-hidden="true" className="size-3.5 text-[#4479A1]" /> },
   ]
 
   return (
