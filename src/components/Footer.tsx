@@ -37,7 +37,7 @@ export default function Footer() {
       {/* Balanced Single-Row Footer Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
         <p>
-          Design &amp; Developed by{' '}
+          {isFil ? 'Disenyo at Gawa ni' : 'Design & Developed by'}{' '}
           <span className="font-semibold text-foreground">{profile.name}</span>
         </p>
 

@@ -37,10 +37,10 @@ export default function InteractiveBento() {
         </h2>
         <div className="flex items-center gap-4 text-xs text-muted-foreground">
           <a href="#gear" onClick={playClick} className="hover:text-foreground">
-            Gears (26) ↗
+            {isFil ? 'Mga Gamit (26) ↗' : 'Gears (26) ↗'}
           </a>
           <a href="#resources" onClick={playClick} className="hover:text-foreground">
-            Resources (35) ↗
+            {isFil ? 'Mga Resource (35) ↗' : 'Resources (35) ↗'}
           </a>
         </div>
       </div>

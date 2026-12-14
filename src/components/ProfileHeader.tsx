@@ -67,14 +67,14 @@ export default function ProfileHeader() {
           {isFil ? (
             <>
               Software developer na nakatuon sa paggawa ng mabilis, maaasahan, at malinis na web
-              applications. Garbage Collector sa{' '}
+              applications. Founder ng{' '}
               <strong className="text-foreground font-semibold">Chep Technologies</strong> mula
               noong September 20, 2021.
             </>
           ) : (
             <>
               Software developer focused on building fast, reliable web applications and clean user
-              interfaces. Garbage Collector in{' '}
+              interfaces. Founder of{' '}
               <strong className="text-foreground font-semibold">Chep Technologies</strong> since
               September 20, 2021.
             </>

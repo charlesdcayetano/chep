@@ -2,7 +2,7 @@ import { skillGroups } from '../data/stack'
 import { useUi } from '../i18n/useUi'
 
 export default function Skills() {
-  const { ui } = useUi()
+  const { ui, language } = useUi()
 
   return (
     <section id="skills" className="scroll-mt-24 space-y-6">
@@ -10,7 +10,9 @@ export default function Skills() {
         <h2 className="text-xl font-bold tracking-tight text-foreground">
           {ui.skills}
         </h2>
-        <span className="font-mono text-xs text-muted-foreground">Core Stack</span>
+        <span className="font-mono text-xs text-muted-foreground">
+          {language === 'fil' ? 'Pangunahing Stack' : 'Core Stack'}
+        </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

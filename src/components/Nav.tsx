@@ -90,7 +90,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
   const sectionLinks = [
     { id: 'experience', label: language === 'fil' ? 'Karanasan' : 'Work', href: '#experience' },
     { id: 'projects', label: language === 'fil' ? 'Proyekto' : 'Projects', href: '#projects' },
-    { id: 'skills', label: 'Skills', href: '#skills' },
+    { id: 'skills', label: language === 'fil' ? 'Kasanayan' : 'Skills', href: '#skills' },
     { id: 'about', label: language === 'fil' ? 'Tungkol' : 'About', href: '#about' },
     { id: 'contact', label: language === 'fil' ? 'Kontak' : 'Contact', href: '#contact' },
   ]

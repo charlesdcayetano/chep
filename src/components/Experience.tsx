@@ -151,7 +151,7 @@ export default function Experience() {
                       <div className="px-5 pb-5 pt-3.5 border-t border-border space-y-4">
                         <div className="space-y-2">
                           <p className="text-[11px] font-medium text-muted-foreground">
-                            Technologies &amp; Tools
+                            {isFil ? 'Mga Teknolohiya at Tool' : 'Technologies & Tools'}
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {job.technologies.map((tech) => (
