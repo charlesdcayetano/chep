@@ -83,7 +83,7 @@ export default function About() {
         <span className="font-mono text-xs text-muted-foreground">Roxas City, Capiz</span>
       </div>
 
-      {/* Exact kroszborg.co About Layout: Rounded-xl Square Avatar + Name + Bio + Borderless Colored Tech Icons */}
+      {/* About Layout: Rounded-xl Square Avatar + Name + Bio + Colored Tech Icons */}
       <div className="flex flex-col sm:flex-row items-start gap-6">
         <img
           src="/images/Portfolio.webp"
@@ -158,7 +158,7 @@ export default function About() {
             )}
           </div>
 
-          {/* Single Horizontal Row of Borderless Colored Tech Icons (exact kroszborg.co) */}
+          {/* Single Horizontal Row of Borderless Colored Tech Icons */}
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
             {techIcons.map((t) => (
               <motion.span

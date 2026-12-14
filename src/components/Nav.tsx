@@ -136,7 +136,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
           }}
           className="mx-auto pointer-events-auto flex items-center justify-between gap-4 sm:gap-6 rounded-full border border-border bg-white/80 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden"
         >
-          {/* Left Group: Square Rounded Avatar + Brand + Plain Nav Links (exact kroszborg.co alignment) */}
+          {/* Left Group: Square Rounded Avatar + Brand + Nav Links */}
           <div className="flex items-center gap-6 sm:gap-8 min-w-0">
             <div className="flex items-center gap-2.5 shrink-0">
               <button
@@ -198,7 +198,7 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
                     <span>{link.label}</span>
                     {isActive && (
                       <motion.span
-                        layoutId="krosz-nav-underline"
+                        layoutId="chep-nav-underline"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-foreground"
                       />

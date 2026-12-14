@@ -20,7 +20,7 @@ export default {
           DEFAULT: 'var(--accent)',
           foreground: 'var(--accent-foreground)',
         },
-        krosz: {
+        chep: {
           bg: '#12181b',
           elevated: '#1a2428',
           surface: '#2f3e46',

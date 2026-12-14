@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 
-export const KROSZ_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+export const CHEP_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 export const IOS_SPRING = {
   type: 'spring' as const,
   stiffness: 320,
@@ -47,7 +47,7 @@ export function MotionReveal({ children, delay = 0, className }: MotionRevealPro
       initial={{ opacity: 0, y: 16, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, delay, ease: KROSZ_EASE }}
+      transition={{ duration: 0.55, delay, ease: CHEP_EASE }}
       className={`will-change-transform ${className ?? ''}`}
     >
       {children}
@@ -147,7 +147,7 @@ export function AnimatedName({ text, className, as = 'h1' }: AnimatedNameProps) 
       initial={prefersReduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       whileTap={prefersReduced ? undefined : { scale: 0.985 }}
-      transition={{ duration: 0.48, ease: KROSZ_EASE }}
+      transition={{ duration: 0.48, ease: CHEP_EASE }}
       onMouseEnter={() => triggerScramble(false)}
       onPointerEnter={() => triggerScramble(false)}
       onClick={() => triggerScramble(true)}

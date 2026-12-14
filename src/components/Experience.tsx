@@ -4,7 +4,7 @@ import { experience } from '../data/experience'
 import { currentJob } from '../data/currentJob'
 import { useUi } from '../i18n/useUi'
 import { playClick } from '../utils/sound'
-import { KROSZ_EASE, MotionReveal } from './MotionReveal'
+import { CHEP_EASE, MotionReveal } from './MotionReveal'
 
 interface JobEntry {
   id: string
@@ -91,7 +91,7 @@ export default function Experience() {
           </span>
         </div>
 
-        {/* kroszborg.co Expandable Monochrome Cards */}
+        {/* Expandable Experience Cards */}
         <div className="space-y-3.5">
           {entries.map((job) => {
             const isOpen = !!expandedIds[job.id]
@@ -145,7 +145,7 @@ export default function Experience() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: KROSZ_EASE }}
+                      transition={{ duration: 0.32, ease: CHEP_EASE }}
                       className="overflow-hidden"
                     >
                       <div className="px-5 pb-5 pt-3.5 border-t border-border space-y-4">

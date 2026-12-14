@@ -318,7 +318,7 @@ export default function Resources({ onBackToHome }: ResourcesProps) {
         </div>
       </div>
 
-      {/* Categorized Resource Cards in Kroszborg Rounded-2xl Style */}
+      {/* Categorized Resource Cards */}
       {groupedCategories.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-zinc-200 dark:border-zinc-800 py-14 text-center">
           <p className="text-sm font-medium text-foreground">

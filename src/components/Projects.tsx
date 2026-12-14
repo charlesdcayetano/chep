@@ -22,7 +22,7 @@ import { projects, type Project } from '../data/projects'
 import { useUi } from '../i18n/useUi'
 import ProjectModal from './ProjectModal'
 import { playClick } from '../utils/sound'
-import { IOS_SPRING, KROSZ_EASE } from './MotionReveal'
+import { IOS_SPRING, CHEP_EASE } from './MotionReveal'
 
 const techIconMap: Record<string, React.ReactNode> = {
   Laravel: <SiLaravel aria-hidden="true" className="size-[18px] text-[#FF2D20]" />,
@@ -120,7 +120,7 @@ export default function Projects() {
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="krosz-project-tab"
+                      layoutId="chep-project-tab"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       className="absolute inset-0 rounded-full bg-foreground -z-10"
                     />
@@ -133,7 +133,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Exact kroszborg.co 2-Column Project Cards */}
+      {/* 2-Column Project Cards */}
       <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project, idx) => (
@@ -150,7 +150,7 @@ export default function Projects() {
                 default: {
                   duration: 0.42,
                   delay: Math.min(idx * 0.04, 0.22),
-                  ease: KROSZ_EASE,
+                  ease: CHEP_EASE,
                 },
               }}
               className="rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 overflow-hidden flex flex-col justify-between group hover:border-foreground/25 hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 will-change-transform"

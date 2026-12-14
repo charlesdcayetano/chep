@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { IOS_SPRING, KROSZ_EASE } from './MotionReveal'
+import { IOS_SPRING, CHEP_EASE } from './MotionReveal'
 import {
   X,
   ExternalLink,
@@ -212,7 +212,7 @@ export default function ProjectModal({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: KROSZ_EASE }}
+              transition={{ duration: 0.2, ease: CHEP_EASE }}
               className="space-y-6"
             >
               {/* System Screenshot / Output Mockup Viewport */}

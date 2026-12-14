@@ -26,7 +26,7 @@ export default function Contact() {
         </span>
       </div>
 
-      {/* Exact kroszborg.co Contact CTA Box */}
+      {/* Contact CTA Box */}
       <div className="rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">

@@ -395,7 +395,7 @@ export default function AskAnything({ onBackToHome }: AskAnythingProps) {
           )}
         </div>
 
-        {/* Kroszborg Quick Questions Bar */}
+        {/* Quick Questions Bar */}
         <div className="px-4 sm:px-5 py-3 border-b border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50/60 dark:bg-zinc-900/40 space-y-2">
           <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
             {isFil ? 'Mabilis na mga tanong:' : 'Quick questions:'}

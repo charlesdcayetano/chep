@@ -82,7 +82,7 @@ export default function ProfileHeader() {
         </p>
       </MotionReveal>
 
-      {/* Exact kroszborg.co Dashed Skill Pills with Colored Brand Icons */}
+      {/* Dashed Skill Pills with Colored Brand Icons */}
       <MotionReveal delay={0.15}>
         <div className="inline-flex flex-wrap items-center gap-1.5">
           {coreStack.map((tech) => (
