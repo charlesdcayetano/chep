@@ -129,7 +129,7 @@ export default function ProjectModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-project-title"
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5 md:p-8"
         >
           {/* Backdrop overlay */}
           <motion.div
