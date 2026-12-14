@@ -152,12 +152,12 @@ export default function ProjectModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={IOS_SPRING}
-            className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-card shadow-2xl overflow-hidden will-change-transform ${
+            className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-white/88 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-2xl overflow-hidden will-change-transform ${
               isZoomed ? 'max-w-7xl' : 'max-w-4xl'
             }`}
           >
         {/* Top App Bar Header */}
-        <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800/90 px-4 sm:px-6 py-3.5 bg-zinc-50/90 dark:bg-zinc-900/70 backdrop-blur-sm shrink-0">
+        <div className="flex items-center justify-between border-b border-border px-4 sm:px-6 py-3.5 bg-white/60 dark:bg-[#060d1f]/75 backdrop-blur-xl shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <span className="font-mono text-xs font-bold text-zinc-500 dark:text-zinc-400 bg-zinc-200/70 dark:bg-zinc-800 px-2 py-0.5 rounded-md">
               {project.index} / {projectsList.length < 10 ? `0${projectsList.length}` : projectsList.length}
@@ -397,7 +397,7 @@ export default function ProjectModal({
         </div>
 
         {/* Modal Footer with Previous / Next Controls */}
-        <div className="flex items-center justify-between border-t border-zinc-200 dark:border-zinc-800/80 px-4 sm:px-6 py-3 bg-zinc-50/90 dark:bg-zinc-900/60 shrink-0 text-xs">
+        <div className="flex items-center justify-between border-t border-border px-4 sm:px-6 py-3 bg-white/60 dark:bg-[#060d1f]/75 backdrop-blur-xl shrink-0 text-xs">
           <button
             type="button"
             disabled={!prevProject}

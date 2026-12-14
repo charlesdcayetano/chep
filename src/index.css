@@ -75,7 +75,16 @@ blockquote {
   font-family: inherit;
 }
 
-/* Minimalist Dotted Matrix Backdrop (sabinesun.com style) */
+/* Minimalist Animated Dotted Matrix Backdrop (sabinesun.com style) */
+@keyframes dotDrift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 24px 24px;
+  }
+}
+
 .sabine-bg {
   position: fixed;
   inset: 0;
@@ -85,6 +94,8 @@ blockquote {
   background-image: radial-gradient(circle, rgba(148, 163, 184, 0.45) 1.25px, transparent 1.25px);
   background-size: 24px 24px;
   background-position: 0 0;
+  animation: dotDrift 16s linear infinite;
+  will-change: background-position;
 }
 
 .dark .sabine-bg {
@@ -124,9 +135,16 @@ textarea:focus-visible {
 
 .krosz-card,
 .shadcn-card {
-  background-color: var(--card);
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 1px solid var(--border);
   border-radius: 12px;
+}
+
+.dark .krosz-card,
+.dark .shadcn-card {
+  background-color: rgba(6, 13, 31, 0.78);
 }
 
 .tabular-nums {

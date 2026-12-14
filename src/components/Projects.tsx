@@ -102,7 +102,7 @@ export default function Projects() {
         </h2>
 
         {/* Sliding Solid Pill Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-muted/50 p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-full border border-border bg-white/65 dark:bg-[#060d1f]/75 backdrop-blur-xl backdrop-saturate-150 p-1">
           {(['All', 'Systems & Billing', 'SaaS & Web', 'GovTech & Civic'] as CategoryFilter[]).map(
             (cat) => {
               const isActive = filter === cat
@@ -153,7 +153,7 @@ export default function Projects() {
                   ease: KROSZ_EASE,
                 },
               }}
-              className="rounded-xl border border-border bg-card overflow-hidden flex flex-col justify-between group hover:border-foreground/25 hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 will-change-transform"
+              className="rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 overflow-hidden flex flex-col justify-between group hover:border-foreground/25 hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 will-change-transform"
             >
               <div>
                 {project.image && (

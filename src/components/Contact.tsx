@@ -27,7 +27,7 @@ export default function Contact() {
       </div>
 
       {/* Exact kroszborg.co Contact CTA Box */}
-      <div className="rounded-xl border border-border bg-card p-5 sm:p-6 space-y-5">
+      <div className="rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-base sm:text-lg font-bold text-foreground">
@@ -45,7 +45,7 @@ export default function Contact() {
           <a
             href={`mailto:${profile.email}?subject=${encodeURIComponent('Discovery Call / Project Inquiry — Charles D. Cayetano')}`}
             onClick={playClick}
-            className="btn-inner-shadow inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border bg-muted px-4 text-xs sm:text-sm font-medium text-foreground hover:bg-foreground hover:text-background transition-colors shrink-0"
+            className="btn-inner-shadow inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border bg-white/70 dark:bg-[#1e293b]/70 backdrop-blur-xl px-4 text-xs sm:text-sm font-medium text-foreground hover:bg-foreground hover:text-background transition-colors shrink-0"
           >
             <img
               src="/images/Portfolio.webp"

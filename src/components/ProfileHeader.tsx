@@ -112,7 +112,7 @@ export default function ProfileHeader() {
             <a
               href="#projects"
               onClick={playClick}
-              className="btn-inner-shadow inline-flex h-10 items-center justify-center rounded-lg border border-border bg-card text-foreground px-4 text-sm font-medium hover:bg-muted active:scale-[0.98] transition-all"
+              className="btn-inner-shadow inline-flex h-10 items-center justify-center rounded-lg border border-border bg-white/70 dark:bg-[#060d1f]/75 backdrop-blur-xl text-foreground px-4 text-sm font-medium hover:bg-muted active:scale-[0.98] transition-all"
             >
               {isFil ? '10 Proyekto ↓' : 'View projects ↓'}
             </a>

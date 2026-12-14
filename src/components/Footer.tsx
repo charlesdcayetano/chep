@@ -19,7 +19,7 @@ export default function Footer() {
   return (
     <footer className="mt-16 pt-10 border-t border-border space-y-8 pb-4">
       {/* Compact Centered Quote Card */}
-      <div className="mx-auto max-w-2xl relative overflow-hidden rounded-xl border border-border bg-card px-6 py-5 sm:px-8 sm:py-6">
+      <div className="mx-auto max-w-2xl relative overflow-hidden rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 px-6 py-5 sm:px-8 sm:py-6">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-2 left-4 font-sans text-6xl leading-none text-foreground/[0.06]"
