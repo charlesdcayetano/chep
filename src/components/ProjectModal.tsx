@@ -152,7 +152,7 @@ export default function ProjectModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={IOS_SPRING}
-            className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-white/88 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-2xl overflow-hidden will-change-transform ${
+            className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-white/95 dark:bg-[#020817]/95 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-2xl overflow-hidden will-change-transform ${
               isZoomed ? 'max-w-7xl' : 'max-w-4xl'
             }`}
           >
