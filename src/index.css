@@ -75,13 +75,13 @@ blockquote {
   font-family: inherit;
 }
 
-/* Minimalist Animated Dotted Matrix Backdrop (sabinesun.com style) */
+/* Minimalist Animated Dotted Matrix Backdrop (left-to-right drift) */
 @keyframes dotDrift {
   0% {
     transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(24px, 24px, 0);
+    transform: translate3d(24px, 0, 0);
   }
 }
 
@@ -94,7 +94,7 @@ blockquote {
   background-image: radial-gradient(circle, rgba(148, 163, 184, 0.45) 1.25px, transparent 1.25px);
   background-size: 24px 24px;
   background-position: 0 0;
-  animation: dotDrift 6s linear infinite;
+  animation: dotDrift 4s linear infinite !important;
   will-change: transform;
 }
 
