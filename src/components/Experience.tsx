@@ -98,7 +98,7 @@ export default function Experience() {
             return (
               <div
                 key={job.id}
-                className="rounded-2xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 overflow-hidden transition-colors hover:border-foreground/30"
+                className="rounded-2xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 overflow-hidden transition-colors hover:border-foreground/30"
               >
                 <button
                   type="button"

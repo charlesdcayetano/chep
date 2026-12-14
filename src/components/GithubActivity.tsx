@@ -33,7 +33,7 @@ export default function GithubActivity() {
         </a>
       </div>
 
-      <div ref={scroller} className="overflow-x-auto rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 p-4 sm:p-5">
+      <div ref={scroller} className="overflow-x-auto rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 p-4 sm:p-5">
         <img
           src={`https://ghchart.rshah.org/26a641/${username}`}
           alt={ui.githubChartAlt(profile.name)}

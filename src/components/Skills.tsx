@@ -19,7 +19,7 @@ export default function Skills() {
         {skillGroups.map((group) => (
           <div
             key={group.label}
-            className="rounded-2xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 p-5 space-y-3"
+            className="rounded-2xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 p-5 space-y-3"
           >
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {ui.skillGroups[group.label] ?? group.label}

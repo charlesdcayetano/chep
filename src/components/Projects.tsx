@@ -153,7 +153,7 @@ export default function Projects() {
                   ease: KROSZ_EASE,
                 },
               }}
-              className="rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/78 backdrop-blur-xl backdrop-saturate-150 overflow-hidden flex flex-col justify-between group hover:border-foreground/25 hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 will-change-transform"
+              className="rounded-xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 overflow-hidden flex flex-col justify-between group hover:border-foreground/25 hover:shadow-[0_14px_34px_-12px_rgba(0,0,0,0.18)] dark:hover:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 will-change-transform"
             >
               <div>
                 {project.image && (
