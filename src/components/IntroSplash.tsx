@@ -35,7 +35,7 @@ export default function IntroSplash({ show }: IntroSplashProps) {
             className="w-full max-w-md space-y-5"
           >
             {/* Header: Circular Avatar + Name + Role + Social Icons */}
-            <div className="flex items-center gap-5">
+            <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-4 sm:gap-5">
               <motion.img
                 layoutId="chep-intro-avatar"
                 src="/images/Portfolio.webp"
@@ -43,20 +43,20 @@ export default function IntroSplash({ show }: IntroSplashProps) {
                 width={88}
                 height={88}
                 transition={SPLASH_SPRING}
-                className="size-20 sm:size-22 rounded-full object-cover border border-border shadow-md shrink-0 will-change-transform"
+                className="size-20 sm:size-24 rounded-full object-cover border border-border shadow-md shrink-0 will-change-transform"
               />
 
               <div className="min-w-0 space-y-1">
                 <motion.span
                   transition={SPLASH_SPRING}
-                  className="block text-xl sm:text-2xl font-bold tracking-tight text-foreground truncate will-change-transform"
+                  className="block text-xl sm:text-2xl font-bold tracking-tight text-foreground will-change-transform"
                 >
                   {profile.name}
                 </motion.span>
-                <p className="text-sm text-muted-foreground truncate">
+                <p className="text-xs sm:text-sm text-muted-foreground leading-snug">
                   {profile.title} at <strong className="font-semibold text-foreground">PVDCI</strong>
                 </p>
-                <div className="flex items-center gap-3 pt-1 text-muted-foreground">
+                <div className="flex items-center justify-center sm:justify-start gap-3.5 pt-1 text-muted-foreground">
                   <FaXTwitter className="size-3.5" />
                   <FaLinkedin className="size-3.5" />
                   <FaGithub className="size-3.5" />
@@ -66,7 +66,7 @@ export default function IntroSplash({ show }: IntroSplashProps) {
             </div>
 
             {/* Bio */}
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-xs sm:text-sm text-center sm:text-left text-muted-foreground leading-relaxed">
               Software developer focused on building fast, reliable web applications and clean user
               interfaces. Founder of{' '}
               <strong className="font-semibold text-foreground">Chep Technologies</strong> since
@@ -74,7 +74,7 @@ export default function IntroSplash({ show }: IntroSplashProps) {
             </p>
 
             {/* Real Stats Row */}
-            <div className="grid grid-cols-3 gap-4 border-y border-border py-4">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 border-y border-border py-4 text-center sm:text-left">
               <div>
                 <div className="text-lg font-bold text-foreground tabular-nums">11</div>
                 <div className="text-xs text-muted-foreground">Projects</div>
