@@ -117,17 +117,17 @@ export default function Nav({ currentPage = 'home', onNavigate, showIntro = fals
   return (
     <>
       {/* iOS Glass Spring-Morphed Floating Pill Navbar (Desktop + Mobile smooth shrink on scroll) */}
-      <header className="fixed top-3.5 sm:top-4 inset-x-0 z-[70] px-3 sm:px-6 pointer-events-none">
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-[70] px-3 sm:px-6 pointer-events-none">
         <motion.nav
           aria-label="Main Navigation"
           initial={false}
           animate={{
-            width: isScrolled ? '94%' : '100%',
+            width: isScrolled ? '92%' : '100%',
             maxWidth: isScrolled ? 760 : 1120,
-            paddingTop: isScrolled ? 9 : 14,
-            paddingBottom: isScrolled ? 9 : 14,
-            paddingLeft: isScrolled ? 20 : 26,
-            paddingRight: isScrolled ? 20 : 26,
+            paddingTop: isScrolled ? 8 : 11,
+            paddingBottom: isScrolled ? 8 : 11,
+            paddingLeft: isScrolled ? 14 : 18,
+            paddingRight: isScrolled ? 14 : 18,
           }}
           transition={{
             type: 'spring',
@@ -135,7 +135,7 @@ export default function Nav({ currentPage = 'home', onNavigate, showIntro = fals
             damping: 28,
             mass: 0.75,
           }}
-          className="mx-auto pointer-events-auto flex items-center justify-between gap-4 sm:gap-6 rounded-full border border-border bg-white/80 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden"
+          className="mx-auto pointer-events-auto flex items-center justify-between gap-2 sm:gap-5 rounded-full border border-border bg-white/80 dark:bg-[#020817]/90 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-[0_8px_30px_-12px_rgba(0,0,0,0.25)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.8)] overflow-hidden"
         >
           {/* Left Group: Square Rounded Avatar + Brand + Nav Links */}
           <div className="flex items-center gap-6 sm:gap-8 min-w-0">

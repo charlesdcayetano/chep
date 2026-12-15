@@ -44,10 +44,10 @@ export function MotionReveal({ children, delay = 0, className }: MotionRevealPro
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.65, delay, ease: CHEP_EASE }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.06 }}
+      transition={{ duration: 0.55, delay, ease: CHEP_EASE }}
       className={`will-change-transform ${className ?? ''}`}
     >
       {children}
@@ -72,12 +72,12 @@ export function StaggerItem({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.08 }}
+      initial={{ opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.06 }}
       transition={{
-        duration: 0.65,
-        delay: Math.min(index * 0.065, 0.32),
+        duration: 0.48,
+        delay: Math.min(index * 0.055, 0.25),
         ease: CHEP_EASE,
       }}
       className={`will-change-transform ${className ?? ''}`}
