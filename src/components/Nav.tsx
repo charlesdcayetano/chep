@@ -164,16 +164,22 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
                 }}
                 className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
               >
-                <img
+                <motion.img
+                  layoutId="chep-intro-avatar"
                   src="/images/Portfolio.webp"
                   alt={profile.name}
                   width={34}
                   height={34}
+                  transition={{ type: 'spring', stiffness: 320, damping: 32, mass: 0.85 }}
                   className="size-8 rounded-lg object-cover border border-border"
                 />
-                <span className="text-base sm:text-lg font-bold tracking-tight text-foreground">
+                <motion.span
+                  layoutId="chep-intro-brand"
+                  transition={{ type: 'spring', stiffness: 320, damping: 32, mass: 0.85 }}
+                  className="text-base sm:text-lg font-bold tracking-tight text-foreground"
+                >
                   {profile.handle}
-                </span>
+                </motion.span>
               </a>
             </div>
 

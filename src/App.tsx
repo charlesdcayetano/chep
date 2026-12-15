@@ -1,8 +1,9 @@
 import { useEffect, useState, lazy, Suspense } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, LayoutGroup, motion } from 'framer-motion'
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext'
 import { useUi } from './i18n/useUi'
 import Nav, { type NavPage } from './components/Nav'
+import IntroSplash from './components/IntroSplash'
 import ProfileHeader from './components/ProfileHeader'
 import Experience from './components/Experience'
 import DeferredSection from './components/DeferredSection'
@@ -60,6 +61,12 @@ function getPageFromHash(): NavPage {
 function PortfolioContent() {
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [currentPage, setCurrentPage] = useState<NavPage>(getPageFromHash)
+  const [showIntro, setShowIntro] = useState(true)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setShowIntro(false), 950)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -142,10 +149,12 @@ function PortfolioContent() {
   }, [currentPage])
 
   return (
-    <div
-      id="top"
-      className="relative min-h-screen bg-background text-foreground antialiased selection:bg-foreground selection:text-background transition-colors duration-200"
-    >
+    <LayoutGroup>
+      <IntroSplash show={showIntro} />
+      <div
+        id="top"
+        className="relative min-h-screen bg-background text-foreground antialiased selection:bg-foreground selection:text-background transition-colors duration-200"
+      >
       {/* kroszborg.co Dot-Matrix Vignette Backdrop */}
       <div className="sabine-bg" aria-hidden="true" />
       <div className="krosz-noise" aria-hidden="true" />
@@ -370,6 +379,7 @@ function PortfolioContent() {
         </div>
       </div>
     </div>
+    </LayoutGroup>
   )
 }
 
