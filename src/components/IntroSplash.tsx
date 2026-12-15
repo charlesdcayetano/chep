@@ -37,6 +37,7 @@ export default function IntroSplash({ show }: IntroSplashProps) {
             {/* Header: Circular Avatar + Name + Role + Social Icons */}
             <div className="flex items-center gap-5">
               <motion.img
+                layoutId="chep-intro-avatar"
                 src="/images/Portfolio.webp"
                 alt={profile.name}
                 width={88}

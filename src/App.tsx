@@ -167,6 +167,7 @@ function PortfolioContent() {
           onOpenSearch={() => setIsSearchOpen(true)}
           currentPage={currentPage}
           onNavigate={handleNavigate}
+          showIntro={showIntro}
         />
 
         {/* Global Command Search Palette */}

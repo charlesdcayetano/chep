@@ -13,9 +13,10 @@ interface NavProps {
   onOpenSearch?: () => void
   currentPage?: NavPage
   onNavigate?: (page: NavPage, sectionId?: string) => void
+  showIntro?: boolean
 }
 
-export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
+export default function Nav({ currentPage = 'home', onNavigate, showIntro = false }: NavProps) {
   const { language } = useLanguage()
   const [activeSection, setActiveSection] = useState<string>(
     currentPage === 'home' ? 'experience' : currentPage
@@ -164,13 +165,19 @@ export default function Nav({ currentPage = 'home', onNavigate }: NavProps) {
                 }}
                 className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
               >
-                <img
-                  src="/images/Portfolio.webp"
-                  alt={profile.name}
-                  width={34}
-                  height={34}
-                  className="size-8 rounded-lg object-cover border border-border"
-                />
+                {showIntro ? (
+                  <div className="size-8 shrink-0" aria-hidden="true" />
+                ) : (
+                  <motion.img
+                    layoutId="chep-intro-avatar"
+                    src="/images/Portfolio.webp"
+                    alt={profile.name}
+                    width={34}
+                    height={34}
+                    transition={{ type: 'spring', stiffness: 240, damping: 28, mass: 0.9 }}
+                    className="size-8 rounded-lg object-cover border border-border"
+                  />
+                )}
                 <span className="text-base sm:text-lg font-bold tracking-tight text-foreground">
                   {profile.handle}
                 </span>
