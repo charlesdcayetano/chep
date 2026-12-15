@@ -124,11 +124,7 @@ function PortfolioContent() {
       }
     }
     const handleContextMenu = (e: MouseEvent) => e.preventDefault()
-    const handleDragStart = (e: DragEvent) => {
-      if ((e.target as HTMLElement)?.tagName === 'IMG') {
-        e.preventDefault()
-      }
-    }
+    const handleDragStart = (e: DragEvent) => e.preventDefault()
 
     window.addEventListener('keydown', handleKeyDown)
     window.addEventListener('contextmenu', handleContextMenu)

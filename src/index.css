@@ -75,6 +75,14 @@ blockquote {
   font-family: inherit;
 }
 
+a,
+button,
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* Minimalist Animated Dotted Matrix Backdrop (left-to-right drift) */
 @keyframes dotDrift {
   0% {
