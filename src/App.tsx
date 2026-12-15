@@ -64,7 +64,7 @@ function PortfolioContent() {
   const [showIntro, setShowIntro] = useState(true)
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setShowIntro(false), 950)
+    const timer = window.setTimeout(() => setShowIntro(false), 1350)
     return () => window.clearTimeout(timer)
   }, [])
 
