@@ -1,5 +1,6 @@
 import { useLanguage } from '../i18n/LanguageContext'
 import { playClick } from '../utils/sound'
+import { StaggerItem } from './MotionReveal'
 
 export default function InteractiveBento() {
   const { language } = useLanguage()
@@ -47,13 +48,17 @@ export default function InteractiveBento() {
 
       <div className="divide-y divide-border">
         {milestones.map((m, idx) => (
-          <div key={idx} className="py-5 first:pt-2 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1.5 sm:gap-6 items-baseline">
+          <StaggerItem
+            key={idx}
+            index={idx}
+            className="py-5 first:pt-2 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1.5 sm:gap-6 items-baseline"
+          >
             <span className="font-mono text-xs text-muted-foreground tabular-nums">{m.year}</span>
             <div className="space-y-1">
               <h3 className="text-sm font-semibold text-foreground">{m.title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{m.desc}</p>
             </div>
-          </div>
+          </StaggerItem>
         ))}
       </div>
     </section>

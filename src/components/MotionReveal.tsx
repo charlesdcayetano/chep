@@ -44,10 +44,42 @@ export function MotionReveal({ children, delay = 0, className }: MotionRevealPro
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14, scale: 0.99 }}
+      initial={{ opacity: 0, y: 22, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.06 }}
-      transition={{ duration: 0.6, delay, ease: CHEP_EASE }}
+      transition={{ duration: 0.65, delay, ease: CHEP_EASE }}
+      className={`will-change-transform ${className ?? ''}`}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+export function StaggerItem({
+  children,
+  index = 0,
+  className,
+}: {
+  children: ReactNode
+  index?: number
+  className?: string
+}) {
+  const prefersReduced = useReducedMotion()
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{
+        duration: 0.5,
+        delay: Math.min(index * 0.06, 0.28),
+        ease: CHEP_EASE,
+      }}
       className={`will-change-transform ${className ?? ''}`}
     >
       {children}

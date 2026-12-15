@@ -1,5 +1,6 @@
 import { skillGroups } from '../data/stack'
 import { useUi } from '../i18n/useUi'
+import { StaggerItem } from './MotionReveal'
 
 export default function Skills() {
   const { ui, language } = useUi()
@@ -16,9 +17,10 @@ export default function Skills() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {skillGroups.map((group) => (
-          <div
+        {skillGroups.map((group, idx) => (
+          <StaggerItem
             key={group.label}
+            index={idx}
             className="rounded-2xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 p-5 space-y-3"
           >
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -34,7 +36,7 @@ export default function Skills() {
                 </span>
               ))}
             </div>
-          </div>
+          </StaggerItem>
         ))}
       </div>
     </section>

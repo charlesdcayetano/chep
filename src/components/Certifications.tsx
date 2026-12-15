@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { certifications } from '../data/certifications'
 import { useUi } from '../i18n/useUi'
 import { playClick } from '../utils/sound'
+import { CHEP_EASE } from './MotionReveal'
 
 export default function Certifications() {
   const { ui, language } = useUi()
@@ -29,11 +31,15 @@ export default function Certifications() {
       </div>
 
       <ul className="divide-y divide-border">
-        {visibleCerts.map((cert) => (
-          <li
+        {visibleCerts.map((cert, idx) => (
+          <motion.li
             key={cert.id}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.42, delay: Math.min(idx * 0.04, 0.24), ease: CHEP_EASE }}
             aria-label={`${cert.name}, ${cert.issuer} (${cert.year})`}
-            className="py-3.5 first:pt-1 flex items-baseline justify-between gap-4 cursor-default select-none"
+            className="py-3.5 first:pt-1 flex items-baseline justify-between gap-4 cursor-default select-none will-change-transform"
           >
             <div className="min-w-0">
               <p className="text-sm font-medium text-foreground">{cert.name}</p>
@@ -42,7 +48,7 @@ export default function Certifications() {
             <span className="font-mono text-xs text-muted-foreground tabular-nums shrink-0">
               {cert.year}
             </span>
-          </li>
+          </motion.li>
         ))}
       </ul>
 

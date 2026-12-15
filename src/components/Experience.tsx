@@ -4,7 +4,7 @@ import { experience } from '../data/experience'
 import { currentJob } from '../data/currentJob'
 import { useUi } from '../i18n/useUi'
 import { playClick } from '../utils/sound'
-import { CHEP_EASE, MotionReveal } from './MotionReveal'
+import { CHEP_EASE, MotionReveal, StaggerItem } from './MotionReveal'
 
 interface JobEntry {
   id: string
@@ -93,11 +93,11 @@ export default function Experience() {
 
         {/* Expandable Experience Cards */}
         <div className="space-y-3.5">
-          {entries.map((job) => {
+          {entries.map((job, idx) => {
             const isOpen = !!expandedIds[job.id]
             return (
+              <StaggerItem key={job.id} index={idx}>
               <div
-                key={job.id}
                 className="rounded-2xl border border-border bg-white/75 dark:bg-[#060d1f]/80 backdrop-blur-xl backdrop-saturate-150 overflow-hidden transition-colors hover:border-foreground/30"
               >
                 <button
@@ -178,6 +178,7 @@ export default function Experience() {
                   )}
                 </AnimatePresence>
               </div>
+              </StaggerItem>
             )
           })}
         </div>
