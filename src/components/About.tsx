@@ -31,6 +31,7 @@ import {
   SiRender,
   SiRailway,
 } from 'react-icons/si'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -158,23 +159,93 @@ export default function About() {
             )}
           </div>
 
-          {/* Single Horizontal Row of Borderless Colored Tech Icons */}
-          <div className="flex flex-wrap items-center gap-3.5 pt-1">
-            {techIcons.map((t) => (
-              <motion.span
-                key={t.name}
-                title={t.name}
-                whileHover={{ y: -3, scale: 1.15 }}
-                whileTap={{ scale: 0.94 }}
-                transition={IOS_SPRING}
-                className="inline-flex cursor-pointer items-center justify-center will-change-transform"
-              >
-                {t.icon}
-              </motion.span>
+          {/* 60fps Infinite 3-Row Tech Marquee Carousel (linkcoop.site style) */}
+          <div className="space-y-2.5 pt-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            {[
+              { dir: 'ltr' as const, items: techIcons.slice(0, 11) },
+              { dir: 'rtl' as const, items: techIcons.slice(11, 21) },
+              { dir: 'ltr' as const, items: techIcons.slice(21) },
+            ].map((row, rowIdx) => (
+              <MarqueeRow key={rowIdx} dir={row.dir} items={row.items} />
             ))}
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+function MarqueeRow({
+  dir,
+  items,
+}: {
+  dir: 'ltr' | 'rtl'
+  items: { name: string; icon: React.ReactNode }[]
+}) {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const pausedRef = useRef(false)
+
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let pos: number | null = null
+    let lastTime: number | null = null
+    let rafId = 0
+    const speed = dir === 'ltr' ? 55 : 50
+
+    const step = (ts: number) => {
+      if (lastTime === null) lastTime = ts
+      const dt = Math.min((ts - lastTime) / 1000, 0.05)
+      lastTime = ts
+      const half = track.scrollWidth / 2
+      if (half > 0) {
+        if (pos === null) pos = dir === 'ltr' ? -half : 0
+        if (!pausedRef.current) {
+          if (dir === 'ltr') {
+            pos += speed * dt
+            if (pos >= 0) pos -= half
+          } else {
+            pos -= speed * dt
+            if (pos <= -half) pos += half
+          }
+          track.style.transform = `translate3d(${pos.toFixed(2)}px, 0, 0)`
+        }
+      }
+      rafId = requestAnimationFrame(step)
+    }
+
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
+  }, [dir])
+
+  const duplicated = [...items, ...items]
+
+  return (
+    <div
+      onMouseEnter={() => {
+        pausedRef.current = true
+      }}
+      onMouseLeave={() => {
+        pausedRef.current = false
+      }}
+      className="overflow-hidden w-full"
+    >
+      <div ref={trackRef} className="flex w-max items-center gap-2.5 will-change-transform">
+        {duplicated.map((t, i) => (
+          <motion.span
+            key={`${t.name}-${i}`}
+            title={t.name}
+            whileHover={{ y: -2, scale: 1.05 }}
+            transition={IOS_SPRING}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-white/70 dark:bg-[#0f172a]/80 backdrop-blur-md px-2.5 py-1.5 text-xs font-medium text-foreground"
+          >
+            {t.icon}
+            <span>{t.name}</span>
+          </motion.span>
+        ))}
+      </div>
+    </div>
   )
 }
