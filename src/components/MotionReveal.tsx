@@ -4,8 +4,8 @@ import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion'
 export const CHEP_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 export const IOS_SPRING = {
   type: 'spring' as const,
-  stiffness: 320,
-  damping: 32,
+  stiffness: 260,
+  damping: 28,
   mass: 0.85,
 }
 
@@ -44,10 +44,10 @@ export function MotionReveal({ children, delay = 0, className }: MotionRevealPro
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.985 }}
+      initial={{ opacity: 0, y: 14, scale: 0.99 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.55, delay, ease: CHEP_EASE }}
+      viewport={{ once: true, amount: 0.06 }}
+      transition={{ duration: 0.6, delay, ease: CHEP_EASE }}
       className={`will-change-transform ${className ?? ''}`}
     >
       {children}
