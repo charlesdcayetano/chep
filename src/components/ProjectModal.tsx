@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { IOS_SPRING, CHEP_EASE } from './MotionReveal'
 import {
@@ -122,7 +123,7 @@ export default function ProjectModal({
     project?.name === 'Hulamverde' ||
     project?.name === 'PVDCI IP Tracker'
 
-  return (
+  const modalContent = (
     <AnimatePresence>
       {isOpen && project && (
         <div
@@ -147,12 +148,11 @@ export default function ProjectModal({
 
           {/* Modal Dialog Window */}
           <motion.div
-            layout
             initial={{ opacity: 0, scale: 0.94, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 16 }}
             transition={IOS_SPRING}
-            className={`relative z-10 w-full max-h-[92vh] flex flex-col rounded-2xl border border-border bg-white/95 dark:bg-[#020817]/95 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-2xl overflow-hidden will-change-transform ${
+            className={`relative z-10 w-full max-h-[90dvh] flex flex-col rounded-2xl border border-border bg-white/95 dark:bg-[#020817]/95 backdrop-blur-2xl backdrop-saturate-150 dark:border-[#1e293b] shadow-2xl overflow-hidden will-change-transform ${
               isZoomed ? 'max-w-7xl' : 'max-w-4xl'
             }`}
           >
@@ -461,4 +461,6 @@ export default function ProjectModal({
       )}
     </AnimatePresence>
   )
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : null
 }
