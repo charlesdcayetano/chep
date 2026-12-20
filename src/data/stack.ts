@@ -3,11 +3,14 @@ export const skillGroups = [
     label: 'Frontend & UI',
     skills: [
       'React',
+      'Next.js',
       'Vue.js 3',
       'Inertia.js',
       'TypeScript',
       'JavaScript',
       'Tailwind CSS',
+      'shadcn/ui',
+      'Framer Motion',
       'HTML5',
       'CSS3',
       'Bootstrap',
@@ -15,15 +18,15 @@ export const skillGroups = [
   },
   {
     label: 'Backend & Database',
-    skills: ['Laravel', 'PHP', 'MySQL', 'REST APIs', 'Authentication', 'CRUD Architecture'],
+    skills: ['Laravel', 'PHP', 'Node.js', 'MySQL', 'PostgreSQL', 'Supabase', 'Prisma'],
   },
   {
     label: 'Tools & Design',
-    skills: ['Git', 'GitHub', 'Vite', 'VS Code', 'Figma', 'Flare'],
+    skills: ['Git', 'GitHub', 'Vite', 'Postman', 'Figma', 'Docker'],
   },
   {
     label: 'Automation & Deployment',
-    skills: ['n8n', 'Vercel', 'Netlify', 'Namecheap', 'Cloudfare'],
+    skills: ['Vercel', 'Netlify', 'Render', 'Railway', 'Cloudflare', 'Namecheap'],
   },
   {
     label: 'Python',
@@ -31,6 +34,6 @@ export const skillGroups = [
   },
   {
     label: 'AI-Assisted Development',
-    skills: ['Claude Code', 'GitHub Copilot', 'ChatGPT', 'Gemini'],
+    skills: ['Claude Code', 'GitHub Copilot', 'Gemini'],
   },
 ]

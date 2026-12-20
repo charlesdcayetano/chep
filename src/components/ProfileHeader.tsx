@@ -1,3 +1,8 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { X } from 'lucide-react'
+import { FaGithub, FaLinkedin, FaFacebook, FaXTwitter } from 'react-icons/fa6'
 import {
   SiLaravel,
   SiReact,
@@ -10,11 +15,21 @@ import { profile } from '../data/profile'
 import { currentJob } from '../data/currentJob'
 import { useUi } from '../i18n/useUi'
 import { playClick } from '../utils/sound'
-import { MotionReveal, AnimatedName } from './MotionReveal'
+import { MotionReveal, AnimatedName, IOS_SPRING } from './MotionReveal'
 
 export default function ProfileHeader() {
   const { language } = useUi()
   const isFil = language === 'fil'
+  const [avatarOpen, setAvatarOpen] = useState(false)
+
+  useEffect(() => {
+    if (!avatarOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAvatarOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [avatarOpen])
 
   const coreStack = [
     { name: 'Laravel 11', icon: <SiLaravel aria-hidden="true" className="size-3.5 text-[#FF2D20]" /> },
@@ -29,7 +44,16 @@ export default function ProfileHeader() {
     <header className="flex flex-col gap-6">
       <MotionReveal delay={0.04}>
         <div className="flex flex-col gap-4">
-          <div className="relative w-fit">
+          <button
+            type="button"
+            onClick={() => {
+              playClick()
+              setAvatarOpen(true)
+            }}
+            aria-label={isFil ? 'Tingnan ang profile picture' : 'View profile picture'}
+            title={isFil ? 'Tingnan ang profile picture' : 'View profile picture'}
+            className="relative w-fit rounded-full cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+          >
             <img
               src="/images/Portfolio.webp"
               alt={profile.name}
@@ -37,13 +61,13 @@ export default function ProfileHeader() {
               height={80}
               loading="eager"
               fetchPriority="high"
-              className="size-20 rounded-full object-cover border border-border shadow-sm"
+              className="size-20 rounded-full object-cover border border-border shadow-sm transition-transform duration-200 group-hover:scale-105"
             />
             <span
               title="Available for work"
               className="absolute bottom-0.5 right-0.5 size-3.5 rounded-full bg-emerald-500 ring-2 ring-background"
             />
-          </div>
+          </button>
 
           <div className="flex flex-col gap-1.5">
             <AnimatedName
@@ -56,7 +80,7 @@ export default function ProfileHeader() {
               className="text-muted-foreground text-base font-medium tracking-tight"
             />
             <p className="font-mono text-xs text-muted-foreground">
-              {currentJob.org} · Roxas City, Capiz
+              {currentJob.org} - Pontevedra, Capiz
             </p>
           </div>
         </div>
@@ -116,42 +140,99 @@ export default function ProfileHeader() {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2.5 text-muted-foreground">
             <a
               href={profile.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              aria-label="GitHub"
+              title="GitHub"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
             >
-              GitHub ↗
+              <FaGithub aria-hidden="true" className="size-4" />
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
             >
-              LinkedIn ↗
+              <FaLinkedin aria-hidden="true" className="size-4" />
             </a>
             <a
               href={profile.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              aria-label="Facebook"
+              title="Facebook"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
             >
-              Facebook ↗
+              <FaFacebook aria-hidden="true" className="size-4" />
             </a>
             <a
               href={profile.x}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              aria-label="X"
+              title="X"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
             >
-              X ↗
+              <FaXTwitter aria-hidden="true" className="size-4" />
             </a>
           </div>
         </div>
       </MotionReveal>
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {avatarOpen && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={profile.name}
+                className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={() => setAvatarOpen(false)}
+                  className="fixed inset-0 bg-black/75 backdrop-blur-md"
+                />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 8 }}
+                  transition={IOS_SPRING}
+                  className="relative z-10 max-w-sm w-full rounded-3xl border border-border bg-white/95 dark:bg-[#020817]/95 backdrop-blur-2xl p-3 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setAvatarOpen(false)}
+                    aria-label="Close preview"
+                    className="absolute top-4 right-4 z-10 inline-flex size-8 items-center justify-center rounded-full bg-background/80 backdrop-blur-md border border-border text-foreground hover:opacity-80 transition-opacity"
+                  >
+                    <X size={16} />
+                  </button>
+                  <img
+                    src="/images/Portfolio.webp"
+                    alt={profile.name}
+                    className="w-full aspect-square rounded-2xl object-cover"
+                  />
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </header>
   )
 }

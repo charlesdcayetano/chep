@@ -59,7 +59,7 @@ export default function Experience() {
       role: t(currentJob.role),
       org: currentJob.org,
       period: isFil ? 'Nob 2025 — Kasalukuyan' : 'Nov 2025 — Present',
-      location: 'Roxas City, Capiz',
+      location: 'Pontevedra, Capiz',
       description: currentJob.description.map((line) => t(line)),
       technologies: ['Laravel 11', 'PHP 8.2', 'MySQL', 'Tailwind CSS', 'JavaScript'],
       current: true,

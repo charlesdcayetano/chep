@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FaGithub, FaLinkedin, FaFacebook, FaXTwitter } from 'react-icons/fa6'
 import { profile } from '../data/profile'
 import { useUi } from '../i18n/useUi'
 import { playClick, playSuccess } from '../utils/sound'
@@ -66,18 +67,50 @@ export default function Contact() {
             {copied ? (isFil ? 'Nakopya ang email ✓' : 'Email copied ✓') : profile.email}
           </button>
 
-          <div className="flex flex-wrap items-center gap-4 text-muted-foreground">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-              GitHub ↗
+          <div className="flex flex-wrap items-center gap-2.5 text-muted-foreground">
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
+            >
+              <FaGithub aria-hidden="true" className="size-4" />
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-              LinkedIn ↗
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
+            >
+              <FaLinkedin aria-hidden="true" className="size-4" />
             </a>
-            <a href={profile.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-              Facebook ↗
+            <a
+              href={profile.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              title="Facebook"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
+            >
+              <FaFacebook aria-hidden="true" className="size-4" />
             </a>
-            <a href={profile.x} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
-              X ↗
+            <a
+              href={profile.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+              title="X"
+              onClick={playClick}
+              className="inline-flex size-9 items-center justify-center rounded-xl border border-border bg-white/70 dark:bg-[#0f172a]/80 hover:text-foreground hover:border-foreground/30 hover:-translate-y-0.5 transition-all"
+            >
+              <FaXTwitter aria-hidden="true" className="size-4" />
             </a>
           </div>
         </div>

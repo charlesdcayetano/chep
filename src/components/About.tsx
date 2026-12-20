@@ -1,9 +1,14 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { X } from 'lucide-react'
 import {
   SiLaravel,
   SiPhp,
   SiReact,
+  SiNextdotjs,
   SiVuedotjs,
-  SiTrpc,
+  SiJavascript,
   SiShadcnui,
   SiMysql,
   SiSupabase,
@@ -15,21 +20,32 @@ import {
   SiRender,
   SiRailway,
 } from 'react-icons/si'
-import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { useLanguage } from '../i18n/LanguageContext'
+import { playClick } from '../utils/sound'
 import { IOS_SPRING } from './MotionReveal'
 
 export default function About() {
   const { language } = useLanguage()
   const isFil = language === 'fil'
+  const [portraitOpen, setPortraitOpen] = useState(false)
+
+  useEffect(() => {
+    if (!portraitOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPortraitOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [portraitOpen])
 
   const techIcons = [
     { name: 'Laravel', icon: <SiLaravel aria-hidden="true" className="size-5 text-[#FF2D20]" /> },
     { name: 'PHP', icon: <SiPhp aria-hidden="true" className="size-5 text-[#777BB4]" /> },
-    { name: 'React', icon: <SiReact aria-hidden="true" className="size-5 text-[#61DAFB]" /> },
-    { name: 'Vue', icon: <SiVuedotjs aria-hidden="true" className="size-5 text-[#4FC08D]" /> },
-    { name: 'T3 Stack', icon: <SiTrpc aria-hidden="true" className="size-5 text-[#2596BE]" /> },
+    { name: 'React.js', icon: <SiReact aria-hidden="true" className="size-5 text-[#61DAFB]" /> },
+    { name: 'Next.js', icon: <SiNextdotjs aria-hidden="true" className="size-5 text-foreground" /> },
+    { name: 'Vue.js', icon: <SiVuedotjs aria-hidden="true" className="size-5 text-[#4FC08D]" /> },
+    { name: 'JavaScript', icon: <SiJavascript aria-hidden="true" className="size-5 text-[#F7DF1E]" /> },
     { name: 'shadcn/ui', icon: <SiShadcnui aria-hidden="true" className="size-5 text-foreground" /> },
     { name: 'MySQL', icon: <SiMysql aria-hidden="true" className="size-5 text-[#4479A1]" /> },
     { name: 'Supabase', icon: <SiSupabase aria-hidden="true" className="size-5 text-[#3ECF8E]" /> },
@@ -48,19 +64,30 @@ export default function About() {
         <h2 className="text-xl font-bold tracking-tight text-foreground">
           {isFil ? 'Tungkol sa Akin' : 'About'}
         </h2>
-        <span className="font-mono text-xs text-muted-foreground">Roxas City, Capiz</span>
+        <span className="font-mono text-xs text-muted-foreground">Pontevedra, Capiz</span>
       </div>
 
       {/* About Layout: Rounded-xl Square Avatar + Name + Bio + Colored Tech Icons */}
       <div className="flex flex-col sm:flex-row items-start gap-6">
-        <img
-          src="/images/about-portrait.jpg"
-          alt={profile.name}
-          width={144}
-          height={144}
-          loading="lazy"
-          className="size-28 sm:size-36 rounded-xl object-cover object-top border border-border shrink-0"
-        />
+        <button
+          type="button"
+          onClick={() => {
+            playClick()
+            setPortraitOpen(true)
+          }}
+          aria-label={isFil ? 'Tingnan ang larawan' : 'View portrait'}
+          title={isFil ? 'Tingnan ang larawan' : 'View portrait'}
+          className="rounded-xl shrink-0 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+        >
+          <img
+            src="/images/about-portrait.jpg"
+            alt={profile.name}
+            width={144}
+            height={144}
+            loading="lazy"
+            className="size-28 sm:size-36 rounded-xl object-cover object-top border border-border transition-transform duration-200 group-hover:scale-[1.03]"
+          />
+        </button>
 
         <div className="space-y-4 min-w-0">
           <div>
@@ -143,6 +170,51 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {portraitOpen && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label={profile.name}
+                className="fixed inset-0 z-[90] flex items-center justify-center p-4"
+              >
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={() => setPortraitOpen(false)}
+                  className="fixed inset-0 bg-black/75 backdrop-blur-md"
+                />
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: 12 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.92, y: 8 }}
+                  transition={IOS_SPRING}
+                  className="relative z-10 max-w-md w-full rounded-3xl border border-border bg-white/95 dark:bg-[#020817]/95 backdrop-blur-2xl p-3 shadow-2xl"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setPortraitOpen(false)}
+                    aria-label="Close preview"
+                    className="absolute top-5 right-5 z-10 inline-flex size-8 items-center justify-center rounded-full bg-background/80 backdrop-blur-md border border-border text-foreground hover:opacity-80 transition-opacity"
+                  >
+                    <X size={16} />
+                  </button>
+                  <img
+                    src="/images/about-portrait.jpg"
+                    alt={profile.name}
+                    className="w-full max-h-[80dvh] rounded-2xl object-cover object-top"
+                  />
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </section>
   )
 }
