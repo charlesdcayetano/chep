@@ -67,16 +67,15 @@ export default function IntroSplash({ show }: IntroSplashProps) {
 
             {/* Bio */}
             <p className="text-xs sm:text-sm text-center sm:text-left text-muted-foreground leading-relaxed">
-              Software developer focused on building fast, reliable web applications and clean user
-              interfaces. Founder of{' '}
-              <strong className="font-semibold text-foreground">Chep Technologies</strong> since
-              September 20, 2021.
+              Software developer focused on developing fast, reliable, and{' '}
+              <strong className="font-semibold text-foreground">user-friendly systems</strong> with
+              clean interfaces.
             </p>
 
             {/* Real Stats Row */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 border-y border-border py-4 text-center sm:text-left">
               <div>
-                <div className="text-lg font-bold text-foreground tabular-nums">11</div>
+                <div className="text-lg font-bold text-foreground tabular-nums">5</div>
                 <div className="text-xs text-muted-foreground">Projects</div>
               </div>
               <div>
@@ -84,8 +83,8 @@ export default function IntroSplash({ show }: IntroSplashProps) {
                 <div className="text-xs text-muted-foreground">Certifications</div>
               </div>
               <div>
-                <div className="text-lg font-bold text-foreground tabular-nums">2021</div>
-                <div className="text-xs text-muted-foreground">Chep Tech</div>
+                <div className="text-lg font-bold text-foreground tabular-nums">41</div>
+                <div className="text-xs text-muted-foreground">Resources</div>
               </div>
             </div>
 

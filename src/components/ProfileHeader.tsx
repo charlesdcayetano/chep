@@ -66,17 +66,15 @@ export default function ProfileHeader() {
         <p className="text-muted-foreground text-sm leading-relaxed">
           {isFil ? (
             <>
-              Software developer na nakatuon sa paggawa ng mabilis, maaasahan, at malinis na web
-              applications. Founder ng{' '}
-              <strong className="text-foreground font-semibold">Chep Technologies</strong> mula
-              noong September 20, 2021.
+              Software developer na nakatuon sa pagbuo ng mabilis, maaasahan, at{' '}
+              <strong className="text-foreground font-semibold">user-friendly systems</strong> na
+              may malinis na interface.
             </>
           ) : (
             <>
-              Software developer focused on building fast, reliable web applications and clean user
-              interfaces. Founder of{' '}
-              <strong className="text-foreground font-semibold">Chep Technologies</strong> since
-              September 20, 2021.
+              Software developer focused on developing fast, reliable, and{' '}
+              <strong className="text-foreground font-semibold">user-friendly systems</strong> with
+              clean interfaces.
             </>
           )}
         </p>

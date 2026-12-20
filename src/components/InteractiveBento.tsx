@@ -41,7 +41,7 @@ export default function InteractiveBento() {
             {isFil ? 'Mga Gamit (26) ↗' : 'Gears (26) ↗'}
           </a>
           <a href="#resources" onClick={playClick} className="hover:text-foreground">
-            {isFil ? 'Mga Resource (35) ↗' : 'Resources (35) ↗'}
+            {isFil ? 'Mga Resource (41) ↗' : 'Resources (41) ↗'}
           </a>
         </div>
       </div>
