@@ -24,11 +24,13 @@ import { profile } from '../data/profile'
 import { useLanguage } from '../i18n/LanguageContext'
 import { playClick } from '../utils/sound'
 import { IOS_SPRING } from './MotionReveal'
+import AboutStoryModal from './AboutStoryModal'
 
 export default function About() {
   const { language } = useLanguage()
   const isFil = language === 'fil'
   const [portraitOpen, setPortraitOpen] = useState(false)
+  const [storyOpen, setStoryOpen] = useState(false)
 
   useEffect(() => {
     if (!portraitOpen) return
@@ -168,8 +170,37 @@ export default function About() {
               </motion.span>
             ))}
           </div>
+
+          {/* More About Button with Portrait */}
+          <div className="pt-2">
+            <motion.button
+              type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={IOS_SPRING}
+              onClick={() => {
+                playClick()
+                setStoryOpen(true)
+              }}
+              className="btn-inner-shadow inline-flex items-center gap-2.5 rounded-full border border-border bg-white/75 dark:bg-[#0f172a]/80 backdrop-blur-xl pl-1.5 pr-4 py-1.5 text-xs sm:text-sm font-medium text-foreground hover:border-foreground/30 transition-colors will-change-transform"
+            >
+              <img
+                src="/images/about-portrait.jpg"
+                alt=""
+                aria-hidden="true"
+                className="size-7 rounded-full object-cover object-top border border-border"
+              />
+              <span>
+                {isFil
+                  ? `Kilalanin pa si ${profile.name} →`
+                  : `More about ${profile.name} →`}
+              </span>
+            </motion.button>
+          </div>
         </div>
       </div>
+
+      <AboutStoryModal isOpen={storyOpen} onClose={() => setStoryOpen(false)} />
 
       {typeof document !== 'undefined' &&
         createPortal(
