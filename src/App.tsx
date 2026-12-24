@@ -12,6 +12,7 @@ import SmoothScroll from './components/SmoothScroll'
 import { animatePageEntrance } from './utils/animeEffects'
 
 const Projects = lazy(() => import('./components/Projects'))
+const Blogs = lazy(() => import('./components/Blogs'))
 const InteractiveBento = lazy(() => import('./components/InteractiveBento'))
 const About = lazy(() => import('./components/About'))
 const GithubActivity = lazy(() => import('./components/GithubActivity'))
@@ -314,6 +315,12 @@ function PortfolioContent() {
                       <DeferredSection id="projects" minHeight="420px">
                         <MotionReveal>
                           <Projects />
+                        </MotionReveal>
+                      </DeferredSection>
+
+                      <DeferredSection id="blogs" minHeight="220px">
+                        <MotionReveal>
+                          <Blogs />
                         </MotionReveal>
                       </DeferredSection>
 

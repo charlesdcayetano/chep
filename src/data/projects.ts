@@ -132,4 +132,31 @@ export const projects: Project[] = [
     badge: 'NOC · IPv4 Intelligence',
     featuredCaseStudy: true,
   },
+  {
+    index: '06',
+    name: 'Cantasy',
+    fullName: 'Cantasy Cakes, Breads & Pastries — Online Storefront & Custom Cake Studio',
+    category: 'SaaS & E-Commerce',
+    description:
+      'Online storefront and ordering web app for Cantasy Cakes, Breads & Pastries in Timpas, Panitan, Capiz. Features a 30-item searchable bakery & merienda catalog, interactive Custom Dedication Cake Studio with live plaque preview, daily bake waves, bundle packs, and direct Messenger order handoff.',
+    image: '/images/projects/cantasy-hero.png',
+    screenshots: [
+      '/images/projects/cantasy-hero.png',
+      '/images/projects/cantasy-menu.png',
+      '/images/projects/cantasy-studio.png',
+    ],
+    live: 'https://cantasy.vercel.app/',
+    status: 'Live Storefront',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    features: [
+      '30-item searchable & filterable catalog across 8 bakery and merienda categories',
+      'Interactive Custom Dedication Cake Studio with live cake plaque preview & pricing',
+      '4 timed daily bake waves (8:00 AM – 4:00 PM) with live 5:00 PM cutoff countdown',
+      'Slide-out Cart drawer generating structured CA-YYYY-XXXX order codes for Messenger',
+      'Curated bundle packs (Merienda Box, Celebration Set, Family Kakanin Bilao)',
+    ],
+    note: 'Live production business storefront hosted on Vercel.',
+    badge: 'Business · Live Storefront',
+    featuredCaseStudy: true,
+  },
 ]

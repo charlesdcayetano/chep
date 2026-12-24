@@ -75,7 +75,7 @@ export default function IntroSplash({ show }: IntroSplashProps) {
             {/* Real Stats Row */}
             <div className="grid grid-cols-3 gap-3 sm:gap-4 border-y border-border py-4 text-center sm:text-left">
               <div>
-                <div className="text-lg font-bold text-foreground tabular-nums">5</div>
+                <div className="text-lg font-bold text-foreground tabular-nums">6</div>
                 <div className="text-xs text-muted-foreground">Projects</div>
               </div>
               <div>

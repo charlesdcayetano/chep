@@ -69,7 +69,7 @@ export default function Nav({ currentPage = 'home', onNavigate, showIntro = fals
     const handleScroll = () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          const sections = ['experience', 'projects', 'skills', 'about', 'contact']
+          const sections = ['experience', 'projects', 'blogs', 'skills', 'about', 'contact']
           const scrollPos = window.scrollY + 240
           for (const sectionId of sections) {
             const el = document.getElementById(sectionId)
@@ -91,6 +91,7 @@ export default function Nav({ currentPage = 'home', onNavigate, showIntro = fals
   const sectionLinks = [
     { id: 'experience', label: language === 'fil' ? 'Karanasan' : 'Work', href: '#experience' },
     { id: 'projects', label: language === 'fil' ? 'Proyekto' : 'Projects', href: '#projects' },
+    { id: 'blogs', label: 'Blogs', href: '#blogs' },
     { id: 'skills', label: language === 'fil' ? 'Kasanayan' : 'Skills', href: '#skills' },
     { id: 'about', label: language === 'fil' ? 'Tungkol' : 'About', href: '#about' },
     { id: 'contact', label: language === 'fil' ? 'Kontak' : 'Contact', href: '#contact' },
